@@ -52,3 +52,8 @@ button{transition:transform .15s cubic-bezier(.4,0,.2,1),background .2s}
 .review-study-hint{font-size:12px;color:#aaaab3;line-height:1.5;margin:14px 0 0}
 @media(min-width:700px){.grammar-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 @media(max-height:700px){.rule-content{max-height:160px}}
+/* Desktop: onboarding options in two columns, larger headings */
+@media(min-width:900px){
+  .ob-options{display:grid!important;grid-template-columns:1fr 1fr;gap:14px!important}
+  .ob-title{font-size:54px!important}
+}
