@@ -1,6 +1,6 @@
 /* ---------- KNOBS: the main colours. Each has a day set (L) and a night set (D):
    1 background, 2 text on it, 3 sheets, 4 text on sheets, 5 quiet text, 6 Start button, 7 its text.
-   To try another set, change data-hue="violet" in index.template.html to clay or fern.
+   People pick one in settings. The one a new visitor gets is FIRST_HUE in screens.js.
    The card screens' colours sit in screens.js under HUES ---------- */
 :root,:root[data-hue=violet]{--L1:#a79fe6;--L2:#1b1338;--L3:#f3eefb;--L4:#231a40;--L5:#63587f;--L6:#2b1d5c;--L7:#fbf6ff;--D1:#282049;--D2:#efe9ff;--D3:#1e1938;--D4:#ece6fb;--D5:#afa6cf;--D6:#ecd093;--D7:#22170a}
 :root[data-hue=clay]{--L1:#e88b5e;--L2:#2b1108;--L3:#fbeee2;--L4:#2f150b;--L5:#7d5544;--L6:#451a0d;--L7:#fff3e6;--D1:#4c2113;--D2:#ffeadb;--D3:#2f1810;--D4:#fbe6d8;--D5:#cba491;--D6:#f0c48c;--D7:#2b1108}
@@ -102,7 +102,7 @@ form label{display:block;margin-top:14px;font-size:15px;font-weight:700}form inp
 .week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;text-align:center;font-size:15px}.week i{display:block;width:30px;height:39px;margin:0 auto 5px;mask:var(--egg2) 0 0/100% 100%;-webkit-mask:var(--egg2) 0 0/100% 100%;background:color-mix(in srgb,var(--ink) 13%,transparent)}.week .on i{background:#5fb4bd}.week .now{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.nums dt{font-size:14px;color:var(--soft)}.nums dd{font:700 27px/1.1 var(--serif)}.nums div{display:flex;flex-direction:column-reverse}
 .load{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;text-align:center;font-size:14px}.load i{display:block;margin:3px auto 5px;width:62%;background:#b98a4a;border-radius:3px 3px 0 0}.load b{font-family:var(--serif)}
-.sets{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.sets .switch button{padding:0 13px}.small .again{min-height:46px;font-size:16px;padding:0 16px}.small{gap:8px}
+.sets{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.sets .switch button{padding:0 13px}.sets [data-set^="hue:"]{display:flex;align-items:center;gap:6px;padding:0 10px}.sets [data-set^="hue:"]::before{content:"";width:12px;height:12px;background:#a79fe6}.sets [data-set="hue:clay"]::before{background:#e88b5e}.sets [data-set="hue:fern"]::before{background:#9dbf62}@media(max-width:374px){.sets{grid-template-columns:1fr;justify-items:start;gap:4px}.sets .switch{margin-bottom:8px}}@media(max-width:400px){.sets [data-set^="hue:"]::before{width:9px;height:12px}.sets [data-set^="hue:"]{gap:5px;padding:0 8px}}.small .again{min-height:46px;font-size:16px;padding:0 16px}.small{gap:8px}
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- first visit ---------- */

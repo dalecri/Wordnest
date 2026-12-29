@@ -29,13 +29,15 @@ const keep = () => { saveProgress(S.prog); saveNest(S.nest); };
 
 /* ---------- KNOBS: the card screens' colours. Pale eggs lie on the deep one, dark eggs on the pale one ---------- */
 const HUES = { violet: { deep: "#4e4299", pale: "#c5bff2" }, clay: { deep: "#97401f", pale: "#f4c5a0" }, fern: { deep: "#3e642f", pale: "#d0e2a2" } };
-const hue = () => HUES[document.documentElement.dataset.hue] || HUES.violet;
+const FIRST_HUE = "violet";   // the colour a new visitor gets
+const hue = () => HUES[document.documentElement.dataset.hue] || HUES[FIRST_HUE];
 const fieldOf = deck => lightness(birdFor(deck).base) > .3 ? hue().deep : hue().pale;
 
 /* ---------- look: follows the device unless you pick one ---------- */
 function applyLook() {
   const l = S.prefs && S.prefs.look, r = document.documentElement;
   if (l === "light" || l === "dark") r.dataset.look = l; else delete r.dataset.look;
+  r.dataset.hue = HUES[S.prefs && S.prefs.hue] ? S.prefs.hue : FIRST_HUE;
 }
 const isDark = () => { const r = document.documentElement; const l = r.dataset.look || r.dataset.theme; return l ? l === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 function setField(colour) {
@@ -276,7 +278,7 @@ function statsSheet() {
     <div class="week">${["M", "T", "W", "T", "F", "S", "S"].map((l, i) => { const k = dayKey(addDays(mon, i)); return `<span class="${days.includes(k) ? "on" : ""} ${k === dayKey(now) ? "now" : ""}"><i></i>${l}</span>`; }).join("")}</div>
     <dl class="nums"><div><dt>Longest</dt><dd>${best}</dd></div><div><dt>Known</dt><dd>${known}</dd></div><div><dt>On the way</dt><dd>${warm}</dd></div><div><dt>Grammar</dt><dd>${acc.attempts ? Math.round(100 * acc.correct / acc.attempts) + "%" : "0%"}</dd></div></dl>
     <h3>Words coming back</h3><div class="load">${load.map((n, i) => `<div><b>${n || ""}</b><i style="height:${Math.round(n / top * 56) + 3}px"></i><span>${i ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][addDays(now, i).getDay()] : "Today"}</span></div>`).join("")}</div>
-    <h3>Settings</h3><div class="sets"><label>Eggs a day</label>${pick("goal", goal(), [[5, 5], [12, 12], [20, 20]])}<label>French</label>${pick("accent", p.accent || "qc", [["qc", "Quebec"], ["fr", "France"]])}<label>Spanish hints</label>${pick("es", spanishOn(), [[true, "On"], [false, "Off"]])}<label>Look</label>${pick("look", p.look || "auto", [["auto", "Auto"], ["light", "Day"], ["dark", "Night"]])}</div>
+    <h3>Settings</h3><div class="sets"><label>Eggs a day</label>${pick("goal", goal(), [[5, 5], [12, 12], [20, 20]])}<label>French</label>${pick("accent", p.accent || "qc", [["qc", "Quebec"], ["fr", "France"]])}<label>Spanish hints</label>${pick("es", spanishOn(), [[true, "On"], [false, "Off"]])}<label>Colour</label>${pick("hue", document.documentElement.dataset.hue, [["violet", "Violet"], ["clay", "Clay"], ["fern", "Fern"]])}<label>Look</label>${pick("look", p.look || "auto", [["auto", "Auto"], ["light", "Day"], ["dark", "Night"]])}</div>
     <div class="gorow small"><button class="again" data-do="save">Save a backup</button><button class="again" data-do="load">Load a backup</button><button class="again" data-do="redo">Redo setup</button><button class="again" data-do="reset">Forget known words</button></div><input id="file" type="file" accept=".json,application/json" hidden>`);
 }
 function backup() { return JSON.stringify({ app: "wordnest", v: 1, saved: dayKey(new Date()), progress: S.prog, nest: S.nest, mine: S.mine, prefs: S.prefs, grammar: S.grammar }); }

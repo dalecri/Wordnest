@@ -18,7 +18,7 @@
 
 /* ---------- KNOBS: the main colours. Each has a day set (L) and a night set (D):
    1 background, 2 text on it, 3 sheets, 4 text on sheets, 5 quiet text, 6 Start button, 7 its text.
-   To try another set, change data-hue="violet" in index.template.html to clay or fern.
+   People pick one in settings. The one a new visitor gets is FIRST_HUE in screens.js.
    The card screens' colours sit in screens.js under HUES ---------- */
 :root,:root[data-hue=violet]{--L1:#a79fe6;--L2:#1b1338;--L3:#f3eefb;--L4:#231a40;--L5:#63587f;--L6:#2b1d5c;--L7:#fbf6ff;--D1:#282049;--D2:#efe9ff;--D3:#1e1938;--D4:#ece6fb;--D5:#afa6cf;--D6:#ecd093;--D7:#22170a}
 :root[data-hue=clay]{--L1:#e88b5e;--L2:#2b1108;--L3:#fbeee2;--L4:#2f150b;--L5:#7d5544;--L6:#451a0d;--L7:#fff3e6;--D1:#4c2113;--D2:#ffeadb;--D3:#2f1810;--D4:#fbe6d8;--D5:#cba491;--D6:#f0c48c;--D7:#2b1108}
@@ -120,7 +120,7 @@ form label{display:block;margin-top:14px;font-size:15px;font-weight:700}form inp
 .week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;text-align:center;font-size:15px}.week i{display:block;width:30px;height:39px;margin:0 auto 5px;mask:var(--egg2) 0 0/100% 100%;-webkit-mask:var(--egg2) 0 0/100% 100%;background:color-mix(in srgb,var(--ink) 13%,transparent)}.week .on i{background:#5fb4bd}.week .now{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.nums dt{font-size:14px;color:var(--soft)}.nums dd{font:700 27px/1.1 var(--serif)}.nums div{display:flex;flex-direction:column-reverse}
 .load{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;text-align:center;font-size:14px}.load i{display:block;margin:3px auto 5px;width:62%;background:#b98a4a;border-radius:3px 3px 0 0}.load b{font-family:var(--serif)}
-.sets{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.sets .switch button{padding:0 13px}.small .again{min-height:46px;font-size:16px;padding:0 16px}.small{gap:8px}
+.sets{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.sets .switch button{padding:0 13px}.sets [data-set^="hue:"]{display:flex;align-items:center;gap:6px;padding:0 10px}.sets [data-set^="hue:"]::before{content:"";width:12px;height:12px;background:#a79fe6}.sets [data-set="hue:clay"]::before{background:#e88b5e}.sets [data-set="hue:fern"]::before{background:#9dbf62}@media(max-width:374px){.sets{grid-template-columns:1fr;justify-items:start;gap:4px}.sets .switch{margin-bottom:8px}}@media(max-width:400px){.sets [data-set^="hue:"]::before{width:9px;height:12px}.sets [data-set^="hue:"]{gap:5px;padding:0 8px}}.small .again{min-height:46px;font-size:16px;padding:0 16px}.small{gap:8px}
 #toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- first visit ---------- */
@@ -1367,13 +1367,15 @@ const keep = () => { saveProgress(S.prog); saveNest(S.nest); };
 
 /* ---------- KNOBS: the card screens' colours. Pale eggs lie on the deep one, dark eggs on the pale one ---------- */
 const HUES = { violet: { deep: "#4e4299", pale: "#c5bff2" }, clay: { deep: "#97401f", pale: "#f4c5a0" }, fern: { deep: "#3e642f", pale: "#d0e2a2" } };
-const hue = () => HUES[document.documentElement.dataset.hue] || HUES.violet;
+const FIRST_HUE = "violet";   // the colour a new visitor gets
+const hue = () => HUES[document.documentElement.dataset.hue] || HUES[FIRST_HUE];
 const fieldOf = deck => lightness(birdFor(deck).base) > .3 ? hue().deep : hue().pale;
 
 /* ---------- look: follows the device unless you pick one ---------- */
 function applyLook() {
   const l = S.prefs && S.prefs.look, r = document.documentElement;
   if (l === "light" || l === "dark") r.dataset.look = l; else delete r.dataset.look;
+  r.dataset.hue = HUES[S.prefs && S.prefs.hue] ? S.prefs.hue : FIRST_HUE;
 }
 const isDark = () => { const r = document.documentElement; const l = r.dataset.look || r.dataset.theme; return l ? l === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
 function setField(colour) {
@@ -1614,7 +1616,7 @@ function statsSheet() {
     <div class="week">${["M", "T", "W", "T", "F", "S", "S"].map((l, i) => { const k = dayKey(addDays(mon, i)); return `<span class="${days.includes(k) ? "on" : ""} ${k === dayKey(now) ? "now" : ""}"><i></i>${l}</span>`; }).join("")}</div>
     <dl class="nums"><div><dt>Longest</dt><dd>${best}</dd></div><div><dt>Known</dt><dd>${known}</dd></div><div><dt>On the way</dt><dd>${warm}</dd></div><div><dt>Grammar</dt><dd>${acc.attempts ? Math.round(100 * acc.correct / acc.attempts) + "%" : "0%"}</dd></div></dl>
     <h3>Words coming back</h3><div class="load">${load.map((n, i) => `<div><b>${n || ""}</b><i style="height:${Math.round(n / top * 56) + 3}px"></i><span>${i ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][addDays(now, i).getDay()] : "Today"}</span></div>`).join("")}</div>
-    <h3>Settings</h3><div class="sets"><label>Eggs a day</label>${pick("goal", goal(), [[5, 5], [12, 12], [20, 20]])}<label>French</label>${pick("accent", p.accent || "qc", [["qc", "Quebec"], ["fr", "France"]])}<label>Spanish hints</label>${pick("es", spanishOn(), [[true, "On"], [false, "Off"]])}<label>Look</label>${pick("look", p.look || "auto", [["auto", "Auto"], ["light", "Day"], ["dark", "Night"]])}</div>
+    <h3>Settings</h3><div class="sets"><label>Eggs a day</label>${pick("goal", goal(), [[5, 5], [12, 12], [20, 20]])}<label>French</label>${pick("accent", p.accent || "qc", [["qc", "Quebec"], ["fr", "France"]])}<label>Spanish hints</label>${pick("es", spanishOn(), [[true, "On"], [false, "Off"]])}<label>Colour</label>${pick("hue", document.documentElement.dataset.hue, [["violet", "Violet"], ["clay", "Clay"], ["fern", "Fern"]])}<label>Look</label>${pick("look", p.look || "auto", [["auto", "Auto"], ["light", "Day"], ["dark", "Night"]])}</div>
     <div class="gorow small"><button class="again" data-do="save">Save a backup</button><button class="again" data-do="load">Load a backup</button><button class="again" data-do="redo">Redo setup</button><button class="again" data-do="reset">Forget known words</button></div><input id="file" type="file" accept=".json,application/json" hidden>`);
 }
 function backup() { return JSON.stringify({ app: "wordnest", v: 1, saved: dayKey(new Date()), progress: S.prog, nest: S.nest, mine: S.mine, prefs: S.prefs, grammar: S.grammar }); }
