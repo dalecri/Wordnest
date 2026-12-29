@@ -3,7 +3,8 @@
 
 Edit these, then run:  python3 build.py
   js/app.js        words, quizzes, how often words come back
-  js/egg.js        the birds, their eggs, the big 3D egg
+  js/egg.js        the birds and their pixel eggs
+  js/letters.js    the pixel letters (made once, no need to edit)
   js/nest.js       the nest
   js/screens.js    every screen and button
   css/app.css      colours, sizes, layout
@@ -23,7 +24,7 @@ fonts = "".join("@font-face{font-family:'%s';font-weight:%s;font-display:swap;sr
 
 def assemble(extra_head="", icons='<link rel="icon" href="icon.png">\n<link rel="apple-touch-icon" href="icon.png">', first_script=""):
     html = read("index.template.html")
-    scripts = first_script + "".join("<script>\n" + read("js/" + f) + "\n</script>\n" for f in ["deck.js", "grammar.js", "grammar-review.js", "app.js", "egg.js", "nest.js", "screens.js"])
+    scripts = first_script + "".join("<script>\n" + read("js/" + f) + "\n</script>\n" for f in ["deck.js", "grammar.js", "grammar-review.js", "app.js", "letters.js", "egg.js", "nest.js", "screens.js"])
     for a, b in [("<!--EXTRA_HEAD-->", extra_head), ("<!--ICONS-->", icons), ("/*FONTS*/", fonts), ("/*CSS*/", read("css/app.css")), ("<!--SCRIPTS-->", scripts)]:
         html = html.replace(a, b)
     return html

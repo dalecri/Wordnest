@@ -27,6 +27,11 @@ const state = c => stateOf(c.id, S.prog, S.nest);
 const knownWords = () => everything().filter(c => !c.ruleId && S.prog.m[c.id]);
 const keep = () => { saveProgress(S.prog); saveNest(S.nest); };
 
+/* ---------- KNOBS: the card screens' colours. Pale eggs lie on the deep one, dark eggs on the pale one ---------- */
+const HUES = { violet: { deep: "#4e4299", pale: "#c5bff2" }, clay: { deep: "#97401f", pale: "#f4c5a0" }, fern: { deep: "#3e642f", pale: "#d0e2a2" } };
+const hue = () => HUES[document.documentElement.dataset.hue] || HUES.violet;
+const fieldOf = deck => lightness(birdFor(deck).base) > .3 ? hue().deep : hue().pale;
+
 /* ---------- look: follows the device unless you pick one ---------- */
 function applyLook() {
   const l = S.prefs && S.prefs.look, r = document.documentElement;
@@ -36,7 +41,7 @@ const isDark = () => { const r = document.documentElement; const l = r.dataset.l
 function setField(colour) {
   const r = document.documentElement.style;
   if (!colour) { ["--field", "--on"].forEach(v => r.removeProperty(v)); }
-  else { const c = isDark() ? blend(colour, "#0c1311", .58) : colour; r.setProperty("--field", c); r.setProperty("--on", lightness(c) > .24 ? "#17130d" : "#fbf6ea"); if (stage) stage.field = c; }
+  else { const c = isDark() ? blend(colour, getComputedStyle(document.documentElement).getPropertyValue("--D1").trim(), .66) : colour; r.setProperty("--field", c); r.setProperty("--on", lightness(c) > .24 ? "#17130d" : "#fbf6ea"); }
   const t = $("meta[name=theme-color]"); if (t) t.content = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
 }
 
@@ -64,9 +69,9 @@ const nest = new Nest(nestCanvas); let stage = null;
 function getStage() { if (!stage) stage = new EggStage(stageCanvas); return stage; }
 function fillThumbs(root = document) {
   const list = [...root.querySelectorAll("canvas[data-egg]")];
-  list.forEach(c => { c.height = Math.min(270, Math.round((+c.dataset.h || 84) * Math.min(3, devicePixelRatio || 1))); c.width = Math.round(c.height * .823); });
   // a few eggs per frame, so the screen itself shows at once
-  const some = () => { const t = performance.now(); while (list.length && performance.now() - t < 32) { const c = list.shift(); if (!c.isConnected) continue; c.getContext("2d").drawImage(eggThumb(c.dataset.egg.split(":")[0], 0), 0, 0, c.width, c.height); c.removeAttribute("data-egg"); } if (list.length) requestAnimationFrame(some); }; some();
+  list.forEach(c => { c.style.height = (+c.dataset.h || 84) + "px"; });
+  const some = () => { const t = performance.now(); while (list.length && performance.now() - t < 32) { const c = list.shift(); if (!c.isConnected) continue; placeEgg(c, c.dataset.egg.split(":")[0], +c.dataset.h || 84); c.removeAttribute("data-egg"); } if (list.length) requestAnimationFrame(some); }; some();
 }
 
 function go(screen) {
@@ -150,7 +155,7 @@ function drawStudy() {
 }
 const dots = () => { let h = ""; for (let i = 0; i < S.total; i++) h += `<i class="${i < S.done ? "on" : ""}"></i>`; return h; };
 function showEgg(from) {
-  const q = S.queue[0]; S.peeked = S.side = false; setField(birdFor(q.card.deck).field);
+  const q = S.queue[0]; S.peeked = S.side = false; setField(fieldOf(q.card.deck));
   getStage().show(eggOf(q.card), from); drawInfo(); $(".dots").innerHTML = dots();
 }
 function drawInfo() {
@@ -191,7 +196,7 @@ function drawQuiz() {
 }
 const onShell = q => q.kind === "gender" || q.kind === "mc";
 function showQuestion(from) {
-  const q = S.quiz[S.qi]; setField(birdFor(q.card.deck).field); getStage().show({ ...eggOf(q.card), front: onShell(q) ? q.prompt : "", back: "" }, from); drawAsk();
+  const q = S.quiz[S.qi]; setField(fieldOf(q.card.deck)); getStage().show({ ...eggOf(q.card), front: onShell(q) ? q.prompt : "", back: "" }, from); drawAsk();
 }
 function drawAsk() {
   const q = S.quiz[S.qi], done = !!S.status; let h = "";
@@ -295,10 +300,10 @@ function drawOnboard() { if (!S.ob) S.ob = { step: 0, why: "", level: "", goal: 
 function obDraw() {
   const o = S.ob, name = obSteps(o)[o.step], ask = { why: ["What's it for?", WHY, "why"], level: ["How's your French?", LEVELS, "level"], goal: ["Eggs a day?", GOALS.map(g => ({ id: g.id, title: String(g.id), sub: g.sub.split("· ")[1] })), "goal"], accent: ["Which French?", ACCENTS.map(a => ({ id: a.id, title: a.title })), "accent"] }[name];
   const bar = `<header class="bar study">${o.step ? `<button class="round" data-do="obback" aria-label="Back">${I.back}</button>` : `<span></span>`}<button class="text" data-do="obskip">Skip</button></header>`;
-  if (ask) { if (stage) stage.clear(); const eggs = { why: ["chipping", "loon", "crow", "robin"], level: ["owl", "goose", "osprey"], goal: ["robin", "robin", "robin"], accent: ["crow", "murre"] }; setField({ why: "#5b7a66", level: "#33517a", goal: "#b9653a", accent: "#2f6f78" }[name]);
+  if (ask) { if (stage) stage.clear(); const eggs = { why: ["chipping", "loon", "crow", "robin"], level: ["owl", "goose", "osprey"], goal: ["robin", "robin", "robin"], accent: ["crow", "murre"] }; setField(o.step % 2 ? hue().pale : hue().deep);
     const deckOf = b => Object.keys(BIRD_OF).find(k => BIRD_OF[k] === b);
     put(`<div class="sit ob">${bar}<h1>${ask[0]}</h1><div class="picks">${ask[1].map((x, i) => `<button data-ob="${ask[2]}:${x.id}" aria-pressed="${String(o[ask[2]]) === String(x.id)}">${name === "goal" ? `<span class="heap">${"<canvas></canvas>".repeat(i + 1).replace(/<canvas>/g, () => `<canvas data-egg="basics:0" data-h="40" aria-hidden="true">`)}</span>` : `<canvas data-egg="${deckOf(eggs[name][i])}:0" data-h="64" aria-hidden="true"></canvas>`}<b>${esc(x.title)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ""}</button>`).join("")}</div></div>`); return; }
-  const c = name === "check" ? o.check[o.ci] : null; setField(c ? birdFor(c.deck).field : BIRDS.robin.field); S.side = false;
+  const c = name === "check" ? o.check[o.ci] : null; setField(fieldOf(c ? c.deck : "basics")); S.side = false;
   if (!$(".ob .stage")) { put(`<div class="sit ob">${bar}<h1></h1><div class="stage" tabindex="0" role="button"></div><footer class="acts"></footer></div>`); $(".stage").append(stageCanvas); wireStage(getStage()); }
   $(".ob h1").textContent = c ? "Know this one?" : "Wordnest"; const el = $(".stage");
   $(".acts").innerHTML = c ? `<button class="again" data-do="obno">Not yet</button><button class="got" data-do="obyes">I know it</button>` : `<button class="go wide" data-do="obnext">Let's go</button>`;
@@ -354,7 +359,7 @@ document.addEventListener("keydown", e => {
   if (S.screen === "quiz") { const q = S.quiz[S.qi]; if (/^[1-4]$/.test(k)) hit(() => choose(+k - 1)); else if (k === "Enter" && !onButton) hit(S.status ? nextQuestion : checkLine); else if (k === "Backspace" && q.bank && !S.status) hit(() => { S.picked.pop(); drawAsk(); }); else if (/^s$/i.test(k)) hit(DO.voice); }
 });
 let sizing; addEventListener("resize", () => { cancelAnimationFrame(sizing); sizing = requestAnimationFrame(() => { if (nestCanvas.isConnected) nest.paint(); if (stage && stageCanvas.isConnected) stage.wake(); }); });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (S.queue[0] && S.screen === "study") setField(birdFor(S.queue[0].card.deck).field); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (S.queue[0] && S.screen === "study") setField(fieldOf(S.queue[0].card.deck)); });
 
 /* ---------- start ---------- */
 function start() {

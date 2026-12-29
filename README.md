@@ -8,10 +8,11 @@ Edit a file, then run `python3 build.py`. It makes one file, `index.html`.
 | File | What's in it |
 | --- | --- |
 | `js/app.js` | words, quizzes, how often words come back, Spanish hints |
-| `js/egg.js` | the birds, their egg colours, the big 3D egg |
-| `js/nest.js` | the nest |
+| `js/egg.js` | the birds and their pixel eggs |
+| `js/nest.js` | the nest, in pixels or smooth ribbons |
+| `js/letters.js` | the pixel letters (made once) |
 | `js/screens.js` | every screen and button |
-| `css/app.css` | home colours, sizes, layout |
+| `css/app.css` | the main colours (violet, clay, fern), sizes, layout |
 | `js/grammar.js`, `js/grammar-review.js` | grammar lessons, mistakes list |
 | `vocabulary.json` | the word list |
 
@@ -29,4 +30,4 @@ Same keys as the first version: `wordnest.progress.v2`, `wordnest.prefs.v1`, `wo
 ## Check
 `node --test tests/grammar.test.cjs`
 
-Fonts: Averia Serif Libre and Albert Sans (SIL OFL). Egg colours follow the egg descriptions on All About Birds.
+Fonts: Averia Serif Libre and Albert Sans (SIL OFL). The larger pixel letters are Averia Serif Libre set on a square grid; the smallest are drawn by hand. Egg colours follow the egg descriptions on All About Birds.

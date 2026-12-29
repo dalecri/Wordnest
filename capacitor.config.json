@@ -2,12 +2,12 @@
   "appId": "com.twostorytails.wordnest",
   "appName": "WordNest",
   "webDir": "www",
-  "backgroundColor": "#79bdb9",
+  "backgroundColor": "#a79fe6",
   "android": {
-    "backgroundColor": "#79bdb9"
+    "backgroundColor": "#a79fe6"
   },
   "ios": {
-    "backgroundColor": "#79bdb9",
+    "backgroundColor": "#a79fe6",
     "contentInset": "never"
   }
 }
