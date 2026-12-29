@@ -47,21 +47,34 @@ function setField(colour) {
   const t = $("meta[name=theme-color]"); if (t) t.content = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
 }
 
-/* ---------- voice ---------- */
-let tts, talkTimer;
+/* ---------- voice ----------
+   The app has no sounds of its own: it asks the browser (or the phone) to say the word.
+   To keep that clean: it picks a proper French voice instead of the first one on the list, hands it a finished
+   sentence, and closes the browser's voice as soon as the word is over, so nothing is left running. */
+let tts, talkTimer, hush;
+// the robot voices that newer Macs and iPads list beside the good ones, and old joke voices
+const ROBOTS = /\b(eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley|espeak)\b/i;
+const NICE = /natural|neural|premium|enhanced|amélie|amelie|chantal|thomas|audrey|aurélie|aurelie|marie|google/i;
+function frenchVoice(fr) {
+  const code = v => (v.lang || "").replace("_", "-").toLowerCase(), score = v => (code(v) === fr.toLowerCase() ? 4 : 0) + (ROBOTS.test(v.name + " " + v.voiceURI) ? -6 : 0) + (NICE.test(v.name) ? 1 : 0);
+  return speechSynthesis.getVoices().filter(v => /^fr\b/.test(code(v))).sort((a, b) => score(b) - score(a))[0];
+}
 function say(word) {
-  const text = word.replace(/…/g, "").trim(), fr = S.prefs && S.prefs.accent === "fr" ? "fr-FR" : "fr-CA", cap = window.Capacitor;
+  const fr = S.prefs && S.prefs.accent === "fr" ? "fr-FR" : "fr-CA", cap = window.Capacitor;
+  let text = word.replace(/…/g, "").replace(/\s*[→+·/]\s*/g, ", ").trim(); if (!/[.!?]$/.test(text)) text += ".";   // a full stop lets the voice finish instead of cutting off
   // in the phone app, use the phone's own voice (Android's web view has none)
   if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.registerPlugin) {
     if (!tts) tts = cap.registerPlugin("TextToSpeech"); const other = fr === "fr-CA" ? "fr-FR" : "fr-CA";
     tts.isLanguageSupported({ lang: fr }).then(r => tts.speak({ text, lang: r && r.supported === false ? other : fr, rate: VOICE_SPEED })).catch(e => console.warn("Wordnest voice:", e)); return;
   }
   if (!("speechSynthesis" in window)) return toast("This browser can't speak. Try Safari or Chrome.");
-  if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text); u.lang = fr; u.rate = VOICE_SPEED;
-  const n = l => (l || "").replace("_", "-").toLowerCase(), voices = speechSynthesis.getVoices(), v = voices.find(v => n(v.lang) === fr.toLowerCase()) || voices.find(v => n(v.lang).startsWith("fr"));
-  if (v) u.voice = v; u.onerror = e => console.warn("Wordnest voice:", e.error); speechSynthesis.speak(u);
+  clearTimeout(hush); if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text), v = frenchVoice(fr); u.lang = v ? v.lang.replace("_", "-") : fr; u.rate = VOICE_SPEED; if (v) u.voice = v;
+  const quiet = after => { clearTimeout(hush); hush = setTimeout(() => speechSynthesis.cancel(), after); };
+  u.onend = () => { if (say.now === u) quiet(250); }; u.onerror = e => { if (say.now !== u) return; quiet(250); console.warn("Wordnest voice:", e.error); };
+  say.now = u; speechSynthesis.speak(u); quiet(6000 + text.length * 160);   // and if the browser never says it has finished, close it anyway
 }
+addEventListener("pagehide", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); });
 function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(talkTimer); talkTimer = setTimeout(() => el.classList.remove("on"), 3200); }
 
 /* ---------- the two pictures are made once and moved between screens ---------- */
@@ -366,7 +379,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
 /* ---------- start ---------- */
 function start() {
   applyLook(); if ("speechSynthesis" in window) speechSynthesis.getVoices();
-  const ready = document.fonts && document.fonts.load ? Promise.all(["700 20px 'Averia Serif Libre'", "400 20px 'Averia Serif Libre'"].map(f => document.fonts.load(f))) : Promise.resolve();
+  const ready = document.fonts && document.fonts.load ? Promise.all(["700 20px 'Averia Serif Libre'", "400 20px 'Averia Serif Libre'", "700 20px 'Albert Sans'"].map(f => document.fonts.load(f))) : Promise.resolve();
   Promise.race([ready, new Promise(r => setTimeout(r, 1500))]).then(() => go(S.prefs ? "home" : "onboard"));
 }
 start();

@@ -60,7 +60,7 @@ class Nest {
     let at = (d[d.length - 1] - g.measureText(text).width) / 2, j = 1;
     for (const ch of text) { const w = g.measureText(ch).width, c = at + w / 2; while (j < d.length - 1 && d[j] < c) j++; const f = (c - d[j - 1]) / (d[j] - d[j - 1] || 1), x = p[j - 1][0] + (p[j][0] - p[j - 1][0]) * f, y = p[j - 1][1] + (p[j][1] - p[j - 1][1]) * f; g.save(); g.translate(x, y); g.rotate(Math.atan2(p[j][1] - p[j - 1][1], p[j][0] - p[j - 1][0])); g.fillText(ch, 0, width * .04); g.restore(); at += w; }
   }
-  measure(text, width) { if (NEST_KNOBS.pixel) return wordWidth(9, text) + 11; const g = this.cv.getContext("2d"); g.font = "700 " + width * .8 + "px 'Averia Serif Libre', Georgia, serif"; return g.measureText(text).width + width * 1.3; }
+  measure(text, width) { if (NEST_KNOBS.pixel) return wordWidth(text) + 11; const g = this.cv.getContext("2d"); g.font = "700 " + width * .8 + "px 'Averia Serif Libre', Georgia, serif"; return g.measureText(text).width + width * 1.3; }
 
   layout() {
     const dpr = Math.min(2.5, devicePixelRatio || 1), w = this.cv.clientWidth, h = this.cv.clientHeight; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
@@ -126,8 +126,8 @@ class Nest {
     const at = q => { let i = 1; while (i < n - 1 && pts[i][u] < q) i++; const f = Math.max(0, Math.min(1, (q - pts[i - 1][u]) / (pts[i][u] - pts[i - 1][u] || 1))); return Math.round(pts[i - 1][v] + (pts[i][v] - pts[i - 1][v]) * f) + (flat ? lift : 0); };
     for (const pass of [0, 1]) for (let q = from; q <= to; q++) { const m = at(q), end = q === from || q === to; for (let j = -1; j <= W; j++) { const edge = j < 0 || j === W || end; if (edge !== !pass) continue; if (end && (j < 0 || j === W)) continue; const c = edge ? line : j === 0 && W > 2 ? tones[0] : j >= W - (W > 7 ? 2 : 1) ? tones[2] : tones[1]; flat ? put(q, m + top + j, c) : put(m + top + j, q + lift, c); } }
     // words only go on ribbons that lie flat enough to read
-    const tw = text ? wordWidth(9, text) : 0; if (!text || !flat || to - from < tw + 1 || Math.abs(b[1] - a[1]) > (to - from) * .85) return;
-    const ink = packed(NEST_KNOBS.ink); let x = Math.round((from + to) / 2 - wordWidth(9, text) / 2); for (const ch of text) { const g = glyphOf(9, ch), y = at(x + (g[0] >> 1)) + top + (W >= 11 ? 8 : 7); setLetters(9, ch, x, y, (X, Y) => put(X, Y, ink)); x += g[3]; }
+    const tw = text ? wordWidth(text) : 0; if (!text || !flat || to - from < tw + 1 || Math.abs(b[1] - a[1]) > (to - from) * .85) return;
+    const ink = packed(NEST_KNOBS.ink); let x = Math.round((from + to) / 2 - wordWidth(text) / 2); for (const ch of text) { const g = glyphOf(ch), y = at(x + (g[0] >> 1)) + top + (W >= 11 ? 8 : 7); setLetters(ch, x, y, (X, Y) => put(X, Y, ink)); x += g[3]; }
   }
   // new words slide into place one after the other
   weave() {

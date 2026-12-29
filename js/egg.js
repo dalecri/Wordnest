@@ -3,7 +3,8 @@
    Every collection is the egg of a real bird that lives in Quebec.
    This file draws them as pixel art: every egg is set square by square
    on one grid, from a few flat tones and little hand-drawn stamps. The
-   same code draws the small eggs and the big one you study with.
+   same code draws the small eggs and the big one you study with. The word on
+   the big egg is normal lettering, laid on top so it stays easy to read.
    Egg colours follow the "Egg Description" on allaboutbirds.org.
    ============================================================ */
 
@@ -11,9 +12,11 @@
 const EGG_KNOBS = {
   width: .75,        // how fat an egg is (0.65 slim, 0.85 round)
   turnStiffness: 95, // how fast an egg turns over when you tap it
-  big: 104,          // squares from top to bottom in the big egg (fewer = chunkier, but long words need room)
+  big: 104,          // squares from top to bottom in the big egg (fewer = chunkier)
   small: 32,         // the same for the eggs in the lists
   tiny: 22,          // and for the tiny ones
+  font: "'Albert Sans', system-ui, sans-serif", // the words on the big egg: normal letters, not pixels
+  biggest: 27,       // how large a short word gets, in squares
   shade: "#2b1a52",  // the shadows lean towards this colour
   glow: "#fff6dc"    // and the light towards this one
 };
@@ -21,19 +24,19 @@ const EGG_KNOBS = {
 /* The birds. base = shell colour, marks = spots on it, ink = lettering colour,
    point = how pointy (0 round, .25 pointy). */
 const BIRDS = {
-  robin:     { fr: "Merle d'Amérique",      en: "American robin",       base: "#5fb4bd", base2: "#7cc7c9", ink: "#10292e", point: .13, marks: [] },
+  robin:     { fr: "Merle d'Amérique",      en: "American robin",       base: "#5fb4bd", base2: "#7cc7c9", ink: "#0a1a1e", point: .13, marks: [] },
   chickadee: { fr: "Mésange à tête noire",  en: "Black-capped chickadee", base: "#f3eee4", base2: "#fbf8f1", ink: "#2b1c16", point: .12, marks: [["dot", ["#9c4f34", "#b56a4b"], 330, .008, .026, .55]] },
   killdeer:  { fr: "Pluvier kildir",        en: "Killdeer",             base: "#d3bd93", base2: "#c5ac80", ink: "#1d1409", point: .24, marks: [["blotch", ["#2a1d14", "#3a291b"], 90, .02, .075, .35], ["dot", ["#2a1d14"], 130, .008, .022, .2], ["blotch", ["#8d7a68"], 26, .03, .06, .3]] },
-  crow:      { fr: "Corneille d'Amérique",  en: "American crow",        base: "#8fae9a", base2: "#7f9f86", ink: "#141b12", point: .15, marks: [["blotch", ["#4c4a33", "#5d5a40"], 100, .02, .07, .7], ["blotch", ["#7d8078"], 40, .02, .06, .5], ["dot", ["#46422c"], 170, .008, .02, .4]] },
+  crow:      { fr: "Corneille d'Amérique",  en: "American crow",        base: "#8fae9a", base2: "#7f9f86", ink: "#0b100a", point: .15, marks: [["blotch", ["#4c4a33", "#5d5a40"], 100, .02, .07, .7], ["blotch", ["#7d8078"], 40, .02, .06, .5], ["dot", ["#46422c"], 170, .008, .02, .4]] },
   goose:     { fr: "Bernache du Canada",    en: "Canada goose",         base: "#efe6d2", base2: "#f6efe0", ink: "#2a2118", point: .1,  marks: [] },
   swallow:   { fr: "Hirondelle rustique",   en: "Barn swallow",         base: "#f5e9e0", base2: "#fbf3ec", ink: "#2c1a14", point: .17, marks: [["dot", ["#8a4a30", "#a15f3d"], 230, .009, .032, .6], ["dot", ["#9a8fae", "#8f8c92"], 90, .012, .034, .6]] },
   jay:       { fr: "Geai bleu",             en: "Blue jay",             base: "#a9bfb8", base2: "#b8c6b4", ink: "#1b2016", point: .13, marks: [["dot", ["#6b5337", "#7c6343"], 320, .009, .034, .35], ["blotch", ["#8c8a7a"], 24, .02, .05, .4]] },
-  catbird:   { fr: "Moqueur chat",          en: "Gray catbird",         base: "#1f8f8a", base2: "#2ba19a", ink: "#041e1e", point: .12, marks: [] },
+  catbird:   { fr: "Moqueur chat",          en: "Gray catbird",         base: "#2aa39c", base2: "#38b2aa", ink: "#031516", point: .12, marks: [] },
   oriole:    { fr: "Oriole de Baltimore",   en: "Baltimore oriole",     base: "#dfe5e6", base2: "#e9ecea", ink: "#22191a", point: .16, marks: [["scrawl", ["#33241f", "#4a342b"], 34, .008, .016, .55], ["blotch", ["#8f85a3"], 26, .02, .05, .5], ["dot", ["#3a2a24"], 60, .008, .02, .5]] },
   loon:      { fr: "Plongeon huard",        en: "Common loon",          base: "#6b5836", base2: "#7a6640", ink: "#f4ead2", point: .17, marks: [["blotch", ["#241a10", "#2f2214"], 70, .018, .06, .2], ["dot", ["#1f160d"], 110, .008, .02, .2]] },
   blackbird: { fr: "Carouge à épaulettes",  en: "Red-winged blackbird", base: "#a5cfc9", base2: "#b4d8d0", ink: "#17120f", point: .16, marks: [["scrawl", ["#1f1614", "#33211c"], 46, .008, .017, .8], ["blotch", ["#7f7391"], 20, .02, .05, .8], ["dot", ["#1f1614"], 50, .008, .024, .7]] },
-  peregrine: { fr: "Faucon pèlerin",        en: "Peregrine falcon",     base: "#d9a478", base2: "#c98a5c", ink: "#24100a", point: .08, marks: [["blotch", ["#8a3a22", "#a04a2b"], 130, .02, .09, .3], ["dot", ["#6f2b1a"], 260, .006, .02, .1]] },
-  murre:     { fr: "Guillemot marmette",    en: "Common murre",         base: "#2f8a86", base2: "#419c92", ink: "#f2f6ea", point: .3,  marks: [["scrawl", ["#0f1a1a", "#14211f"], 52, .009, .022, .1], ["blotch", ["#101c1b"], 34, .02, .06, .3]] },
+  peregrine: { fr: "Faucon pèlerin",        en: "Peregrine falcon",     base: "#d9a478", base2: "#c98a5c", ink: "#190a06", point: .08, marks: [["blotch", ["#8a3a22", "#a04a2b"], 130, .02, .09, .3], ["dot", ["#6f2b1a"], 260, .006, .02, .1]] },
+  murre:     { fr: "Guillemot marmette",    en: "Common murre",         base: "#2b807d", base2: "#378a82", ink: "#f2f6ea", point: .3,  marks: [["scrawl", ["#0f1a1a", "#14211f"], 52, .009, .022, .1], ["blotch", ["#101c1b"], 34, .02, .06, .3]] },
   waxwing:   { fr: "Jaseur d'Amérique",     en: "Cedar waxwing",        base: "#a9bccb", base2: "#b7c7d2", ink: "#171b22", point: .14, marks: [["dot", ["#22242a", "#3b3c42"], 90, .01, .03, .3], ["dot", ["#7d8792"], 60, .012, .03, .3]] },
   osprey:    { fr: "Balbuzard pêcheur",     en: "Osprey",               base: "#eedcc2", base2: "#f3e4cd", ink: "#25100a", point: .12, marks: [["blotch", ["#6f2c1c", "#86391f"], 130, .03, .11, .85], ["dot", ["#7a3320"], 170, .008, .024, .4]] },
   chipping:  { fr: "Bruant familier",       en: "Chipping sparrow",     base: "#93c6d3", base2: "#a5d1da", ink: "#141a1e", point: .14, marks: [["scrawl", ["#241c22"], 14, .006, .012, .9], ["dot", ["#2a1f26", "#5a3a4a"], 80, .008, .026, .92]] },
@@ -43,7 +46,7 @@ const BIRDS = {
   razorbill: { fr: "Petit Pingouin",        en: "Razorbill",            base: "#ece7da", base2: "#f2eee4", ink: "#17110d", point: .2,  marks: [["blotch", ["#241813", "#3a251b"], 62, .03, .1, .9], ["dot", ["#2a1c15"], 90, .01, .026, .55]] },
   sandpiper: { fr: "Chevalier grivelé",     en: "Spotted sandpiper",    base: "#e3d3b6", base2: "#dccaa9", ink: "#20130b", point: .23, marks: [["dot", ["#6a3f26", "#7d4e30", "#4f2f1e"], 300, .009, .036, .45]] },
   song:      { fr: "Bruant chanteur",       en: "Song sparrow",         base: "#a6ccc0", base2: "#b4d3c4", ink: "#1f110c", point: .15, marks: [["blotch", ["#7a402a", "#8a4c33"], 110, .016, .055, .6], ["dot", ["#74392a", "#8d7c98"], 240, .008, .024, .4]] },
-  thrush:    { fr: "Grive solitaire",       en: "Hermit thrush",        base: "#79b9cf", base2: "#8cc6d6", ink: "#0f2029", point: .14, marks: [["dot", ["#7a5a48"], 26, .008, .018, .6]] },
+  thrush:    { fr: "Grive solitaire",       en: "Hermit thrush",        base: "#79b9cf", base2: "#8cc6d6", ink: "#0a161d", point: .14, marks: [["dot", ["#7a5a48"], 26, .008, .018, .6]] },
   grackle:   { fr: "Quiscale bronzé",       en: "Common grackle",       base: "#b7c3c2", base2: "#a3b6ba", ink: "#1a120e", point: .16, marks: [["scrawl", ["#3a271d", "#51382a"], 26, .009, .02, .3], ["blotch", ["#5a4030"], 46, .015, .05, .4], ["blotch", ["#93877f"], 22, .02, .05, .4]] },
   merlin:    { fr: "Faucon émerillon",      en: "Merlin",               base: "#b0623c", base2: "#9c5330", ink: "#fbecd8", point: .08, marks: [["dot", ["#6b2c18", "#7c3620"], 520, .007, .026, .15], ["blotch", ["#74301b"], 50, .02, .07, .3]] },
   throat:    { fr: "Bruant à gorge blanche", en: "White-throated sparrow", base: "#bcd9d6", base2: "#c8dfda", ink: "#22131a", point: .15, marks: [["dot", ["#7b4350", "#8a4a34", "#9c8fae"], 420, .008, .028, .5], ["blotch", ["#84483c"], 26, .02, .05, .7]] },
@@ -153,33 +156,55 @@ const STAMPS = {
 ....#..#..`)
 };
 
-/* ---------- letters set on the grid (see letters.js) ---------- */
-const glyphOf = (size, ch) => { const F = LETTERS[size]; return F[ch] || F[({ "’": "'", "–": "-", "—": "-", " ": " ", "«": '"', "»": '"' })[ch]] || F[ch.normalize("NFD")[0]] || LETTERS[size]["?"]; };
-const wordWidth = (size, text) => { let w = 0; for (const ch of text) w += glyphOf(size, ch)[3]; return w - 1; };
-function setLetters(size, text, x, y, dot) {
-  for (const ch of text) { const [w, l, top, step, rows] = glyphOf(size, ch); if (w) rows.split(",").forEach((r, j) => { const b = parseInt(r, 36); for (let i = 0; i < w; i++) if (b >> (w - 1 - i) & 1) dot(x + l + i, y - top + j); }); x += step; }
+/* ---------- the little pixel letters on the nest (see letters.js) ---------- */
+const glyphOf = ch => LETTERS[ch] || LETTERS[({ "’": "'", "–": "-", "—": "-", " ": " ", "«": '"', "»": '"' })[ch]] || LETTERS[ch.normalize("NFD")[0]] || LETTERS["?"];
+const wordWidth = text => { let w = 0; for (const ch of text) w += glyphOf(ch)[3]; return w - 1; };
+function setLetters(text, x, y, dot) {
+  for (const ch of text) { const [w, l, top, step, rows] = glyphOf(ch); if (w) rows.split(",").forEach((r, j) => { const b = parseInt(r, 36); for (let i = 0; i < w; i++) if (b >> (w - 1 - i) & 1) dot(x + l + i, y - top + j); }); x += step; }
 }
-/* the biggest letters that fit on the egg, over as many lines as it takes */
-function fitWords(text, room) {
-  const tokens = []; for (const w of text.split(/\s+/)) { const p = w.split(/(?<=-)/); p.forEach((q, i) => tokens.push({ t: q, glue: i > 0 })); }
-  for (const size of [32, 26, 21, 17, 14, 9]) {
-    const lead = size === 9 ? 11 : Math.round(size * .94), rise = Math.round(size * .3);
-    for (let n = 1; n <= (size === 9 ? 6 : 4); n++) {
-      if (n * lead > EGG_KNOBS.big * .6 + (size === 9 ? 8 : 0)) break;
-      const base = i => Math.round((i - (n - 1) / 2) * lead + rise + EGG_KNOBS.big * .055), lines = [""]; let i = 0, ok = true;
-      for (const { t, glue } of tokens) { const L = lines[i], next = L ? L + (glue ? "" : " ") + t : t; if (wordWidth(size, next) <= room(base(i), size)) lines[i] = next; else if (L && i < n - 1 && wordWidth(size, t) <= room(base(i + 1), size)) { lines.push(t); i++; } else { ok = false; break; } }
-      if (ok && lines.length === n) return { size, lines, base };
-    }
+
+/* ---------- the word on the big egg: normal letters, as large as fits, over as many lines as it takes.
+   Sizes are in squares of the egg's grid, so the word grows with the egg ---------- */
+const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+const penFont = size => "700 " + size + "px " + EGG_KNOBS.font;
+function fitWords(text, bird) {
+  const N = EGG_KNOBS.big, half = N / 2, k = bird.point; pen.font = penFont(100); const wide = t => pen.measureText(t).width / 100;
+  const room = (y, size) => { let r = 99; for (const q of [y - size * .72, y + size * .12]) r = Math.min(r, eggRadius(Math.asin(Math.max(-1, Math.min(1, -q / half))), k) * half); return r * 2 - 9 - Math.max(0, size - 12) * .35; };
+  const tokens = []; for (const w of text.split(/\s+/)) w.split(/(?<=-)/).forEach((q, i) => tokens.push({ t: q, glue: i > 0 }));
+  for (let size = EGG_KNOBS.biggest; size >= 9; size -= .5) for (let n = 1; n <= 5; n++) {
+    const lead = size * 1.06; if (n * lead > N * .62) break;
+    const base = i => (i - (n - 1) / 2) * lead + size * .31 + N * .055, lines = [""]; let i = 0, ok = true;
+    for (const { t, glue } of tokens) { const L = lines[i], next = L ? L + (glue ? "" : " ") + t : t; if (wide(next) * size <= room(base(i), size)) lines[i] = next; else if (L && i < n - 1 && wide(t) * size <= room(base(i + 1), size)) { lines.push(t); i++; } else { ok = false; break; } }
+    if (ok && lines.length === n) return { size, lines: lines.map((t, i) => ({ t, y: base(i), w: wide(t) * size })) };
   }
   // one very long word: break it the way a French book would
   const w = text.split(/\s+/).sort((a, b) => b.length - a.length)[0], cut = /ment$/.test(w) ? w.length - 4 : Math.ceil(w.length / 2);
-  if (w.length < 8) return { size: 9, lines: [text.slice(0, 14)], base: () => 6 };
-  return fitWords(text.replace(w, w.slice(0, cut) + "- " + w.slice(cut)), room);
+  if (w.length < 8) return { size: 9, lines: [{ t: text.slice(0, 16), y: 6, w: 60 }] };
+  return fitWords(text.replace(w, w.slice(0, cut) + "- " + w.slice(cut)), bird);
 }
+/* write it on the canvas, on top of the egg. sides = the words on the front and the back, z = screen dots in one square */
+function writeWord(g, bird, sides, x, y, z, o) {
+  const N = EGG_KNOBS.big, half = N / 2, turn = Math.cos(o.yaw), side = sides[turn >= 0 ? 0 : 1];
+  const write = (g, words) => { g.font = penFont(words.size); g.textAlign = "center"; g.fillStyle = bird.ink; for (const l of words.lines) g.fillText(l.t, 0, l.y); };
+  g.save(); g.translate(x, y); g.rotate(-o.roll); g.scale(z, z); g.globalAlpha = o.seen;
+  // while the shell is open, each half keeps its own part of the word
+  if (o.cut) { g.beginPath(); for (let q = -half; q <= half; q++) g.lineTo(q, crackAt(q, N)); const far = o.cut === 1 ? N : -N; g.lineTo(half, far); g.lineTo(-half, far); g.clip(); }
+  if (Math.abs(turn) > .999) { if (side) write(g, side); return g.restore(); }
+  // while the egg turns, the word goes round the shell with it: each column of dots looks up the column it came from
+  const W = N * z, R = half * .76, pics = sides.map(words => {
+    if (!words) return null; if (words.pic && words.pic.W === W) return words.pic; const top = Math.max(0, Math.floor((half + words.lines[0].y - words.size) * z)), bottom = Math.min(W, Math.ceil((half + words.lines.at(-1).y + words.size * .35) * z));
+    const c = document.createElement("canvas"); c.width = W; c.height = bottom - top; const w = c.getContext("2d", { willReadFrequently: true }); w.setTransform(z, 0, 0, z, half * z, half * z - top); write(w, words);
+    return words.pic = { W, top, bottom, dots: new Uint32Array(w.getImageData(0, 0, W, bottom - top).data.buffer) };   // written once, then reused
+  }), on = pics.filter(Boolean); if (!on.length) return g.restore();
+  const top = Math.min(...on.map(p => p.top)), high = Math.max(...on.map(p => p.bottom)) - top; if (wrap.w !== W || wrap.h !== high) wrap = newSheet(W, high); wrap.d.fill(0);
+  const from = new Int32Array(W), pic = []; for (let X = 0; X < W; X++) { const q = ((X + .5) / z - half) / R; if (Math.abs(q) >= 1) continue; const a = Math.asin(q) - o.yaw, n = Math.cos(a) >= 0 ? 0 : 1; pic[X] = pics[n]; from[X] = Math.floor((R * Math.sin(n ? a + Math.PI : a) + half) * z); }
+  for (let Y = 0; Y < high; Y++) { const t = Math.asin(Math.max(-1, Math.min(1, 1 - (Y + top) / z / half))), r = (eggRadius(t, bird.point) * half - 1.5) * z, a = Math.max(0, Math.ceil(W / 2 - r)), b = Math.min(W, W / 2 + r); for (let X = a; X < b; X++) { const p = pic[X], y = Y + top; if (p && y >= p.top && y < p.bottom) wrap.d[Y * W + X] = p.dots[(y - p.top) * W + from[X]]; } }
+  g.drawImage(wrap.show(), -half, top / z - half, N, high / z); g.restore();
+}
+let wrap = { w: 0 };
 
-/* ---------- one face of an egg: which square holds a spot, which holds a letter ---------- */
-const INK = 99;
-function eggFace(bird, seed, N, text) {
+/* ---------- one face of an egg: which square holds a spot. The spots leave room for the word ---------- */
+function eggFace(bird, seed, N, words) {
   const f = new Uint8Array(N * N), R = rng(seed), k = bird.point, half = N / 2, at = (x, y) => y >= 0 && y < N && x >= 0 && x < N ? y * N + x : -1;
   let colour = 0;
   for (const [kind, colours, many, smin, smax, wreath] of bird.marks) {
@@ -199,13 +224,11 @@ function eggFace(bird, seed, N, text) {
     }
     colour += colours.length;
   }
-  if (text) {
-    const room = (y, size) => { let r = 99; for (const q of [y - size * .62, y]) r = Math.min(r, eggRadius(Math.asin(Math.max(-1, Math.min(1, -q / half))), k) * half); return Math.floor(r * 2 - 7); };
-    const L = fitWords(text, room), calm = [];
-    L.lines.forEach((l, i) => { const x = Math.round(half - wordWidth(L.size, l) / 2), y = half + L.base(i); setLetters(L.size, l, x, y, (a, b) => calm.push([a, b])); for (let b = y - Math.round(L.size * .55); b <= y; b++) for (let a = x - 2, e = x + wordWidth(L.size, l) + 2; a <= e; a++) { const p = at(a, b); if (p >= 0) f[p] = 0; } });
-    // spots keep clear of the letters
-    const m = L.size > 14 ? 3 : 2; for (const [a, b] of calm) for (let j = -m; j <= m; j++) for (let i = -m; i <= m; i++) if (Math.abs(i) + Math.abs(j) <= m + 1) { const p = at(a + i, b + j); if (p >= 0) f[p] = 0; }
-    for (const [a, b] of calm) { const p = at(a, b); if (p >= 0) f[p] = INK; }
+  if (words) {
+    // write the word small, once, and wipe every spot that touches it
+    pen.canvas.width = pen.canvas.height = N; pen.font = penFont(words.size); pen.textAlign = "center"; pen.lineJoin = "round"; pen.lineWidth = 9;
+    for (const l of words.lines) { pen.strokeText(l.t, half, half + l.y); pen.fillText(l.t, half, half + l.y); }
+    const a = pen.getImageData(0, 0, N, N).data; for (let i = 0; i < f.length; i++) if (a[i * 4 + 3] > 90) f[i] = 0;
   }
   return f;
 }
@@ -215,8 +238,8 @@ const packed = h => { const c = rgbOf(h); return (255 << 24 | c[2] << 16 | c[1] 
 const paints = new Map();
 function paintOf(bird) {
   if (paints.has(bird)) return paints.get(bird);
-  const K = EGG_KNOBS, b = blend(bird.base, bird.base2, .3), dim = lightness(b) < .2, tone = h => [blend(h, K.glow, .72), blend(h, K.glow, .3), h, blend(h, K.shade, .2), blend(h, K.shade, .4), blend(h, K.shade, .6)];
-  const p = { shell: tone(b).map(packed), line: packed(blend(b, "#170b2e", dim ? .78 : .74)), edge: packed(blend(b, "#170b2e", .5)), ink: packed(bird.ink), marks: [0] };
+  const K = EGG_KNOBS, b = blend(bird.base, bird.base2, .3), dim = lightness(b) < .2, pale = lightness(bird.ink) > .5, tone = h => [blend(h, K.glow, .72), blend(h, K.glow, pale ? .12 : .3), h, blend(h, K.shade, .2), blend(h, K.shade, .4), blend(h, K.shade, .6)];
+  const p = { shell: tone(b).map(packed), line: packed(blend(b, "#170b2e", dim ? .78 : .74)), edge: packed(blend(b, "#170b2e", .5)), marks: [0] };
   for (const [, colours] of bird.marks) for (const c of colours) p.marks.push([blend(c, K.glow, .3), blend(c, K.glow, .12), c, blend(c, K.shade, .18), blend(c, K.shade, .36), blend(c, K.shade, .54)].map(packed));
   paints.set(bird, p); return p;
 }
@@ -248,22 +271,21 @@ function setEgg(sheet, cx, cy, N, bird, faces, o = {}) {
     const ex = q * ct, ey = -dr, ez = z * ct, L = Math.hypot(ex, ey, ez) || 1, nx = (ex * cr - ey * sr) / L, ny = (ex * sr + ey * cr) / L, nz = ez / L;
     // which tone: from the light, in clean steps, with a little chequering where two tones meet
     const li = (nx * lx + ny * .66 + nz * .6) / ln, b = BAYER[(Y & 1) * 10 + (X & 1) * 5] - .5, v = li + (N > 60 ? b * .05 : 0);
-    let tone = v > .84 ? 1 : v > .5 ? 2 : v > .2 ? 3 : v > -.12 ? 4 : 5; if (tone === 5 && nz < .42) tone = 4;       // light bouncing back off the ground
+    let tone = v > .84 ? 1 : v > .5 ? 2 : v > (N > 60 ? .08 : .2) ? 3 : v > -.14 ? 4 : 5; if (tone === 5 && nz < .42) tone = 4;       // light bouncing back off the ground
     let c = P.shell[tone];
     // which spot: turn the shell and look up the square on the face it came from
     const a = Math.asin(Math.max(-1, Math.min(1, q))) - yaw, front = Math.cos(a) >= 0, face = faces[front ? 0 : 1], row = Math.floor(half - y); let f = 0;
     if (face && row >= 0 && row < N) {
-      f = face[row * N + Math.floor(half + r * Math.sin(front ? a : a + Math.PI) * (front ? 1 : 1))] || 0; if (f === INK) f = 0;
-      const R = half * .8, aq = x / R; if (Math.abs(aq) < 1) { const b2 = Math.asin(aq) - yaw, fr = Math.cos(b2) >= 0, g = faces[fr ? 0 : 1], u = Math.floor(half + R * Math.sin(fr ? b2 : b2 + Math.PI)); if (g && g[row * N + u] === INK) f = INK; }
+      f = face[row * N + Math.floor(half + r * Math.sin(front ? a : a + Math.PI))] || 0;
     }
-    if (f === INK) c = P.ink; else if (f) c = P.marks[f][tone];
+    if (f) c = P.marks[f][tone];
     const m = (a, b) => mask[(j + b) * side + i + a]; if (!m(1, 0) || !m(-1, 0) || !m(0, 1) || !m(0, -1)) c = tone < 2 && N > 60 ? P.edge : P.line;
     if (o.crack && !o.cut && Math.abs(x) < o.crack * half) { const g = -crackAt(x, N) - y; if (g >= 0 && g < 1.2) c = P.line; else if (g >= 1.2 && g < 2.3) c = P.shell[0]; }
     d[Y * w + X] = c;
   }
   if (o.cut) return;
   const G = N > 60 ? GLINT.big : GLINT.small, gx = Math.round(cx - half * (.4 - (o.light || 0) * -.55)), gy = Math.round(cy - half * .68);
-  G.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === "#") { const X = gx + i, Y = gy + j, u = X - x0, v = Y - y0; if (X >= 0 && Y >= 0 && X < w && Y < h && u > 1 && v > 1 && u < side - 2 && v < side - 2 && mask[v * side + u] && mask[(v - 2) * side + u] && mask[v * side + u - 2] && !(seen < 1 && BAYER[(Y & 3) * 4 + (X & 3)] > seen) && d[Y * w + X] !== P.ink) d[Y * w + X] = P.shell[0]; } });
+  G.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === "#") { const X = gx + i, Y = gy + j, u = X - x0, v = Y - y0; if (X >= 0 && Y >= 0 && X < w && Y < h && u > 1 && v > 1 && u < side - 2 && v < side - 2 && mask[v * side + u] && mask[(v - 2) * side + u] && mask[v * side + u - 2] && !(seen < 1 && BAYER[(Y & 3) * 4 + (X & 3)] > seen)) d[Y * w + X] = P.shell[0]; } });
 }
 /* the shadow an egg throws: flat, with a chequered edge */
 function setShadow(sheet, cx, cy, rx, ry, colour, seen = 1) {
@@ -297,7 +319,7 @@ class EggStage {
     this.cv = canvas; this.g = canvas.getContext("2d"); this.eggs = []; this.bits = []; this.raf = 0; this.last = 0; this.look = 0; this.lookT = 0;
     this.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   }
-  load(e) { const N = EGG_KNOBS.big; e.faces = [eggFace(e.bird, seedOf(e.id), N, e.front), eggFace(e.bird, seedOf(e.id + "back"), N, e.back)]; }
+  load(e) { const N = EGG_KNOBS.big; e.words = [e.front, e.back].map(t => t ? fitWords(t, e.bird) : null); e.faces = [eggFace(e.bird, seedOf(e.id), N, e.words[0]), eggFace(e.bird, seedOf(e.id + "back"), N, e.words[1])]; }
 
   /* put a new egg on the stage. from: -1 rolls in from the left, 1 from the right, 0 drops in */
   show(o, from) {
@@ -343,7 +365,9 @@ class EggStage {
     const gw = Math.ceil(W / this.z), gh = Math.ceil(H / this.z); if (!gw || !gh) return false; if (!this.sheet || this.sheet.w !== gw || this.sheet.h !== gh) this.sheet = newSheet(gw, gh); return true;
   }
   draw() {
-    if (!this.size()) return; const s = this.sheet, N = EGG_KNOBS.big, half = N / 2, dark = 0x55140a10; s.d.fill(0);
+    if (!this.size()) return; const s = this.sheet, N = EGG_KNOBS.big, half = N / 2, dark = 0x55140a10, g = this.g, z = this.z, X0 = Math.round((this.cv.width - s.w * z) / 2), Y0 = Math.round((this.cv.height - s.h * z) / 2);
+    g.clearRect(0, 0, this.cv.width, this.cv.height); g.imageSmoothingEnabled = false; s.d.fill(0);
+    const lay = () => { g.drawImage(s.show(), X0, Y0, s.w * z, s.h * z); s.d.fill(0); };
     const mid = Math.round(s.w / 2), ground = Math.round(s.h / 2 + half) - 1, snap = (v, n) => Math.round(v * n) / n;
     for (const e of this.eggs) {
       const k = e.bird.point, roll = snap(-e.x / .84, 8), yaw = e.yaw === e.yawT ? e.yaw : snap(e.yaw, 6);
@@ -352,10 +376,11 @@ class EggStage {
       const cx = mid + Math.round(e.x * half), hop = Math.round(e.hop * half), cy = Math.round(ground + low * half) - hop, wide = (.8 + .2 * Math.abs(Math.sin(roll))) * half * (1 - e.hop * .35);
       setShadow(s, cx + 6, ground - 1, wide, wide * .17, dark, e.alpha);
       const o = { yaw, roll, light: -snap(this.look, 24) * 1.6, seen: e.alpha };
-      if (e.open > 0) { const p = e.open; setEgg(s, cx, cy, N, e.bird, e.faces, { ...o, cut: 1 }); setEgg(s, cx + Math.round(.75 * p * half), cy - Math.round((1.5 * p - 1.5 * p * p) * half), N, e.bird, e.faces, { ...o, cut: 2, roll: snap(-1.5 * p, 8) }); }
-      else setEgg(s, cx, cy, N, e.bird, e.faces, { ...o, crack: e.crack });
+      const part = (x, y, more) => { const q = { ...o, ...more }; setEgg(s, x, y, N, e.bird, e.faces, q); lay(); writeWord(g, e.bird, e.words, X0 + x * z, Y0 + y * z, z, q); };
+      if (e.open > 0) { const p = e.open; part(cx, cy, { cut: 1 }); part(cx + Math.round(.75 * p * half), cy - Math.round((1.5 * p - 1.5 * p * p) * half), { cut: 2, roll: snap(-1.5 * p, 8) }); }
+      else part(cx, cy, { crack: e.crack });
     }
     for (const b of this.bits) { const x = Math.round(mid + b.x * half), y = Math.round(s.h / 2 - b.y * half); for (let j = 0; j < b.s; j++) for (let i = 0; i < b.s; i++) if (x + i >= 0 && x + i < s.w && y + j >= 0 && y + j < s.h) s.d[(y + j) * s.w + x + i] = b.c; }
-    const g = this.g, c = s.show(); g.clearRect(0, 0, this.cv.width, this.cv.height); g.imageSmoothingEnabled = false; g.drawImage(c, Math.round((this.cv.width - s.w * this.z) / 2), Math.round((this.cv.height - s.h * this.z) / 2), s.w * this.z, s.h * this.z);
+    if (this.bits.length) lay();
   }
 }

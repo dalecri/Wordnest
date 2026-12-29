@@ -4,7 +4,7 @@
 Edit these, then run:  python3 build.py
   js/app.js        words, quizzes, how often words come back
   js/egg.js        the birds and their pixel eggs
-  js/letters.js    the pixel letters (made once, no need to edit)
+  js/letters.js    the little pixel letters on the nest (no need to edit)
   js/nest.js       the nest
   js/screens.js    every screen and button
   css/app.css      colours, sizes, layout
