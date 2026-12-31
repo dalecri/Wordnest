@@ -1,10 +1,10 @@
 /* ============================================================
-   WORDNEST: words, quizzes and memory (no drawing in this file)
+   MIETTE: words, quizzes and memory (no drawing in this file)
    ============================================================ */
 
 /* ---------- KNOBS: change these first ---------- */
 const COMES_BACK = [1, 3, 10, 30, 90]; // days before a word returns: after a miss, then after the 1st, 2nd, 3rd right answer, then a last check
-const HATCH_AT = 4;                    // right answers (on different days) before the egg hatches
+const HATCH_AT = 4;                    // right answers (on different days) before it goes in the tin
 const QUIZ = 10;                       // questions in one quiz
 const VOICE_SPEED = .82;               // 1 is normal talking speed
 
@@ -217,7 +217,7 @@ function makeQuiz(cards, pool){
 
 // ---------- saved progress (this device only) ----------
 // ---------- preferences (set during onboarding, editable from the streak sheet) ----------
-const PREFS = "wordnest.prefs.v1";
+const PREFS = "miette.prefs.v1";
 function loadPrefs(){ try { const p = JSON.parse(localStorage.getItem(PREFS)); if(p && p.done) return p; } catch(e) {} return null; }
 function savePrefs(p){ try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch(e) {} }
 const WHY = [
@@ -253,7 +253,7 @@ function collectionOrder(prefs){
   return first.concat(COLLECTIONS.filter(c => !why.order.includes(c.id)));
 }
 
-const STORE = "wordnest.progress.v2";
+const STORE = "miette.progress.v1";
 function loadProgress(){ try { const p = JSON.parse(localStorage.getItem(STORE)); if(p && p.m && p.days) return p; } catch(e) {} return { m: {}, days: [] }; }
 function saveProgress(p){ try { localStorage.setItem(STORE, JSON.stringify(p)); } catch(e) {} }
 function dayKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
@@ -277,7 +277,7 @@ function bestOf(days){
    nest.w      = id -> [right answers in a row, day it returns, last day seen]
    Both live only on this device.
    ============================================================ */
-const NEST = "wordnest.nest.v1", MINE = "wordnest.mine.v1";
+const NEST = "miette.crumbs.v1", MINE = "miette.mine.v1";
 const today = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 function loadNest(){
   const out = { w: {}, n: 0 };
@@ -313,7 +313,7 @@ function answer(id, good, prog, nest, { peeked = false, slipped = false, day = t
   const m = { ...prog.m }; if(good) m[id] = 1; else delete m[id];
   return { prog: { ...prog, m }, nest: { ...nest, w: { ...nest.w, [id]: [Math.min(step, HATCH_AT), due, day] } }, hatched, days: due - day };
 }
-// today's eggs: what is due first, then new words from the collections that suit you
+// today's crumbs: what is due first, then new words from the collections that suit you
 function todaysEggs({ prog, nest, prefs, mine, size, day = today() }){
   const byId = {}; ALL.concat(mine).forEach(c => byId[c.id] = c);
   const due = Object.keys(nest.w).filter(id => byId[id] && nest.w[id][1] <= day).sort((a, b) => nest.w[a][1] - nest.w[b][1] || nest.w[a][0] - nest.w[b][0]);

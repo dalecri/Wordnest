@@ -1,6 +1,6 @@
 // Kept separate from vocabulary mastery: only actual quiz answers count.
 window.WN_RULE_PRACTICE = (() => {
-  const key = "wordnest.grammar.v1";
+  const key = "miette.grammar.v1";
   const empty = () => ({ cards: {} });
   function load(){
     try {

@@ -1,6 +1,8 @@
-# Wordnest
+# Miette
 
-A French flashcard app. The nest is woven from ribbons carrying the words you know, and today's words are the eggs in it. Tap an egg to turn it to English, roll it right if you got it, left if you didn't. Works offline, no account.
+Little crumbs of French. A café table, a paper bakery bag, jars on the counter, and a tin for the words you keep. Tap a crumb card to turn it to English. Works offline, no account.
+
+This is the `miette` redesign branch of Wordnest, for review. It does not replace the live app.
 
 ## Change things
 Edit a file, then run `python3 build.py`. It makes one file, `index.html`.
@@ -8,26 +10,15 @@ Edit a file, then run `python3 build.py`. It makes one file, `index.html`.
 | File | What's in it |
 | --- | --- |
 | `js/app.js` | words, quizzes, how often words come back, Spanish hints |
-| `js/egg.js` | the birds and their pixel eggs |
-| `js/nest.js` | the nest, in pixels or smooth ribbons |
-| `js/letters.js` | the little pixel letters on the nest |
-| `js/screens.js` | every screen and button |
-| `css/app.css` | the main colours (violet, clay, fern), sizes, layout |
-| `js/grammar.js`, `js/grammar-review.js` | grammar lessons, mistakes list |
+| `js/screens.js` | café table, crumb cards, jars, every screen |
+| `css/app.css` | cream paper, butter, jam, layout |
+| `js/grammar.js`, `js/grammar-review.js` | recipe cards, mistakes list |
 | `vocabulary.json` | the word list |
 
-The knobs are at the top of each file.
-
 ## How words come back
-Got it: 3 days, then 10, then 30, then the egg hatches (last check after 90). If you know a new word without turning the egg, it skips the first step. Again: later in the same sitting, then tomorrow.
+Got it: 3 days, then 10, then 30, then into the tin (last check after 90). Again: later in the same sitting, then tomorrow.
 
 ## Saved on the device
-Same keys as the first version: `wordnest.progress.v2`, `wordnest.prefs.v1`, `wordnest.grammar.v1`. New: `wordnest.nest.v1` (when words come back), `wordnest.mine.v1` (your own words). Going back to the old version loses nothing it had.
+Miette keys only, separate from Wordnest: `miette.progress.v1`, `miette.prefs.v1`, `miette.grammar.v1`, `miette.crumbs.v1`, `miette.mine.v1`.
 
-## Phone apps (Capacitor)
-`npm run build` makes `index.html` and copies it into `www/`. App ID `com.twostorytails.wordnest`.
-
-## Check
-`node --test tests/grammar.test.cjs`
-
-Fonts: Averia Serif Libre and Albert Sans (SIL OFL). The pixel letters on the nest are drawn by hand. Egg colours follow the egg descriptions on All About Birds.
+Fonts: Averia Serif Libre and Albert Sans (SIL OFL).

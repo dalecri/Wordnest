@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="en" data-hue="violet">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wordnest</title>
+<title>Miette</title>
 
-<meta name="theme-color" content="#a79fe6">
+<meta name="theme-color" content="#f3dfba">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wordnest">
+<meta name="apple-mobile-web-app-title" content="Miette">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -16,120 +16,117 @@
 @font-face{font-family:'Albert Sans';font-weight:500;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
 @font-face{font-family:'Albert Sans';font-weight:700;font-display:swap;src:url(data:font/woff2;base64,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) format('woff2')}
 
-/* ---------- KNOBS: the main colours. Each has a day set (L) and a night set (D):
-   1 background, 2 text on it, 3 sheets, 4 text on sheets, 5 quiet text, 6 Start button, 7 its text.
-   People pick one in settings. The one a new visitor gets is FIRST_HUE in screens.js.
-   The card screens' colours sit in screens.js under HUES ---------- */
-:root,:root[data-hue=violet]{--L1:#a79fe6;--L2:#1b1338;--L3:#f3eefb;--L4:#231a40;--L5:#63587f;--L6:#2b1d5c;--L7:#fbf6ff;--D1:#282049;--D2:#efe9ff;--D3:#1e1938;--D4:#ece6fb;--D5:#afa6cf;--D6:#ecd093;--D7:#22170a}
-:root[data-hue=clay]{--L1:#e88b5e;--L2:#2b1108;--L3:#fbeee2;--L4:#2f150b;--L5:#7d5544;--L6:#451a0d;--L7:#fff3e6;--D1:#4c2113;--D2:#ffeadb;--D3:#2f1810;--D4:#fbe6d8;--D5:#cba491;--D6:#f0c48c;--D7:#2b1108}
-:root[data-hue=fern]{--L1:#9dbf62;--L2:#17220a;--L3:#f3f4df;--L4:#1d2a10;--L5:#5a6844;--L6:#24381a;--L7:#f6fbe4;--D1:#273a1c;--D2:#eef5d8;--D3:#1c2715;--D4:#ebf2d6;--D5:#a8b690;--D6:#ecd093;--D7:#22170a}
-:root{--field:var(--L1);--on:var(--L2);--paper:var(--L3);--ink:var(--L4);--soft:var(--L5);--go:var(--L6);--goText:var(--L7);--straw:#e4c88e;color-scheme:light;
-  --serif:'Averia Serif Libre',Georgia,serif;--sans:'Albert Sans',system-ui,sans-serif;
-  /* a tiny pixel egg, filled and as an outline: used for the dots, the week and the word list */
-  --egg2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h4v1h-4zM2 1h6v1h-6zM1 2h8v1h-8zM1 3h8v1h-8zM0 4h10v1h-10zM0 5h10v1h-10zM0 6h10v1h-10zM0 7h10v1h-10zM0 8h10v1h-10zM0 9h10v1h-10zM1 10h8v1h-8zM1 11h8v1h-8zM3 12h4v1h-4z'/%3E%3C/svg%3E");--shell2:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 13' shape-rendering='crispEdges'%3E%3Cpath d='M3 0h4v1h-4zM2 1h1v1h-1zM7 1h1v1h-1zM1 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM8 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM0 5h1v1h-1zM9 5h1v1h-1zM0 6h1v1h-1zM9 6h1v1h-1zM0 7h1v1h-1zM9 7h1v1h-1zM0 8h1v1h-1zM9 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM1 10h1v1h-1zM8 10h1v1h-1zM1 11h2v1h-2zM7 11h2v1h-2zM3 12h4v1h-4z'/%3E%3C/svg%3E");
-  --egg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h1v2h1v4h-1v1h-1v1h-3v-1h-1v-1h-1v-4h1v-2h1z'/%3E%3C/svg%3E");
-  --shell:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 9' shape-rendering='crispEdges'%3E%3Cpath fill-rule='evenodd' d='M2 0h3v1h1v2h1v4h-1v1h-1v1h-3v-1h-1v-1h-1v-4h1v-2h1zM2 1v2h-1v4h1v1h3v-1h1v-4h-1v-2z'/%3E%3C/svg%3E")}
-@media(prefers-color-scheme:dark){:root{--field:var(--D1);--on:var(--D2);--paper:var(--D3);--ink:var(--D4);--soft:var(--D5);--go:var(--D6);--goText:var(--D7);color-scheme:dark}}
-:root[data-theme=light],:root[data-look=light]{--field:var(--L1);--on:var(--L2);--paper:var(--L3);--ink:var(--L4);--soft:var(--L5);--go:var(--L6);--goText:var(--L7);color-scheme:light}
-:root[data-theme=dark]:not([data-look=light]),:root[data-look=dark]{--field:var(--D1);--on:var(--D2);--paper:var(--D3);--ink:var(--D4);--soft:var(--D5);--go:var(--D6);--goText:var(--D7);color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{background:var(--field);transition:background-color .45s;-webkit-text-size-adjust:100%;scrollbar-gutter:auto}
-body{margin:0;color:var(--on);font:500 17px/1.45 var(--sans);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;transition:color .45s}
-h1,h2,h3,p,dl,dd{margin:0}h1,h2{font-family:var(--serif);line-height:1.08}h3{font:700 15px/1.3 var(--sans);margin:26px 0 10px}
-button,input{font:inherit;color:inherit}button{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
-:focus-visible{outline:3px solid currentColor;outline-offset:3px;border-radius:12px}.paper:focus,.stage:focus:not(:focus-visible){outline:0}
-svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;display:block}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#screen{min-height:100svh;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-
-/* ---------- shared pieces ---------- */
-.bar{display:flex;align-items:center;gap:10px;padding:14px 18px 6px}.bar h1{flex:1;font-size:28px;letter-spacing:-.01em}
-.round{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--on) 11%,transparent)}.round b{font:700 18px var(--serif)}.round:disabled{opacity:.3}.ghost{background:none}
-.text{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;font-size:16px;padding:0 4px}.text svg{width:20px;height:20px}
-.go,.again,.got{min-height:56px;border-radius:28px;padding:0 28px;font:700 19px/1 var(--serif);white-space:nowrap;transition:transform .12s}.go:active,.again:active,.got:active{transform:scale(.97)}
-.go,.got{background:var(--go);color:var(--goText)}.go span,.got span{opacity:.72;font-weight:400;margin-left:5px}.go:disabled{opacity:.4}.wide{width:100%}
-.again{background:color-mix(in srgb,currentColor 13%,transparent)}.warn{background:#a5371f;color:#fff}
-.gorow{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.switch{display:inline-flex;padding:4px;border-radius:28px;background:color-mix(in srgb,currentColor 12%,transparent)}.switch button{min-height:44px;padding:0 17px;border-radius:24px;font-weight:700;font-size:16px}.switch [aria-pressed=true]{background:var(--on);color:var(--field)}
-.strip{font:700 19px/1 var(--serif);min-height:44px;padding:0 14px;background:var(--straw);color:#2c1a0c;border-radius:3px;box-shadow:0 1.5px 0 #7a5526,inset 0 3px 0 #fff6dc66}.strip:disabled{visibility:hidden}
-
-/* ---------- home ---------- */
-.home{display:grid;max-width:1500px;margin:auto}.perch{display:flex;flex-direction:column}
-.nestbox{position:relative;height:min(74vw,46svh);min-height:230px}.nest{position:absolute;inset:0;width:100%;height:calc(100% + 26px);cursor:pointer}.perch .gorow{position:relative}
-.perch .gorow{justify-content:center;padding:4px 18px 10px}.perch .go{padding:0 34px}
-.shelf{padding:14px 18px 60px}.head{display:flex;align-items:center;justify-content:space-between;margin-top:16px}.head h2{font-size:25px}.head .text b{background:var(--on);color:var(--field);border-radius:12px;padding:2px 9px;font-size:14px}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(102px,1fr));gap:18px 8px;padding-top:14px}
-.tile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;padding:4px 2px 6px;border-radius:14px}.tile canvas{height:88px;margin-bottom:9px;transition:transform .24s steps(3)}
-.tile b{font:700 16px/1.15 var(--serif);text-wrap:balance}.tile span{font-size:14px;font-weight:700}.tile i{font-style:normal;font-weight:500;opacity:.78}
-.hole{position:relative;width:70px;height:91px;margin:0 0 8px;display:grid;place-items:center;opacity:.7}.hole::before{content:"";position:absolute;inset:0;background:currentColor;mask:var(--shell2) 0 0/100% 100%;-webkit-mask:var(--shell2) 0 0/100% 100%}
-@media(hover:hover){.tile:hover canvas{transform:translateY(-9px)}.go:hover,.got:hover{filter:brightness(1.12)}}
-@media(min-width:860px),(orientation:landscape) and (max-height:560px){.home{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.perch{position:sticky;top:0;height:100svh;padding-bottom:3svh}.nestbox{flex:0 1 62svh;height:auto;min-height:120px;margin-top:auto}.perch .gorow{margin-bottom:auto}.shelf{padding:18px 34px 60px 10px}.bar{padding-left:26px}}
-@media(orientation:landscape) and (max-height:560px){.go,.again,.got{min-height:46px;padding:0 22px}}
-
-/* ---------- studying ---------- */
-.sit{height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;max-width:760px;margin:auto}
-.where{flex:1;text-align:center}.where b{font:700 17px/1.2 var(--serif)}.study .text{min-width:52px;justify-content:center}.study .round{margin-right:8px}
-.dots{display:flex;justify-content:center;gap:4px;margin-top:5px;height:10px}.dots i{width:7px;height:9px;mask:var(--egg) 0 0/100% 100%;-webkit-mask:var(--egg) 0 0/100% 100%;background:color-mix(in srgb,var(--on) 24%,transparent);transition:background .3s}.dots .on{background:var(--on)}.dots .off{background:var(--on);-webkit-mask-image:var(--shell);mask-image:var(--shell)}
-.stage{position:relative;flex:1 1 0;min-height:130px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin:0 calc(50% - 50vw)}.stage:active{cursor:grabbing}.stage:focus-visible{outline-offset:-6px}.egg{position:absolute;inset:0;width:100%;height:100%}
-.stage::before,.stage::after{position:absolute;top:8px;font:700 22px var(--serif);opacity:0;transition:opacity .15s;z-index:1}.stage::before{content:"Again";left:max(22px,calc(50% - 330px))}.stage::after{content:"Got it";right:max(22px,calc(50% - 330px))}.stage[data-pull=no]::before,.stage[data-pull=yes]::after{opacity:1}
-.info{padding:6px 24px 0;text-align:center;min-height:178px}.say{display:flex;align-items:center;justify-content:center;gap:12px;font-size:17px;min-height:46px}.say em{font:700 13px var(--sans);border:1.5px solid;border-radius:6px;padding:0 5px}
-.ex{font:400 21px/1.3 var(--serif);margin-top:8px;text-wrap:balance}.ex b{font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
-.turned p{margin-top:5px;text-wrap:balance}.forms{font-size:15px;opacity:.86}.hint{display:inline-block;font-weight:700}
-.acts{display:flex;gap:10px;align-items:center;padding:10px 18px 18px}.acts .again,.acts .got{flex:1;padding:0 8px}.acts .got{flex:1.35;background:var(--on);color:var(--field)}.sit .go{background:var(--on);color:var(--field)}
-.hatching .info,.hatching .acts{opacity:0;pointer-events:none}.info,.acts{transition:opacity .25s}
-.freed{position:absolute;left:50%;top:42%;font:700 30px/1 var(--serif);padding:13px 22px;background:var(--straw);color:#2c1a0c;box-shadow:0 3px 0 #7a5526,inset 0 4px 0 #fff6dc88,0 16px 26px #0005;border-radius:3px;white-space:nowrap;animation:freed 1.15s both}
-@keyframes freed{0%{transform:translate(-50%,40%) scale(.3) rotate(-7deg);opacity:0}28%{transform:translate(-50%,-50%) scale(1) rotate(2deg);opacity:1}70%{transform:translate(-50%,-64%) rotate(-1deg);opacity:1}100%{transform:translate(-50%,-260%) rotate(5deg);opacity:0}}
-
-/* ---------- quiz ---------- */
-.quiz .stage{flex:1 1 34%;cursor:default;touch-action:auto}.ask{padding:4px 20px 22px;max-width:640px;width:100%;margin:0 auto;overflow-y:auto;max-height:72%}
-.prompt{font:700 25px/1.28 var(--serif);text-align:center;text-wrap:balance}.gap{display:inline-block;min-width:74px;border-bottom:3px solid;line-height:.9}
-.sub{display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:44px;margin:4px 0 8px}
-.opts{display:grid;gap:9px}.two{grid-template-columns:1fr 1fr}.opts button{min-height:54px;padding:8px 16px;border-radius:27px;font:700 19px/1.15 var(--serif);background:color-mix(in srgb,var(--on) 13%,transparent)}.two button{min-height:76px;font-size:32px}
-.opts .right{background:var(--on);color:var(--field)}.opts .wrong{background:none;box-shadow:inset 0 0 0 2.5px var(--on);text-decoration:line-through}.opts .rest{opacity:.5}
-.line,.bank,.strips{display:flex;flex-wrap:wrap;gap:8px}.line{min-height:64px;padding:9px 0;border-bottom:3px solid var(--on);margin-bottom:14px;align-content:flex-start}.bank{justify-content:center;margin-bottom:16px}
-.told{margin:14px 0 12px;text-align:center}.told p{margin-top:4px;font-size:16px}
-@media(min-width:600px){.opts:not(.two){grid-template-columns:1fr 1fr}}
-
-/* sideways phones: egg on the left, words on the right */
-@media(orientation:landscape) and (max-height:560px){.sit{max-width:none;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,46fr) minmax(0,54fr)}.sit .bar{grid-column:1/-1;padding-top:6px}.sit .stage{grid-row:2/4;margin:0;min-height:0}.info{grid-area:2/2;min-height:0;overflow-y:auto;padding-top:0}.acts{grid-area:3/2;padding-block:6px 10px}.ask{grid-area:2/2/4/3;max-height:none;display:grid;align-content:safe center}.sit .bar{grid-row:1}.ob h1{grid-area:2/2;align-self:center}}
-@media(min-width:700px) and (min-height:760px){.ex{font-size:25px}.info{min-height:206px}.acts{padding-bottom:34px}.where b{font-size:20px}.tiles{grid-template-columns:repeat(auto-fill,minmax(122px,1fr))}.nestbox{height:52svh}}
-@media(max-height:640px) and (orientation:portrait){.info{min-height:150px}.ex{font-size:19px}}
-
-@media(max-width:370px){.acts{gap:7px;padding-inline:12px}.acts .again,.acts .got{font-size:17px;padding:0 4px}.acts .got{flex:1.6}.tiles{grid-template-columns:repeat(3,1fr)}.tile b{font-size:15px}}
-
-/* ---------- after a sitting ---------- */
-.big{font-size:clamp(32px,7vw,44px)}.lead{font-size:20px;margin-top:6px}.done .shelf{align-self:center;padding-bottom:40px}.done .gorow{margin-top:28px}
-
-/* ---------- all words ---------- */
-.words{max-width:760px;margin:auto}.words .bar{position:sticky;top:0;z-index:2;background:var(--field);padding-bottom:10px}
-input:not([hidden]){width:100%;height:48px;border:2px solid color-mix(in srgb,currentColor 30%,transparent);border-radius:14px;background:color-mix(in srgb,currentColor 8%,transparent);padding:0 14px;font-size:17px;-webkit-appearance:none;appearance:none}input::placeholder{color:inherit;opacity:.6}#find{border-radius:24px;flex:1}
-.filters{display:flex;gap:6px;padding:4px 18px 8px;overflow-x:auto;scrollbar-width:none}.filters button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;font-weight:700;font-size:16px}.filters [aria-pressed=true]{background:var(--on);color:var(--field)}
-.list{padding:0 18px 60px}.list section{content-visibility:auto}.group{display:flex;align-items:center;gap:12px;padding:24px 0 8px}.group canvas{height:44px;image-rendering:pixelated}.group h2{font-size:23px;flex:1}.group .text{font:400 16px var(--serif);text-align:right}
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 14px;gap:12px;align-items:center;width:100%;min-height:52px;text-align:left;border-top:1.5px solid color-mix(in srgb,var(--on) 18%,transparent)}.row b{font:700 18px/1.2 var(--serif)}.row span{font-size:16px;line-height:1.25}
-.row i{width:14px;height:18px;background:var(--on);mask:var(--shell) 0 0/100% 100%;-webkit-mask:var(--shell) 0 0/100% 100%}.row .known{-webkit-mask-image:var(--egg);mask-image:var(--egg)}.row .warm{-webkit-mask-image:var(--shell),linear-gradient(0deg,#000 44%,#0000 44%);mask-image:var(--shell),linear-gradient(0deg,#000 44%,#0000 44%);-webkit-mask-size:100% 100%,72% 78%;mask-size:100% 100%,72% 78%;-webkit-mask-position:0 0,50% 50%;mask-position:0 0,50% 50%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}.row .new{opacity:.45}.none{padding:40px 0;text-align:center}
-
-/* ---------- sheets ---------- */
-#sheet{position:fixed;inset:0;z-index:10;display:grid;align-items:end;justify-items:center}#sheet[hidden]{display:none}.veil{position:absolute;inset:0;background:#0a0f0c8c;animation:fade .2s}
-.paper{--on:var(--ink);--field:var(--paper);position:relative;width:100%;max-width:560px;max-height:min(90svh,860px);overflow-y:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);border-radius:26px 26px 0 0;padding:26px 24px calc(26px + env(safe-area-inset-bottom));animation:rise .32s cubic-bezier(.2,.9,.3,1)}
-.shut{position:absolute;right:16px;top:16px}.paper .big{padding-right:52px}.paper p{margin-top:10px}.paper .ex{text-align:left}.paper .say{justify-content:flex-start;margin-top:12px}.paper .gorow{margin-top:24px}.hero{height:96px;margin-bottom:10px}.when{color:var(--soft)}.hint{padding:7px 12px;border-radius:8px;background:color-mix(in srgb,currentColor 12%,transparent)}
-.info .hint{background:none;padding:0}
-@media(min-width:640px){#sheet{align-items:center}.paper{border-radius:26px}}
-@keyframes fade{from{opacity:0}}@keyframes rise{from{transform:translateY(60px);opacity:0}}
-.rows>div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:11px 0;border-top:1.5px solid color-mix(in srgb,var(--ink) 18%,transparent)}.rows{margin-top:16px}.rows dt{font-size:15px;color:var(--soft)}.rows dd b{display:block;font:700 18px/1.25 var(--serif)}
-form label{display:block;margin-top:14px;font-size:15px;font-weight:700}form input{margin-top:5px;font-weight:500}
-.week{display:grid;grid-template-columns:repeat(7,1fr);margin-top:16px;text-align:center;font-size:15px}.week i{display:block;width:30px;height:39px;margin:0 auto 5px;mask:var(--egg2) 0 0/100% 100%;-webkit-mask:var(--egg2) 0 0/100% 100%;background:color-mix(in srgb,var(--ink) 13%,transparent)}.week .on i{background:#5fb4bd}.week .now{font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}.nums dt{font-size:14px;color:var(--soft)}.nums dd{font:700 27px/1.1 var(--serif)}.nums div{display:flex;flex-direction:column-reverse}
-.load{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;text-align:center;font-size:14px}.load i{display:block;margin:3px auto 5px;width:62%;background:#b98a4a;border-radius:3px 3px 0 0}.load b{font-family:var(--serif)}
-.sets{display:grid;grid-template-columns:1fr auto;gap:8px 12px;align-items:center}.sets .switch button{padding:0 13px}.sets [data-set^="hue:"]{display:flex;align-items:center;gap:6px;padding:0 10px}.sets [data-set^="hue:"]::before{content:"";width:12px;height:12px;background:#a79fe6}.sets [data-set="hue:clay"]::before{background:#e88b5e}.sets [data-set="hue:fern"]::before{background:#9dbf62}@media(max-width:374px){.sets{grid-template-columns:1fr;justify-items:start;gap:4px}.sets .switch{margin-bottom:8px}}@media(max-width:400px){.sets [data-set^="hue:"]::before{width:9px;height:12px}.sets [data-set^="hue:"]{gap:5px;padding:0 8px}}.small .again{min-height:46px;font-size:16px;padding:0 16px}.small{gap:8px}
-#toast{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom));transform:translate(-50%,30px);background:var(--ink);color:var(--paper);padding:13px 20px;border-radius:24px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:20;max-width:88vw;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* ---------- first visit ---------- */
-.ob h1{font-size:clamp(34px,9vw,52px);text-align:center;padding:10px 20px}.picks{display:grid;gap:4px;padding:10px 18px 30px;margin:auto 0}.ob .study{justify-content:space-between}
-.picks button{display:grid;grid-template-columns:92px 1fr;column-gap:14px;align-items:center;text-align:left;min-height:84px;padding:8px 16px;border-radius:22px}.picks button>canvas,.heap{grid-row:1/3;justify-self:center}.picks b{font:700 22px/1.15 var(--serif);align-self:end}.picks b:last-child{align-self:center;grid-row:1/3}.picks button>span:not(.heap){font-size:16px;align-self:start}.picks [aria-pressed=true]{background:color-mix(in srgb,var(--on) 18%,transparent)}.heap{display:flex}.heap canvas{height:40px;margin-left:-9px}
-@media(hover:hover){.picks button:hover{background:color-mix(in srgb,var(--on) 10%,transparent)}}
-@media(orientation:landscape) and (max-height:560px){.picks{grid-area:2/1/4/3;grid-template-columns:1fr 1fr;margin:0;overflow-y:auto;padding-bottom:10px}.picks button{min-height:70px}.ob h1:not(:has(+.stage)){grid-area:1/1/2/3;font-size:26px;pointer-events:none;align-self:center}}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
-@media(max-height:700px){.opts:not(.two){grid-template-columns:1fr 1fr}.opts button{min-height:46px;font-size:18px}}
+/* Miette: little crumbs of French. One café table, paper bags and jars. */
+:root{--paper:#fff6e3;--cream:#f7e8c8;--butter:#f2c14e;--jam:#b83a48;--crust:#8a5a33;--coffee:#4a2f22;--ink:#3d2b1f;--soft:#8a7360;--sage:#7d9b76;--card:#fffaf0;--line:#e8d3ac;--shadow:0 18px 40px rgba(90,55,20,.18);--glide:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 50% -10%,#ffe9b8 0,transparent 60%),repeating-linear-gradient(0deg,transparent 0 46px,rgba(138,90,51,.05) 46px 47px),linear-gradient(#f9ecd2,#f3dfba);color:var(--ink);font-family:"Albert Sans",system-ui,sans-serif;font-size:16px;min-height:100svh}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;transition:transform .18s var(--spring)}
+button:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--jam);outline-offset:2px}
+#screen{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 14px) 18px calc(env(safe-area-inset-bottom,0px) + 28px)}
+.bar{display:flex;align-items:center;gap:10px;min-height:48px}
+.bar h1{font-family:"Averia Serif Libre",serif;font-size:34px;margin:0;letter-spacing:-.02em;flex:1}
+.bar h1 small{display:block;font-family:"Albert Sans",sans-serif;font-size:13px;font-weight:500;color:var(--soft);margin-top:2px}
+.round{width:48px;height:48px;flex:none;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 4px 14px rgba(90,55,20,.10)}
+.round svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.text{padding:10px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:14px}
+.table{position:relative;margin:14px 0 18px;border-radius:30px;overflow:hidden;background:linear-gradient(#ffeec4,#f7dcab 58%,#d9a86c 58.2%,#c98f4e);border:1px solid var(--line);box-shadow:var(--shadow)}
+.table svg{display:block;width:100%;height:auto}
+.tin{position:absolute;right:14px;bottom:14px;background:rgba(255,250,240,.94);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;box-shadow:0 6px 18px rgba(90,55,20,.16)}
+.tin b{color:var(--jam)}
+.gorow{display:flex;gap:10px;align-items:stretch;margin:4px 0 22px}
+.go{flex:1;min-height:56px;border-radius:999px;background:var(--jam);color:#fff8ec;font-weight:700;font-size:18px;box-shadow:0 10px 24px rgba(184,58,72,.32);padding:14px 20px}
+.go span{background:rgba(255,255,255,.22);border-radius:999px;padding:2px 10px;margin-left:6px;font-size:15px}
+.go:disabled{opacity:.45;box-shadow:none}
+.switch{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px}
+.switch button{border-radius:999px;padding:10px 16px;font-weight:700;color:var(--soft)}
+.switch button[aria-pressed="true"]{background:var(--butter);color:var(--coffee)}
+.head{display:flex;align-items:center;justify-content:space-between;margin:22px 2px 12px}
+.head h2{font-family:"Averia Serif Libre",serif;font-size:23px;margin:0}
+.jars{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.jar{position:relative;text-align:center;padding:0 6px 12px;border-radius:22px;background:linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.7);box-shadow:0 8px 20px rgba(90,55,20,.08);min-height:132px}
+.jar .lid{display:block;height:16px;margin:0 -6px 8px;border-radius:10px 10px 4px 4px;background:var(--lid,#b83a48);box-shadow:inset 0 -3px 0 rgba(0,0,0,.14)}
+.jar svg{width:44px;height:34px}
+.jar b{display:block;font-size:14.5px;line-height:1.2;margin-top:4px}
+.jar span{color:var(--soft);font-size:13px}
+.jar .fillbar{height:6px;border-radius:99px;background:rgba(138,90,51,.16);margin:8px 6px 0;overflow:hidden}
+.jar .fillbar i{display:block;height:100%;background:var(--butter);border-radius:99px}
+.jar.add{border:2px dashed var(--line);background:transparent;box-shadow:none;color:var(--soft)}
+.jar.add .plus{font-size:34px;line-height:1.4;display:block}
+.where{flex:1;text-align:center}.where b{font-family:"Averia Serif Libre",serif;font-size:19px}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:5px;flex-wrap:wrap}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(138,90,51,.25)}
+.dots i.on{background:var(--jam)}.dots i.off{background:var(--crust);opacity:.45}
+.stage{perspective:1200px;margin:18px 0 14px}
+.crumb{position:relative;width:100%;min-height:300px;border:0;padding:0;background:none;transform-style:preserve-3d;transition:transform .55s var(--glide)}
+.crumb.flipped{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(184,58,72,.07) 30px 31px),var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px 24px;text-align:center}
+.face.back{transform:rotateY(180deg);background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(125,155,118,.10) 30px 31px),#fffdf6}
+.face .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.face .word{font-family:"Averia Serif Libre",serif;font-size:clamp(36px,10vw,52px);line-height:1.08;overflow-wrap:anywhere}
+.face .sub2{color:var(--soft);font-size:16px}
+.face .crumbs{position:absolute;inset:auto 0 16px;display:flex;justify-content:center;gap:7px}
+.face .crumbs i{width:7px;height:7px;background:var(--butter);box-shadow:8px 3px 0 -1px var(--crust),-9px 2px 0 -2px var(--jam)}
+.info{background:rgba(255,250,240,.72);border:1px solid var(--line);border-radius:22px;padding:14px 16px}
+.say{display:flex;align-items:center;gap:10px;color:var(--soft)}
+.say .round{width:44px;height:44px}.say em{font-style:normal;font-weight:700;color:var(--sage)}.say .text{margin-left:auto}
+.ex{font-family:"Averia Serif Libre",serif;font-size:19px;line-height:1.45;margin:12px 0 0}.ex b{color:var(--jam)}
+.turned p{margin:10px 0 0;color:var(--coffee);line-height:1.45}
+.turned .forms{color:var(--soft);font-size:14.5px}
+.turned .hint{background:#fdf0d5;border-radius:14px;padding:10px 12px;font-size:14.5px}
+.acts{display:flex;gap:10px;margin-top:16px;align-items:stretch}
+.again{flex:1;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:16px;padding:14px}
+.got{flex:1.25;border-radius:999px;background:var(--jam);color:#fff8ec;font-weight:700;font-size:16px;padding:14px;box-shadow:0 10px 24px rgba(184,58,72,.28)}
+.got span{opacity:.8;font-weight:500;font-size:13.5px;margin-left:5px}
+.prompt{font-family:"Averia Serif Libre",serif;font-size:clamp(25px,7vw,34px);line-height:1.3;text-align:center;margin:18px 0 8px}
+.prompt .gap{display:inline-block;min-width:74px;border-bottom:4px solid var(--butter)}
+.sub{text-align:center;color:var(--soft);margin:6px 0 16px;display:flex;justify-content:center;align-items:center;gap:10px}
+.sub .round{width:44px;height:44px}
+.opts{display:grid;gap:10px;margin-top:14px}.opts.two{grid-template-columns:1fr 1fr}
+.opts button{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;font-size:17px;font-weight:700;box-shadow:0 6px 16px rgba(90,55,20,.07)}
+.opts button.right{background:#e4efd9;border-color:var(--sage)}
+.opts button.wrong{background:#f9dcd8;border-color:var(--jam)}
+.opts button.rest{opacity:.55}
+.line{min-height:58px;border:2px dashed var(--line);border-radius:20px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;background:rgba(255,250,240,.6)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.strip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-weight:700;box-shadow:0 4px 12px rgba(90,55,20,.08)}
+.strip:disabled{opacity:.35}
+.told{background:#fdf0d5;border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-top:16px;line-height:1.45}
+.go.wide{width:100%;margin-top:14px;flex:none}
+.sr{position:absolute;left:-9999px}
+.big{font-family:"Averia Serif Libre",serif;font-size:32px;margin:8px 0}
+.lead{color:var(--soft)}
+.strips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 18px}
+#find{flex:1;min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);padding:0 18px;font:inherit;color:inherit;min-width:0}
+.filters{display:flex;gap:8px;margin:14px 0;overflow-x:auto;padding-bottom:2px}
+.filters button{flex:none;border-radius:999px;padding:10px 16px;background:var(--card);border:1px solid var(--line);font-weight:700;color:var(--soft)}
+.filters button[aria-pressed="true"]{background:var(--butter);color:var(--coffee)}
+.group{display:flex;align-items:center;gap:10px;margin:20px 2px 8px}
+.group h2{font-family:"Averia Serif Libre",serif;font-size:20px;margin:0;flex:1}
+.row{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,250,240,.75);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px}
+.row b{flex:1}.row span{color:var(--soft);text-align:right}
+.row i{width:10px;height:10px;border-radius:50%;flex:none;background:rgba(138,90,51,.25)}
+.row i.warm{background:var(--butter)}.row i.known{background:var(--sage)}
+.none{text-align:center;color:var(--soft);padding:36px 0}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(61,43,31,.42);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.sheetcard{background:var(--paper);width:min(560px,100%);max-height:88svh;overflow:auto;border-radius:30px 30px 0 0;padding:22px 22px calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:var(--shadow);animation:rise .38s var(--glide)}
+@keyframes rise{from{transform:translateY(46px);opacity:0}}
+.sheetcard h2{font-family:"Averia Serif Libre",serif;font-size:28px;margin:0 44px 8px 0}
+.sheetcard p{line-height:1.55;color:var(--coffee)}
+.sheetcard .x{float:right}
+.rows{margin:14px 0}.rows div{display:grid;grid-template-columns:1fr 1.2fr;gap:6px 14px;padding:10px 0;border-top:1px solid var(--line)}
+.rows dt{color:var(--soft)}.rows dd{margin:0}.rows dd span{display:block;color:var(--soft);font-size:14px;margin-top:2px}
+.field{display:block;margin:14px 0}.field span{display:block;font-weight:700;margin-bottom:7px}
+.field input{width:100%;min-height:50px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:0 15px;font:inherit;color:inherit}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 18px}
+.pickrow button{border-radius:999px;padding:11px 16px;background:var(--card);border:1px solid var(--line);font-weight:700}
+.pickrow button[aria-pressed="true"]{background:var(--butter)}
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translate(-50%,16px);background:var(--coffee);color:#fff6e3;border-radius:999px;padding:12px 18px;font-weight:700;opacity:0;pointer-events:none;transition:.3s var(--glide);z-index:30;max-width:92vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:380px){.jars{grid-template-columns:repeat(2,1fr)}.gorow{flex-wrap:wrap}.switch{flex:1}.switch button{flex:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
 </head>
@@ -420,7 +417,7 @@ window.WN_GRAMMAR = (() => {
 <script>
 // Kept separate from vocabulary mastery: only actual quiz answers count.
 window.WN_RULE_PRACTICE = (() => {
-  const key = "wordnest.grammar.v1";
+  const key = "miette.grammar.v1";
   const empty = () => ({ cards: {} });
   function load(){
     try {
@@ -474,12 +471,12 @@ window.WN_RULE_PRACTICE = (() => {
 </script>
 <script>
 /* ============================================================
-   WORDNEST: words, quizzes and memory (no drawing in this file)
+   MIETTE: words, quizzes and memory (no drawing in this file)
    ============================================================ */
 
 /* ---------- KNOBS: change these first ---------- */
 const COMES_BACK = [1, 3, 10, 30, 90]; // days before a word returns: after a miss, then after the 1st, 2nd, 3rd right answer, then a last check
-const HATCH_AT = 4;                    // right answers (on different days) before the egg hatches
+const HATCH_AT = 4;                    // right answers (on different days) before it goes in the tin
 const QUIZ = 10;                       // questions in one quiz
 const VOICE_SPEED = .82;               // 1 is normal talking speed
 
@@ -692,7 +689,7 @@ function makeQuiz(cards, pool){
 
 // ---------- saved progress (this device only) ----------
 // ---------- preferences (set during onboarding, editable from the streak sheet) ----------
-const PREFS = "wordnest.prefs.v1";
+const PREFS = "miette.prefs.v1";
 function loadPrefs(){ try { const p = JSON.parse(localStorage.getItem(PREFS)); if(p && p.done) return p; } catch(e) {} return null; }
 function savePrefs(p){ try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch(e) {} }
 const WHY = [
@@ -728,7 +725,7 @@ function collectionOrder(prefs){
   return first.concat(COLLECTIONS.filter(c => !why.order.includes(c.id)));
 }
 
-const STORE = "wordnest.progress.v2";
+const STORE = "miette.progress.v1";
 function loadProgress(){ try { const p = JSON.parse(localStorage.getItem(STORE)); if(p && p.m && p.days) return p; } catch(e) {} return { m: {}, days: [] }; }
 function saveProgress(p){ try { localStorage.setItem(STORE, JSON.stringify(p)); } catch(e) {} }
 function dayKey(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
@@ -752,7 +749,7 @@ function bestOf(days){
    nest.w      = id -> [right answers in a row, day it returns, last day seen]
    Both live only on this device.
    ============================================================ */
-const NEST = "wordnest.nest.v1", MINE = "wordnest.mine.v1";
+const NEST = "miette.crumbs.v1", MINE = "miette.mine.v1";
 const today = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 function loadNest(){
   const out = { w: {}, n: 0 };
@@ -788,7 +785,7 @@ function answer(id, good, prog, nest, { peeked = false, slipped = false, day = t
   const m = { ...prog.m }; if(good) m[id] = 1; else delete m[id];
   return { prog: { ...prog, m }, nest: { ...nest, w: { ...nest.w, [id]: [Math.min(step, HATCH_AT), due, day] } }, hatched, days: due - day };
 }
-// today's eggs: what is due first, then new words from the collections that suit you
+// today's crumbs: what is due first, then new words from the collections that suit you
 function todaysEggs({ prog, nest, prefs, mine, size, day = today() }){
   const byId = {}; ALL.concat(mine).forEach(c => byId[c.id] = c);
   const due = Object.keys(nest.w).filter(id => byId[id] && nest.w[id][1] <= day).sort((a, b) => nest.w[a][1] - nest.w[b][1] || nest.w[a][0] - nest.w[b][0]);
@@ -811,938 +808,295 @@ function hintFor(c){ return c.trap ? c.trap.t : SPANISH[c.fr.toLowerCase().repla
 
 </script>
 <script>
-// The little pixel letters on the nest's ribbons, drawn by hand on the same grid.
-// letter: [width, left, top, step, rows in base 36]
-const LETTERS={" ":[0,0,0,3,""],"!":[1,0,7,2,"1,1,1,1,1,0,1"],"\"":[3,0,7,4,"5,5,5"],"&":[5,0,7,6,"c,i,i,c,l,i,d"],"'":[1,0,7,2,"1,1"],"(":[2,0,7,3,"1,2,2,2,2,2,2,1"],")":[2,0,7,3,"2,1,1,1,1,1,1,2"],"+":[5,0,5,6,"4,4,v,4,4"],",":[2,0,1,3,"1,2"],"-":[3,0,3,4,"7"],".":[1,0,1,2,"1"],"/":[4,0,7,5,"1,1,2,2,4,4,8"],"0":[4,0,7,5,"6,9,9,9,9,9,6"],"1":[3,0,7,4,"2,6,2,2,2,2,7"],"2":[4,0,7,5,"6,9,1,2,4,8,f"],"3":[4,0,7,5,"6,9,1,6,1,9,6"],"4":[4,0,7,5,"2,6,a,a,f,2,2"],"5":[4,0,7,5,"f,8,e,1,1,9,6"],"6":[4,0,7,5,"6,8,e,9,9,9,6"],"7":[4,0,7,5,"f,1,2,2,4,4,4"],"8":[4,0,7,5,"6,9,9,6,9,9,6"],"9":[4,0,7,5,"6,9,9,7,1,1,6"],":":[1,0,5,2,"1,0,0,0,1"],";":[2,0,5,3,"1,0,0,0,1,2"],"?":[4,0,7,5,"6,9,1,2,4,0,4"],"A":[5,0,7,6,"4,a,a,h,v,h,h"],"B":[5,0,7,6,"u,9,9,e,9,9,u"],"C":[5,0,7,6,"f,h,g,g,g,h,e"],"D":[5,0,7,6,"u,9,9,9,9,9,u"],"E":[5,0,7,6,"v,9,8,e,8,9,v"],"F":[5,0,7,6,"v,9,8,e,8,8,s"],"G":[5,0,7,6,"f,h,g,n,h,h,e"],"H":[5,0,7,6,"r,a,a,e,a,a,r"],"I":[3,0,7,4,"7,2,2,2,2,2,7"],"J":[5,0,7,6,"7,2,2,2,2,i,c"],"K":[5,0,7,6,"r,a,c,8,c,a,r"],"L":[5,0,7,6,"s,8,8,8,8,9,v"],"M":[5,0,7,6,"r,r,l,l,h,h,h"],"N":[5,0,7,6,"h,p,p,l,j,h,h"],"O":[5,0,7,6,"e,h,h,h,h,h,e"],"P":[5,0,7,6,"u,9,9,e,8,8,s"],"Q":[5,0,7,6,"e,h,h,h,h,i,d"],"R":[5,0,7,6,"u,9,9,e,a,a,t"],"S":[5,0,7,6,"f,h,g,e,1,h,u"],"T":[5,0,7,6,"v,l,4,4,4,4,e"],"U":[5,0,7,6,"h,h,h,h,h,h,e"],"V":[5,0,7,6,"h,h,h,a,a,4,4"],"W":[7,0,7,8,"21,21,21,21,21,16,k"],"X":[5,0,7,6,"h,h,a,4,a,h,h"],"Y":[5,0,7,6,"h,h,a,4,4,4,e"],"Z":[5,0,7,6,"v,h,2,4,8,h,v"],"a":[4,0,5,5,"6,1,7,9,7"],"b":[4,0,7,5,"c,4,6,5,5,5,e"],"c":[4,0,5,5,"7,8,8,8,7"],"d":[4,0,7,5,"3,1,7,9,9,9,7"],"e":[4,0,5,5,"6,9,f,8,7"],"f":[4,0,7,5,"3,4,f,4,4,4,e"],"g":[5,0,5,6,"f,i,i,e,2,i,c"],"h":[5,0,7,6,"o,8,c,a,a,a,r"],"i":[3,0,7,4,"2,0,6,2,2,2,7"],"j":[3,0,7,4,"1,0,3,1,1,1,1,5,2"],"k":[4,0,7,5,"c,4,5,6,4,6,d"],"l":[3,0,7,4,"6,2,2,2,2,2,7"],"m":[7,0,5,8,"30,16,16,16,2z"],"n":[5,0,5,6,"s,a,a,a,r"],"o":[4,0,5,5,"6,9,9,9,6"],"p":[4,0,5,5,"e,5,5,5,6,4,c"],"q":[4,0,5,5,"7,9,9,9,7,1,3"],"r":[4,0,5,5,"b,c,8,8,c"],"s":[4,0,5,5,"7,8,6,1,e"],"t":[4,0,6,5,"4,f,4,4,4,3"],"u":[5,0,5,6,"r,a,a,a,7"],"v":[5,0,5,6,"h,h,a,a,4"],"w":[7,0,5,8,"21,21,21,16,k"],"x":[4,0,5,5,"9,9,6,9,9"],"y":[5,0,5,6,"r,a,a,a,4,4,o"],"z":[4,0,5,5,"f,1,6,8,f"],"·":[1,0,3,2,"1"],"À":[5,0,10,6,"4,2,0,4,a,a,h,v,h,h"],"Á":[5,0,10,6,"2,4,0,4,a,a,h,v,h,h"],"Â":[5,0,10,6,"4,a,0,4,a,a,h,v,h,h"],"Ä":[5,0,9,6,"a,0,4,a,a,h,v,h,h"],"Ç":[5,0,7,6,"f,h,g,g,g,h,e,4,8"],"È":[5,0,10,6,"4,2,0,v,9,8,e,8,9,v"],"É":[5,0,10,6,"2,4,0,v,9,8,e,8,9,v"],"Ê":[5,0,10,6,"4,a,0,v,9,8,e,8,9,v"],"Ë":[5,0,9,6,"a,0,v,9,8,e,8,9,v"],"Ì":[3,0,10,4,"2,1,0,7,2,2,2,2,2,7"],"Í":[3,0,10,4,"1,2,0,7,2,2,2,2,2,7"],"Î":[3,0,10,4,"2,5,0,7,2,2,2,2,2,7"],"Ï":[3,0,9,4,"5,0,7,2,2,2,2,2,7"],"Ñ":[5,0,10,6,"6,c,0,h,p,p,l,j,h,h"],"Ò":[5,0,10,6,"4,2,0,e,h,h,h,h,h,e"],"Ó":[5,0,10,6,"2,4,0,e,h,h,h,h,h,e"],"Ô":[5,0,10,6,"4,a,0,e,h,h,h,h,h,e"],"Ö":[5,0,9,6,"a,0,e,h,h,h,h,h,e"],"Ù":[5,0,10,6,"4,2,0,h,h,h,h,h,h,e"],"Ú":[5,0,10,6,"2,4,0,h,h,h,h,h,h,e"],"Û":[5,0,10,6,"4,a,0,h,h,h,h,h,h,e"],"Ü":[5,0,9,6,"a,0,h,h,h,h,h,h,e"],"à":[4,0,8,5,"4,2,0,6,1,7,9,7"],"á":[4,0,8,5,"2,4,0,6,1,7,9,7"],"â":[4,0,8,5,"2,5,0,6,1,7,9,7"],"ã":[4,0,8,5,"3,6,0,6,1,7,9,7"],"ä":[4,0,7,5,"5,0,6,1,7,9,7"],"æ":[6,0,5,7,"1i,9,v,14,1r"],"ç":[4,0,5,5,"7,8,8,8,7,2,4"],"è":[4,0,8,5,"4,2,0,6,9,f,8,7"],"é":[4,0,8,5,"2,4,0,6,9,f,8,7"],"ê":[4,0,8,5,"2,5,0,6,9,f,8,7"],"ë":[4,0,7,5,"5,0,6,9,f,8,7"],"ì":[3,0,8,4,"2,1,0,6,2,2,2,7"],"í":[3,0,8,4,"1,2,0,6,2,2,2,7"],"î":[3,0,8,4,"2,5,0,6,2,2,2,7"],"ï":[3,0,7,4,"5,0,6,2,2,2,7"],"ñ":[5,0,8,6,"6,c,0,s,a,a,a,r"],"ò":[4,0,8,5,"4,2,0,6,9,9,9,6"],"ó":[4,0,8,5,"2,4,0,6,9,9,9,6"],"ô":[4,0,8,5,"2,5,0,6,9,9,9,6"],"ö":[4,0,7,5,"5,0,6,9,9,9,6"],"ù":[5,0,8,6,"4,2,0,r,a,a,a,7"],"ú":[5,0,8,6,"2,4,0,r,a,a,a,7"],"û":[5,0,8,6,"4,a,0,r,a,a,a,7"],"ü":[5,0,7,6,"a,0,r,a,a,a,7"],"Œ":[7,0,7,8,"1r,21,20,24,20,21,1r"],"œ":[6,0,5,7,"u,11,13,10,v"],"…":[5,0,1,6,"l"],"→":[6,0,5,7,"4,2,1r,2,4"]};
+/* Miette screens: café table home, crumb cards, quiz, jars. Logic lives in app.js. */
+const $=(q,el=document)=>el.querySelector(q);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const plural=(n,one,many)=>n+" "+(n===1?one:many);
+const STILL=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const icon=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const I={back:icon("M15 5l-7 7 7 7"),undo:icon("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"),voice:icon("M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"),search:icon("M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"),close:icon("M6 6l12 12M18 6L6 18"),plus:icon("M12 5v14M5 12h14"),more:icon("M4 7h10M18 7h2M4 17h2M10 17h10M14 4.5v5M6 14.5v5"),shuffle:icon("M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5")};
+const S={screen:"",mode:"cards",coll:"today",prefs:loadPrefs(),prog:loadProgress(),nest:loadNest(),mine:loadMine(),grammar:PRACTICE.load(),queue:[],total:0,done:0,peeked:false,side:false,history:[],woven:[],missed:[],hatched:0,quiz:[],qi:0,picked:[],status:"",results:[],find:"",filter:"all",timer:null,busy:false};
+const goal=()=>(S.prefs&&S.prefs.goal)||12;
+const spanishOn=()=>!S.prefs||S.prefs.es!==false;
+const everything=()=>ALL.concat(S.mine);
+const cardsOf=id=>id==="mine"?S.mine:CARDS[id]||[];
+const collName=id=>id==="today"?"Today's crumbs":id==="all"?"Shuffle":id==="review"?"Mistakes":id==="mine"?"My words":(COLLECTIONS.find(c=>c.id===id)||{}).name||"";
+const state=c=>stateOf(c.id,S.prog,S.nest);
+const knownWords=()=>everything().filter(c=>!c.ruleId&&S.prog.m[c.id]);
+const keep=()=>{saveProgress(S.prog);saveNest(S.nest);};
+const LIDS=["#b83a48","#7d9b76","#e09f3e","#5b8e7d","#bc6c25","#9d4edd","#457b9d","#d1495b"];
+const lidOf=id=>{let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))>>>0;return LIDS[h%LIDS.length];};
 
-</script>
-<script>
-/* ============================================================
-   EGGS
-   Every collection is the egg of a real bird that lives in Quebec.
-   This file draws them as pixel art: every egg is set square by square
-   on one grid, from a few flat tones and little hand-drawn stamps. The
-   same code draws the small eggs and the big one you study with. The word on
-   the big egg is normal lettering, laid on top so it stays easy to read.
-   Egg colours follow the "Egg Description" on allaboutbirds.org.
-   ============================================================ */
-
-/* ---------- KNOBS ---------- */
-const EGG_KNOBS = {
-  width: .75,        // how fat an egg is (0.65 slim, 0.85 round)
-  turnStiffness: 95, // how fast an egg turns over when you tap it
-  big: 104,          // squares from top to bottom in the big egg (fewer = chunkier)
-  small: 32,         // the same for the eggs in the lists
-  tiny: 22,          // and for the tiny ones
-  font: "'Albert Sans', system-ui, sans-serif", // the words on the big egg: normal letters, not pixels
-  biggest: 27,       // how large a short word gets, in squares
-  shade: "#2b1a52",  // the shadows lean towards this colour
-  glow: "#fff6dc"    // and the light towards this one
-};
-
-/* The birds. base = shell colour, marks = spots on it, ink = lettering colour,
-   point = how pointy (0 round, .25 pointy). */
-const BIRDS = {
-  robin:     { fr: "Merle d'Amérique",      en: "American robin",       base: "#5fb4bd", base2: "#7cc7c9", ink: "#0a1a1e", point: .13, marks: [] },
-  chickadee: { fr: "Mésange à tête noire",  en: "Black-capped chickadee", base: "#f3eee4", base2: "#fbf8f1", ink: "#2b1c16", point: .12, marks: [["dot", ["#9c4f34", "#b56a4b"], 330, .008, .026, .55]] },
-  killdeer:  { fr: "Pluvier kildir",        en: "Killdeer",             base: "#d3bd93", base2: "#c5ac80", ink: "#1d1409", point: .24, marks: [["blotch", ["#2a1d14", "#3a291b"], 90, .02, .075, .35], ["dot", ["#2a1d14"], 130, .008, .022, .2], ["blotch", ["#8d7a68"], 26, .03, .06, .3]] },
-  crow:      { fr: "Corneille d'Amérique",  en: "American crow",        base: "#8fae9a", base2: "#7f9f86", ink: "#0b100a", point: .15, marks: [["blotch", ["#4c4a33", "#5d5a40"], 100, .02, .07, .7], ["blotch", ["#7d8078"], 40, .02, .06, .5], ["dot", ["#46422c"], 170, .008, .02, .4]] },
-  goose:     { fr: "Bernache du Canada",    en: "Canada goose",         base: "#efe6d2", base2: "#f6efe0", ink: "#2a2118", point: .1,  marks: [] },
-  swallow:   { fr: "Hirondelle rustique",   en: "Barn swallow",         base: "#f5e9e0", base2: "#fbf3ec", ink: "#2c1a14", point: .17, marks: [["dot", ["#8a4a30", "#a15f3d"], 230, .009, .032, .6], ["dot", ["#9a8fae", "#8f8c92"], 90, .012, .034, .6]] },
-  jay:       { fr: "Geai bleu",             en: "Blue jay",             base: "#a9bfb8", base2: "#b8c6b4", ink: "#1b2016", point: .13, marks: [["dot", ["#6b5337", "#7c6343"], 320, .009, .034, .35], ["blotch", ["#8c8a7a"], 24, .02, .05, .4]] },
-  catbird:   { fr: "Moqueur chat",          en: "Gray catbird",         base: "#2aa39c", base2: "#38b2aa", ink: "#031516", point: .12, marks: [] },
-  oriole:    { fr: "Oriole de Baltimore",   en: "Baltimore oriole",     base: "#dfe5e6", base2: "#e9ecea", ink: "#22191a", point: .16, marks: [["scrawl", ["#33241f", "#4a342b"], 34, .008, .016, .55], ["blotch", ["#8f85a3"], 26, .02, .05, .5], ["dot", ["#3a2a24"], 60, .008, .02, .5]] },
-  loon:      { fr: "Plongeon huard",        en: "Common loon",          base: "#6b5836", base2: "#7a6640", ink: "#f4ead2", point: .17, marks: [["blotch", ["#241a10", "#2f2214"], 70, .018, .06, .2], ["dot", ["#1f160d"], 110, .008, .02, .2]] },
-  blackbird: { fr: "Carouge à épaulettes",  en: "Red-winged blackbird", base: "#a5cfc9", base2: "#b4d8d0", ink: "#17120f", point: .16, marks: [["scrawl", ["#1f1614", "#33211c"], 46, .008, .017, .8], ["blotch", ["#7f7391"], 20, .02, .05, .8], ["dot", ["#1f1614"], 50, .008, .024, .7]] },
-  peregrine: { fr: "Faucon pèlerin",        en: "Peregrine falcon",     base: "#d9a478", base2: "#c98a5c", ink: "#190a06", point: .08, marks: [["blotch", ["#8a3a22", "#a04a2b"], 130, .02, .09, .3], ["dot", ["#6f2b1a"], 260, .006, .02, .1]] },
-  murre:     { fr: "Guillemot marmette",    en: "Common murre",         base: "#2b807d", base2: "#378a82", ink: "#f2f6ea", point: .3,  marks: [["scrawl", ["#0f1a1a", "#14211f"], 52, .009, .022, .1], ["blotch", ["#101c1b"], 34, .02, .06, .3]] },
-  waxwing:   { fr: "Jaseur d'Amérique",     en: "Cedar waxwing",        base: "#a9bccb", base2: "#b7c7d2", ink: "#171b22", point: .14, marks: [["dot", ["#22242a", "#3b3c42"], 90, .01, .03, .3], ["dot", ["#7d8792"], 60, .012, .03, .3]] },
-  osprey:    { fr: "Balbuzard pêcheur",     en: "Osprey",               base: "#eedcc2", base2: "#f3e4cd", ink: "#25100a", point: .12, marks: [["blotch", ["#6f2c1c", "#86391f"], 130, .03, .11, .85], ["dot", ["#7a3320"], 170, .008, .024, .4]] },
-  chipping:  { fr: "Bruant familier",       en: "Chipping sparrow",     base: "#93c6d3", base2: "#a5d1da", ink: "#141a1e", point: .14, marks: [["scrawl", ["#241c22"], 14, .006, .012, .9], ["dot", ["#2a1f26", "#5a3a4a"], 80, .008, .026, .92]] },
-  canadajay: { fr: "Mésangeai du Canada",   en: "Canada jay",           base: "#dfe4d6", base2: "#d3dac9", ink: "#20200f", point: .13, marks: [["dot", ["#6a6338", "#7e6a3c", "#8a5a34"], 420, .007, .022, .3]] },
-  tern:      { fr: "Sterne pierregarin",    en: "Common tern",          base: "#c2b287", base2: "#b3a478", ink: "#1c130b", point: .15, marks: [["blotch", ["#38261a", "#4a3322"], 85, .018, .062, .35], ["blotch", ["#857c70"], 34, .02, .05, .35], ["dot", ["#33231a"], 90, .008, .018, .3]] },
-  kestrel:   { fr: "Crécerelle d'Amérique", en: "American kestrel",     base: "#ecd6bb", base2: "#e4c8a8", ink: "#27130f", point: .08, marks: [["dot", ["#a4553c", "#8f4a4f", "#9a7a72"], 620, .006, .024, .15], ["blotch", ["#a65f48"], 40, .02, .06, .3]] },
-  razorbill: { fr: "Petit Pingouin",        en: "Razorbill",            base: "#ece7da", base2: "#f2eee4", ink: "#17110d", point: .2,  marks: [["blotch", ["#241813", "#3a251b"], 62, .03, .1, .9], ["dot", ["#2a1c15"], 90, .01, .026, .55]] },
-  sandpiper: { fr: "Chevalier grivelé",     en: "Spotted sandpiper",    base: "#e3d3b6", base2: "#dccaa9", ink: "#20130b", point: .23, marks: [["dot", ["#6a3f26", "#7d4e30", "#4f2f1e"], 300, .009, .036, .45]] },
-  song:      { fr: "Bruant chanteur",       en: "Song sparrow",         base: "#a6ccc0", base2: "#b4d3c4", ink: "#1f110c", point: .15, marks: [["blotch", ["#7a402a", "#8a4c33"], 110, .016, .055, .6], ["dot", ["#74392a", "#8d7c98"], 240, .008, .024, .4]] },
-  thrush:    { fr: "Grive solitaire",       en: "Hermit thrush",        base: "#79b9cf", base2: "#8cc6d6", ink: "#0a161d", point: .14, marks: [["dot", ["#7a5a48"], 26, .008, .018, .6]] },
-  grackle:   { fr: "Quiscale bronzé",       en: "Common grackle",       base: "#b7c3c2", base2: "#a3b6ba", ink: "#1a120e", point: .16, marks: [["scrawl", ["#3a271d", "#51382a"], 26, .009, .02, .3], ["blotch", ["#5a4030"], 46, .015, .05, .4], ["blotch", ["#93877f"], 22, .02, .05, .4]] },
-  merlin:    { fr: "Faucon émerillon",      en: "Merlin",               base: "#b0623c", base2: "#9c5330", ink: "#fbecd8", point: .08, marks: [["dot", ["#6b2c18", "#7c3620"], 520, .007, .026, .15], ["blotch", ["#74301b"], 50, .02, .07, .3]] },
-  throat:    { fr: "Bruant à gorge blanche", en: "White-throated sparrow", base: "#bcd9d6", base2: "#c8dfda", ink: "#22131a", point: .15, marks: [["dot", ["#7b4350", "#8a4a34", "#9c8fae"], 420, .008, .028, .5], ["blotch", ["#84483c"], 26, .02, .05, .7]] },
-  cardinal:  { fr: "Cardinal rouge",        en: "Northern cardinal",    base: "#e2e2d2", base2: "#ebe9dc", ink: "#211a14", point: .13, marks: [["dot", ["#8a7a66", "#6f5c49", "#a49a8c"], 380, .009, .034, .45], ["blotch", ["#8c7f70"], 30, .02, .05, .7]] },
-  owl:       { fr: "Harfang des neiges",    en: "Snowy owl",            base: "#f3f3ee", base2: "#fbfbf8", ink: "#20242a", point: .05, marks: [] }
-};
-
-// which bird each collection gets
-const BIRD_OF = {
-  mdj: "cardinal", basics: "robin", daily: "chickadee", out: "killdeer", work: "crow", people: "goose", home: "swallow",
-  food: "jay", body: "catbird", clothes: "oriole", places: "loon", nature: "blackbird", time: "peregrine", adjectives: "murre",
-  adverbs: "waxwing", verbs: "osprey", grammar: "chipping", workwords: "canadajay", numbers: "tern", conjugations: "kestrel",
-  "rules-negatives": "razorbill", "rules-prepositions": "sandpiper", "rules-de": "song", "rules-a": "thrush",
-  "rules-agreement": "grackle", "rules-verbs": "merlin", "rules-questions": "throat", mine: "owl"
-};
-
-/* ---------- small helpers ---------- */
-function seedOf(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function rgbOf(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
-function blend(a, b, t) { const x = rgbOf(a), y = rgbOf(b); return "#" + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, "0")).join(""); }
-function lightness(h) { const c = rgbOf(h).map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
-function birdFor(deck) { return BIRDS[BIRD_OF[deck]] || BIRDS.owl; }
-
-/* the egg's outline: t runs from the blunt end (-90 degrees) to the tip (+90) */
-function eggRadius(t, k) { return EGG_KNOBS.width * Math.cos(t) * (1 - k * Math.sin(t)); }
-
-/* ---------- stamps: the spots, drawn by hand. # is a square of colour ---------- */
-const stampsOf = art => art.trim().split(/\n\s*\n/).map(a => a.split("\n").map(r => r.trim())).map(rows => ({ rows, size: Math.sqrt(rows.join("").replace(/[^#]/g, "").length) }));
-const STAMPS = {
-  dot: stampsOf(`
-#
-
-##
-
-#
-#
-
-##
-##
-
-.#.
-###
-
-##.
-###
-.##
-
-.##.
-####
-.##.
-
-.##.
-####
-####
-.##.`),
-  blotch: stampsOf(`
-##
-##
-
-.##
-###
-
-.##.
-####
-.###
-
-.##..
-#####
-####.
-.##..
-
-..###.
-.#####
-######
-.####.
-..#...
-
-.###...
-######.
-.######
-..#####
-...##..
-
-..##....
-.#####..
-########
-.#######
-.######.
-...###..
-
-.###..##.
-########.
-#########
-.########
-..#######
-..######.
-....##...
-
-....##....
-.######.#.
-.#########
-##########
-#########.
-.########.
-...#####..
-....#..#..`)
-};
-
-/* ---------- the little pixel letters on the nest (see letters.js) ---------- */
-const glyphOf = ch => LETTERS[ch] || LETTERS[({ "’": "'", "–": "-", "—": "-", " ": " ", "«": '"', "»": '"' })[ch]] || LETTERS[ch.normalize("NFD")[0]] || LETTERS["?"];
-const wordWidth = text => { let w = 0; for (const ch of text) w += glyphOf(ch)[3]; return w - 1; };
-function setLetters(text, x, y, dot) {
-  for (const ch of text) { const [w, l, top, step, rows] = glyphOf(ch); if (w) rows.split(",").forEach((r, j) => { const b = parseInt(r, 36); for (let i = 0; i < w; i++) if (b >> (w - 1 - i) & 1) dot(x + l + i, y - top + j); }); x += step; }
+/* pixel café objects, drawn as SVG rects */
+const px=(rows,pal)=>{let r="";rows.forEach((row,y)=>{[...row].forEach((ch,x)=>{if(pal[ch])r+=`<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="${pal[ch]}"/>`;});});return `<svg viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" aria-hidden="true">${r}</svg>`;};
+const CROISSANT=px(["....oooo....","..ooOOOOoo..",".oOOooooOOo.","oOOo....oOOo",".oo......oo."],{o:"#c98f4e",O:"#e8b15c"});
+const CUP=px(["..s...s...",".s...s....","..s...s...","cccccccc..","cCCCCCCc.h","cCCCCCCc.h",".cccccc...","..dddd...."],{s:"#cbb59a",c:"#fffaf0",C:"#6f4a2f",h:"#e8d3ac",d:"#b83a48"});
+const BAG=px([".bbbbbb.","bbbbbbbb","bBbbbbBb","bB.jj.Bb","bBjjjjBb","bB.jj.Bb","bbbbbbbb",".bbbbbb."],{b:"#e5c184",B:"#d9a86c",j:"#b83a48"});
+const JAR=px([".gggggg.","gggggggg",".j....j.",".j.ww.j.",".jwwwwj.",".j.ww.j.",".j....j.","..jjjj.."],{g:"#b83a48",j:"rgba(255,255,255,.75)",w:"#f2c14e"});
+function tableScene(n){
+  let crumbs="";const spots=[[70,150],[105,162],[150,148],[205,164],[255,150],[300,162],[340,148],[180,172],[90,176],[320,176]];
+  spots.slice(0,Math.max(3,Math.min(10,n))).forEach(([x,y],i)=>{crumbs+=`<rect x="${x}" y="${y}" width="${7-(i%3)}" height="${5-(i%2)}" fill="${i%3?"#c98f4e":"#b83a48"}"/>`;});
+  return `<svg class="scene" viewBox="0 0 420 210" shape-rendering="crispEdges" role="img" aria-label="A café table with a paper bakery bag, a coffee cup and ${n} crumbs">
+  <rect x="0" y="122" width="420" height="88" fill="#d9a86c"/><rect x="0" y="122" width="420" height="8" fill="#c98f4e"/>
+  <rect x="36" y="34" width="92" height="92" fill="#e5c184"/><rect x="36" y="34" width="92" height="16" fill="#d9a86c"/>
+  <rect x="66" y="66" width="32" height="10" fill="#b83a48"/><rect x="74" y="58" width="16" height="26" fill="#b83a48"/><rect x="78" y="62" width="8" height="18" fill="#fff6e3"/>
+  <g><rect x="292" y="72" width="72" height="44" fill="#fffaf0"/><rect x="300" y="80" width="56" height="28" fill="#6f4a2f"/><rect x="364" y="82" width="16" height="24" fill="none" stroke="#fffaf0" stroke-width="7"/><rect x="284" y="116" width="92" height="8" fill="#b83a48"/>
+  <rect x="312" y="44" width="6" height="18" fill="#cbb59a"/><rect x="336" y="38" width="6" height="18" fill="#cbb59a"/></g>
+  <g><ellipse cx="205" cy="112" rx="58" ry="14" fill="#fffaf0"/><path d="M162 104 Q205 66 248 104 Q226 92 205 104 Q184 92 162 104" fill="#e8b15c"/><path d="M176 100 Q205 78 234 100" stroke="#c98f4e" stroke-width="7" fill="none"/></g>
+  ${crumbs}</svg>`;
 }
 
-/* ---------- the word on the big egg: normal letters, as large as fits, over as many lines as it takes.
-   Sizes are in squares of the egg's grid, so the word grows with the egg ---------- */
-const pen = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
-const penFont = size => "700 " + size + "px " + EGG_KNOBS.font;
-function fitWords(text, bird) {
-  const N = EGG_KNOBS.big, half = N / 2, k = bird.point; pen.font = penFont(100); const wide = t => pen.measureText(t).width / 100;
-  const room = (y, size) => { let r = 99; for (const q of [y - size * .72, y + size * .12]) r = Math.min(r, eggRadius(Math.asin(Math.max(-1, Math.min(1, -q / half))), k) * half); return r * 2 - 9 - Math.max(0, size - 12) * .35; };
-  const tokens = []; for (const w of text.split(/\s+/)) w.split(/(?<=-)/).forEach((q, i) => tokens.push({ t: q, glue: i > 0 }));
-  for (let size = EGG_KNOBS.biggest; size >= 9; size -= .5) for (let n = 1; n <= 5; n++) {
-    const lead = size * 1.06; if (n * lead > N * .62) break;
-    const base = i => (i - (n - 1) / 2) * lead + size * .31 + N * .055, lines = [""]; let i = 0, ok = true;
-    for (const { t, glue } of tokens) { const L = lines[i], next = L ? L + (glue ? "" : " ") + t : t; if (wide(next) * size <= room(base(i), size)) lines[i] = next; else if (L && i < n - 1 && wide(t) * size <= room(base(i + 1), size)) { lines.push(t); i++; } else { ok = false; break; } }
-    if (ok && lines.length === n) return { size, lines: lines.map((t, i) => ({ t, y: base(i), w: wide(t) * size })) };
-  }
-  // one very long word: break it the way a French book would
-  const w = text.split(/\s+/).sort((a, b) => b.length - a.length)[0], cut = /ment$/.test(w) ? w.length - 4 : Math.ceil(w.length / 2);
-  if (w.length < 8) return { size: 9, lines: [{ t: text.slice(0, 16), y: 6, w: 60 }] };
-  return fitWords(text.replace(w, w.slice(0, cut) + "- " + w.slice(cut)), bird);
+/* voice, same approach as before: pick a proper French voice, close it after */
+let tts,talkTimer,hush;
+const ROBOTS=/\b(eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley|espeak)\b/i;
+const NICE=/natural|neural|premium|enhanced|amélie|amelie|chantal|thomas|audrey|aurélie|aurelie|marie|google/i;
+function frenchVoice(fr){const code=v=>(v.lang||"").replace("_","-").toLowerCase(),score=v=>(code(v)===fr.toLowerCase()?4:0)+(ROBOTS.test(v.name+" "+v.voiceURI)?-6:0)+(NICE.test(v.name)?1:0);return speechSynthesis.getVoices().filter(v=>/^fr\b/.test(code(v))).sort((a,b)=>score(b)-score(a))[0];}
+function say(word){
+  const fr=S.prefs&&S.prefs.accent==="fr"?"fr-FR":"fr-CA",cap=window.Capacitor;
+  let text=word.replace(/…/g,"").replace(/\s*[→+·/]\s*/g,", ").trim();if(!/[.!?]$/.test(text))text+=".";
+  if(cap&&cap.isNativePlatform&&cap.isNativePlatform()&&cap.registerPlugin){if(!tts)tts=cap.registerPlugin("TextToSpeech");const other=fr==="fr-CA"?"fr-FR":"fr-CA";tts.isLanguageSupported({lang:fr}).then(r=>tts.speak({text,lang:r&&r.supported===false?other:fr,rate:VOICE_SPEED})).catch(e=>console.warn("Miette voice:",e));return;}
+  if(!("speechSynthesis" in window))return toast("This browser can't speak. Try Safari or Chrome.");
+  clearTimeout(hush);if(speechSynthesis.speaking||speechSynthesis.pending)speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text),v=frenchVoice(fr);u.lang=v?v.lang.replace("_","-"):fr;u.rate=VOICE_SPEED;if(v)u.voice=v;
+  const quiet=a=>{clearTimeout(hush);hush=setTimeout(()=>speechSynthesis.cancel(),a);};
+  u.onend=()=>{if(say.now===u)quiet(250);};u.onerror=e=>{if(say.now!==u)return;quiet(250);};
+  say.now=u;speechSynthesis.speak(u);quiet(6000+text.length*160);
 }
-/* write it on the canvas, on top of the egg. sides = the words on the front and the back, z = screen dots in one square */
-function writeWord(g, bird, sides, x, y, z, o) {
-  const N = EGG_KNOBS.big, half = N / 2, turn = Math.cos(o.yaw), side = sides[turn >= 0 ? 0 : 1];
-  const write = (g, words) => { g.font = penFont(words.size); g.textAlign = "center"; g.fillStyle = bird.ink; for (const l of words.lines) g.fillText(l.t, 0, l.y); };
-  g.save(); g.translate(x, y); g.rotate(-o.roll); g.scale(z, z); g.globalAlpha = o.seen;
-  // while the shell is open, each half keeps its own part of the word
-  if (o.cut) { g.beginPath(); for (let q = -half; q <= half; q++) g.lineTo(q, crackAt(q, N)); const far = o.cut === 1 ? N : -N; g.lineTo(half, far); g.lineTo(-half, far); g.clip(); }
-  if (Math.abs(turn) > .999) { if (side) write(g, side); return g.restore(); }
-  // while the egg turns, the word goes round the shell with it: each column of dots looks up the column it came from
-  const W = N * z, R = half * .76, pics = sides.map(words => {
-    if (!words) return null; if (words.pic && words.pic.W === W) return words.pic; const top = Math.max(0, Math.floor((half + words.lines[0].y - words.size) * z)), bottom = Math.min(W, Math.ceil((half + words.lines.at(-1).y + words.size * .35) * z));
-    const c = document.createElement("canvas"); c.width = W; c.height = bottom - top; const w = c.getContext("2d", { willReadFrequently: true }); w.setTransform(z, 0, 0, z, half * z, half * z - top); write(w, words);
-    return words.pic = { W, top, bottom, dots: new Uint32Array(w.getImageData(0, 0, W, bottom - top).data.buffer) };   // written once, then reused
-  }), on = pics.filter(Boolean); if (!on.length) return g.restore();
-  const top = Math.min(...on.map(p => p.top)), high = Math.max(...on.map(p => p.bottom)) - top; if (wrap.w !== W || wrap.h !== high) wrap = newSheet(W, high); wrap.d.fill(0);
-  const from = new Int32Array(W), pic = []; for (let X = 0; X < W; X++) { const q = ((X + .5) / z - half) / R; if (Math.abs(q) >= 1) continue; const a = Math.asin(q) - o.yaw, n = Math.cos(a) >= 0 ? 0 : 1; pic[X] = pics[n]; from[X] = Math.floor((R * Math.sin(n ? a + Math.PI : a) + half) * z); }
-  for (let Y = 0; Y < high; Y++) { const t = Math.asin(Math.max(-1, Math.min(1, 1 - (Y + top) / z / half))), r = (eggRadius(t, bird.point) * half - 1.5) * z, a = Math.max(0, Math.ceil(W / 2 - r)), b = Math.min(W, W / 2 + r); for (let X = a; X < b; X++) { const p = pic[X], y = Y + top; if (p && y >= p.top && y < p.bottom) wrap.d[Y * W + X] = p.dots[(y - p.top) * W + from[X]]; } }
-  g.drawImage(wrap.show(), -half, top / z - half, N, high / z); g.restore();
-}
-let wrap = { w: 0 };
+addEventListener("pagehide",()=>{if("speechSynthesis" in window)speechSynthesis.cancel();});
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(talkTimer);talkTimer=setTimeout(()=>el.classList.remove("on"),3200);}
 
-/* ---------- one face of an egg: which square holds a spot. The spots leave room for the word ---------- */
-function eggFace(bird, seed, N, words) {
-  const f = new Uint8Array(N * N), R = rng(seed), k = bird.point, half = N / 2, at = (x, y) => y >= 0 && y < N && x >= 0 && x < N ? y * N + x : -1;
-  let colour = 0;
-  for (const [kind, colours, many, smin, smax, wreath] of bird.marks) {
-    const big = N > 60, n = Math.round(many * (kind === "dot" ? big ? .3 : N / 380 : kind === "blotch" ? big ? .5 : .28 : big ? .5 : .22));
-    for (let i = 0; i < n; i++) {
-      // wreath = how much the marks crowd round the blunt end
-      const t = R() < wreath ? -.62 + (R() + R() - 1) * .55 : Math.asin(R() * 1.9 - .95), th = (R() - .5) * 2.9, r = eggRadius(t, k) * half, c = colour + 1 + Math.floor(R() * colours.length);
-      let x = Math.round(half + r * Math.sin(th)), y = Math.round(half - Math.sin(t) * half);
-      if (kind === "scrawl") {     // a thin wandering line, one square at a time
-        let d = R() * 6.28, fx = x, fy = y; const bend = (R() - .5) * .5, len = Math.round((.1 + R() * .3) * N), fat = big && R() < .45;
-        for (let q = 0; q < len; q++) { d += bend + Math.sin(q * .5 + i) * .2; fx += Math.cos(d); fy += Math.sin(d); const p = at(Math.round(fx), Math.round(fy)); if (p >= 0) f[p] = c; if (fat && q > len * .2 && q < len * .7) { const o = at(Math.round(fx), Math.round(fy) + 1); if (o >= 0) f[o] = c; } }
-        continue;
-      }
-      const s = (smin + (smax - smin) * R() * R()) * N * (kind === "blotch" ? 1.15 : .95), set = STAMPS[kind], st = set.reduce((a, b) => Math.abs(b.size - s) < Math.abs(a.size - s) ? b : a), fx = R() < .5, fy = R() < .5, squeeze = Math.abs(Math.sin(th)) > .82 ? 2 : 1;
-      const h = st.rows.length, w = st.rows[0].length; x -= w >> 1; y -= h >> 1;
-      st.rows.forEach((row, j) => { for (let q = 0; q < w; q += squeeze) if (row[fx ? w - 1 - q : q] === "#") { const p = at(x + q / squeeze | 0, y + (fy ? h - 1 - j : j)); if (p >= 0) f[p] = c; } });
-    }
-    colour += colours.length;
-  }
-  if (words) {
-    // write the word small, once, and wipe every spot that touches it
-    pen.canvas.width = pen.canvas.height = N; pen.font = penFont(words.size); pen.textAlign = "center"; pen.lineJoin = "round"; pen.lineWidth = 9;
-    for (const l of words.lines) { pen.strokeText(l.t, half, half + l.y); pen.fillText(l.t, half, half + l.y); }
-    const a = pen.getImageData(0, 0, N, N).data; for (let i = 0; i < f.length; i++) if (a[i * 4 + 3] > 90) f[i] = 0;
-  }
-  return f;
+function go(screen){closeSheet(true);clearTimeout(S.timer);S.screen=screen;document.body.dataset.screen=screen;({home:drawHome,study:drawStudy,quiz:drawQuiz,done:drawDone,words:drawWords})[screen]();if(screen!=="words")scrollTo(0,0);}
+function put(html){const m=$("#screen");m.innerHTML=html;return m;}
+const plan=()=>todaysEggs({prog:S.prog,nest:S.nest,prefs:S.prefs,mine:S.mine,size:goal()});
+
+function drawHome(){
+  const {list,due}=plan(),rested=S.nest.n===today(),known=knownWords(),streak=streakOf(S.prog.days),mistakes=PRACTICE.queue(S.grammar,ALL).length;
+  const jar=c=>{const l=cardsOf(c.id),k=l.filter(x=>S.prog.m[x.id]).length,pct=l.length?Math.round(k/l.length*100):0;
+    return `<button class="jar" data-open="${c.id}" style="--lid:${lidOf(c.id)}"><span class="lid"></span>${c.id.startsWith("rules-")?BAG:JAR}<b>${esc(c.name)}</b><span>${k}/${l.length}</span><span class="fillbar"><i style="width:${pct}%"></i></span></button>`;};
+  const order=collectionOrder(S.prefs);
+  put(`<header class="bar"><h1>Miette<small>little crumbs of French</small></h1>
+    <button class="round" data-do="words" aria-label="Find a word">${I.search}</button>
+    <button class="round" data-do="stats" aria-label="Streak and settings, ${plural(streak,"day","days")}">${streak?`<b>${streak}</b>`:I.more}</button></header>
+  <section class="table">${tableScene(rested&&!due?0:list.length)}<div class="tin">Tin · <b>${known.length}</b> kept</div></section>
+  <div class="gorow"><button class="go" data-do="start">${rested&&!due?"More crumbs":"Today's crumbs"}<span>${list.length}</span></button>
+    <div class="switch" role="group" aria-label="How to practise"><button data-mode="cards" aria-pressed="${S.mode==="cards"}">Cards</button><button data-mode="quiz" aria-pressed="${S.mode==="quiz"}">Quiz</button></div></div>
+  <div class="head"><h2>On the counter</h2><button class="text" data-open="all">${""}Shuffle</button></div>
+  <div class="jars">${S.mine.length?jar({id:"mine",name:"My words"}):""}${order.filter(c=>!c.id.startsWith("rules-")).map(jar).join("")}
+    <button class="jar add" data-do="add"><span class="plus">+</span><b>Add a word</b></button></div>
+  <div class="head"><h2>Recipe cards</h2>${mistakes?`<button class="text" data-open="review">Mistakes <b>${mistakes}</b></button>`:""}</div>
+  <div class="jars">${order.filter(c=>c.id.startsWith("rules-")).map(jar).join("")}</div>`);
 }
 
-/* ---------- colours: six flat tones per shell, and each spot in the same light ---------- */
-const packed = h => { const c = rgbOf(h); return (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0; };
-const paints = new Map();
-function paintOf(bird) {
-  if (paints.has(bird)) return paints.get(bird);
-  const K = EGG_KNOBS, b = blend(bird.base, bird.base2, .3), dim = lightness(b) < .2, pale = lightness(bird.ink) > .5, tone = h => [blend(h, K.glow, .72), blend(h, K.glow, pale ? .12 : .3), h, blend(h, K.shade, .2), blend(h, K.shade, .4), blend(h, K.shade, .6)];
-  const p = { shell: tone(b).map(packed), line: packed(blend(b, "#170b2e", dim ? .78 : .74)), edge: packed(blend(b, "#170b2e", .5)), marks: [0] };
-  for (const [, colours] of bird.marks) for (const c of colours) p.marks.push([blend(c, K.glow, .3), blend(c, K.glow, .12), c, blend(c, K.shade, .18), blend(c, K.shade, .36), blend(c, K.shade, .54)].map(packed));
-  paints.set(bird, p); return p;
+function openColl(id){
+  if(id==="review")return openReview();
+  S.coll=id;const m=S.prog.m;let pool;
+  if(id==="today")pool=plan().list;
+  else if(id==="all")pool=shuffle(ALL.filter(c=>!m[c.id])).slice(0,20);
+  else{const l=cardsOf(id),day=today(),rank=c=>{const s=state(c),w=S.nest.w[c.id];return w&&w[1]<=day?0:s==="new"?1:s==="warm"?2:3;};pool=shuffle(l).sort((a,b)=>rank(a)-rank(b)).slice(0,goal());}
+  Object.assign(S,{history:[],woven:[],missed:[],hatched:0,results:[],done:0});
+  if(!pool.length)return go("done");
+  if(S.mode==="quiz"){const src=id==="today"||id==="all"||cardsOf(id).length<6?everything():cardsOf(id);S.quiz=makeQuiz(pool.slice(0,QUIZ),src);S.qi=0;return go("quiz");}
+  S.queue=pool.map(card=>({card,slipped:0}));S.total=pool.length;go("study");
 }
-/* the glint on the shell, drawn by hand: one for the big egg, one for the little ones */
-const GLINT = { big: ["....###", "..#####", ".#####.", "#####..", "####...", "###....", "##.....", ".......", "##.....", "##....."], small: [".##", "##.", "...", "#.."] };
-const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(v => (v + .5) / 16);
-
-/* the crack: how far it wanders from the middle, square by square */
-const CRACK = [0, 1, 2, 3, 2, 1, 0, -1, -2, -1, 0, 1, 0, -1, -2, -3, -4, -3, -2, -1];
-const crackAt = (x, N) => -.12 * N + CRACK[((Math.round(x) % 20) + 20) % 20] * N / 104;
-
-/* ---------- set one egg into a sheet of squares ----------
-   sheet {w, h, d: Uint32Array}; cx, cy = its middle; o = {yaw, roll, light, seen, cut, crack} */
-function setEgg(sheet, cx, cy, N, bird, faces, o = {}) {
-  const { w, h, d } = sheet, P = paintOf(bird), k = bird.point, half = N / 2, yaw = o.yaw || 0, roll = o.roll || 0, cr = Math.cos(roll), sr = Math.sin(roll), seen = o.seen == null ? 1 : o.seen, lx = -.46 + (o.light || 0), ln = Math.hypot(lx, .66, .6), M = Math.ceil(half) + 2, side = 2 * M + 1;
-  const radius = y => { const q = y / half; return q <= -1 || q >= 1 ? -1 : eggRadius(Math.asin(q), k) * half; };
-  const x0 = Math.floor(cx) - M, y0 = Math.floor(cy) - M, mask = new Uint8Array(side * side);
-  const spot = (i, j) => { const sx = x0 + i + .5 - cx, sy = cy - (y0 + j + .5); return [sx * cr + sy * sr, -sx * sr + sy * cr]; };
-  for (let j = 0; j < side; j++) for (let i = 0; i < side; i++) { const [x, y] = spot(i, j); let on = Math.abs(x) < radius(y); if (on && o.cut) { const c = -crackAt(x, N); on = o.cut === 1 ? y < c : y >= c; } if (on) mask[j * side + i] = 1; }
-  for (let j = 0; j < side; j++) for (let i = 0; i < side; i++) {
-    const X = x0 + i, Y = y0 + j; if (X < 0 || Y < 0 || X >= w || Y >= h) continue; const inside = mask[j * side + i];
-    if (seen < 1 && BAYER[(Y & 3) * 4 + (X & 3)] > seen) continue;
-    const [x, y] = spot(i, j);
-    if (!inside) {        // looking into the open half: the far wall of the shell
-      if (o.cut === 1 && y > 0) { const c = .12 * N, r = radius(c) - 1, e = (x / r) ** 2 + ((y - c) / (r * .3)) ** 2; if (e < 1) d[Y * w + X] = e > .8 ? P.line : packed(y - c > r * .1 ? "#e9d9bd" : "#b79c86"); }
-      continue;
-    }
-    const r = radius(y), q = x / r, t = Math.asin(y / half), ct = Math.cos(t), z = Math.sqrt(Math.max(0, 1 - q * q)), dr = -EGG_KNOBS.width * (Math.sin(t) * (1 - k * Math.sin(t)) + k * ct * ct);
-    const ex = q * ct, ey = -dr, ez = z * ct, L = Math.hypot(ex, ey, ez) || 1, nx = (ex * cr - ey * sr) / L, ny = (ex * sr + ey * cr) / L, nz = ez / L;
-    // which tone: from the light, in clean steps, with a little chequering where two tones meet
-    const li = (nx * lx + ny * .66 + nz * .6) / ln, b = BAYER[(Y & 1) * 10 + (X & 1) * 5] - .5, v = li + (N > 60 ? b * .05 : 0);
-    let tone = v > .84 ? 1 : v > .5 ? 2 : v > (N > 60 ? .08 : .2) ? 3 : v > -.14 ? 4 : 5; if (tone === 5 && nz < .42) tone = 4;       // light bouncing back off the ground
-    let c = P.shell[tone];
-    // which spot: turn the shell and look up the square on the face it came from
-    const a = Math.asin(Math.max(-1, Math.min(1, q))) - yaw, front = Math.cos(a) >= 0, face = faces[front ? 0 : 1], row = Math.floor(half - y); let f = 0;
-    if (face && row >= 0 && row < N) {
-      f = face[row * N + Math.floor(half + r * Math.sin(front ? a : a + Math.PI))] || 0;
-    }
-    if (f) c = P.marks[f][tone];
-    const m = (a, b) => mask[(j + b) * side + i + a]; if (!m(1, 0) || !m(-1, 0) || !m(0, 1) || !m(0, -1)) c = tone < 2 && N > 60 ? P.edge : P.line;
-    if (o.crack && !o.cut && Math.abs(x) < o.crack * half) { const g = -crackAt(x, N) - y; if (g >= 0 && g < 1.2) c = P.line; else if (g >= 1.2 && g < 2.3) c = P.shell[0]; }
-    d[Y * w + X] = c;
-  }
-  if (o.cut) return;
-  const G = N > 60 ? GLINT.big : GLINT.small, gx = Math.round(cx - half * (.4 - (o.light || 0) * -.55)), gy = Math.round(cy - half * .68);
-  G.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === "#") { const X = gx + i, Y = gy + j, u = X - x0, v = Y - y0; if (X >= 0 && Y >= 0 && X < w && Y < h && u > 1 && v > 1 && u < side - 2 && v < side - 2 && mask[v * side + u] && mask[(v - 2) * side + u] && mask[v * side + u - 2] && !(seen < 1 && BAYER[(Y & 3) * 4 + (X & 3)] > seen)) d[Y * w + X] = P.shell[0]; } });
+function openReview(){
+  const cards=PRACTICE.queue(S.grammar,ALL).slice(0,QUIZ);if(!cards.length)return go("home");
+  S.quiz=cards.map(c=>makeRuleQuestion(c,PRACTICE.nextVariant(S.grammar,c)));
+  Object.assign(S,{coll:"review",qi:0,history:[],woven:[],missed:[],hatched:0,results:[],done:0});go("quiz");
 }
-/* the shadow an egg throws: flat, with a chequered edge */
-function setShadow(sheet, cx, cy, rx, ry, colour, seen = 1) {
-  const { w, h, d } = sheet; for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(h - 1, cy + ry); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(w - 1, cx + rx); x++) { const e = ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2; if (e < 1 && (e < .62 || (x + y) & 1) && BAYER[(y & 3) * 4 + (x & 3)] < seen) d[y * w + x] = colour; }
+function finishSitting(){
+  const k=dayKey(new Date());if(!S.prog.days.includes(k))S.prog={...S.prog,days:S.prog.days.concat(k).slice(-400)};
+  if(S.coll==="today")S.nest={...S.nest,n:today()};
+  keep();go("done");
+  if(navigator.storage&&navigator.storage.persist&&!/firefox/i.test(navigator.userAgent))navigator.storage.persist().catch(()=>{});
 }
-const newSheet = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"), im = g.createImageData(w, h); return { w, h, c, d: new Uint32Array(im.data.buffer), show() { g.putImageData(im, 0, 0); return c; },
-  add(pic, X, Y) { const q = new Uint32Array(pic.getContext("2d").getImageData(0, 0, pic.width, pic.height).data.buffer), d = this.d; for (let y = 0; y < pic.height; y++) for (let x = 0; x < pic.width; x++) if (q[y * pic.width + x] && X + x >= 0 && Y + y >= 0 && X + x < w && Y + y < h) d[(Y + y) * w + X + x] = q[y * pic.width + x]; } }; };
-
-/* ---------- little eggs (lists, nest). Set once, then reused ---------- */
-const thumbs = {};
-function eggThumb(deck, variant, N = EGG_KNOBS.small, roll = 0, shadow = true) {
-  const key = [deck, variant, N, roll, shadow].join(); if (thumbs[key]) return thumbs[key];
-  const s = shadow ? newSheet(N, Math.round(N * 1.1)) : newSheet(N + 4, N + 4), cx = s.w / 2 - (shadow ? 1 : 0), bird = birdFor(deck);
-  if (shadow) setShadow(s, cx + N * .1, N * 1 - .5, N * .37, N * .095, 0x52180a14);
-  setEgg(s, cx, shadow ? N / 2 : s.h / 2, N, bird, [eggFace(bird, seedOf(deck + variant), N)], { roll });
-  return thumbs[key] = s.show();
-}
-/* put a little egg on a canvas in whole squares. h = about how tall it should be on the screen */
-function placeEgg(canvas, deck, h) {
-  const dpr = Math.min(4, devicePixelRatio || 1), im = eggThumb(deck, 0, h < 60 ? EGG_KNOBS.tiny : EGG_KNOBS.small), z = Math.max(1, Math.round(h * dpr / im.height));
-  canvas.width = im.width * z; canvas.height = im.height * z; canvas.style.height = im.height * z / dpr + "px"; canvas.style.width = im.width * z / dpr + "px";
-  const g = canvas.getContext("2d"); g.imageSmoothingEnabled = false; g.drawImage(im, 0, 0, canvas.width, canvas.height);
-}
-
-/* ============================================================
-   THE BIG EGG. Set on the same kind of grid, a whole square at a time,
-   while it rolls, turns and hatches.
-   ============================================================ */
-class EggStage {
-  constructor(canvas) {
-    this.cv = canvas; this.g = canvas.getContext("2d"); this.eggs = []; this.bits = []; this.raf = 0; this.last = 0; this.look = 0; this.lookT = 0;
-    this.still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  }
-  load(e) { const N = EGG_KNOBS.big; e.words = [e.front, e.back].map(t => t ? fitWords(t, e.bird) : null); e.faces = [eggFace(e.bird, seedOf(e.id), N, e.words[0]), eggFace(e.bird, seedOf(e.id + "back"), N, e.words[1])]; }
-
-  /* put a new egg on the stage. from: -1 rolls in from the left, 1 from the right, 0 drops in */
-  show(o, from) {
-    const e = { ...o, x: 0, vx: 0, yaw: 0, vyaw: 0, yawT: 0, hop: 0, vhop: 0, alpha: 1, drag: false, crack: 0, open: 0 };
-    this.eggs = this.eggs.filter(q => q.leaving);
-    if (!this.still) { if (from) e.x = from * 2.6; else { e.hop = .16; e.alpha = 0; } }
-    this.load(e); this.eggs.push(e); this.cur = e; this.wake(); return e;
-  }
-  relabel(front, back) { const e = this.cur; if (!e) return; e.front = front; e.back = back; this.load(e); this.wake(); }
-  turn(back) { const e = this.cur; if (!e) return; e.yawT = back ? Math.PI : 0; if (this.still) e.yaw = e.yawT; else e.vhop = 1.5; this.wake(); }
-  dragTo(px) { const e = this.cur; if (!e) return; e.drag = true; e.x = px / this.S0; this.wake(); }
-  release() { const e = this.cur; if (e) e.drag = false; this.wake(); }
-  leave(dir) { const e = this.cur; if (!e) return; e.leaving = true; e.dir = dir; e.drag = false; e.vx = dir * 5.5; if (this.still) e.gone = true; this.cur = null; this.wake(); }
-  shake() { const e = this.cur; if (e && !this.still) { e.vx = 3.4; this.wake(); } }
-  jump() { const e = this.cur; if (e && !this.still) { e.vhop = 1.9; this.wake(); } }
-  hatch(done) { const e = this.cur; if (!e || this.still) { this.leave(1); return done(); } e.hatch = 0; e.onHatch = done; e.leaving = true; this.cur = null; this.wake(); }
-  clear() { this.eggs = []; this.bits = []; this.cur = null; this.draw(); }
-  wake() { if (!this.raf) { this.last = performance.now(); this.raf = requestAnimationFrame(t => this.tick(t)); } }
-
-  tick(now) {
-    this.raf = 0; let dt = Math.min(.034, (now - this.last) / 1000) || .016; this.last = now; let busy = false;
-    this.look += (this.lookT - this.look) * Math.min(1, dt * 7); if (Math.abs(this.look - this.lookT) > .002) busy = true;
-    for (const e of this.eggs) {
-      if (e.hatch != null) {
-        e.hatch += dt; const h = e.hatch; e.crack = Math.min(1, h / .55); if (h < .6) { e.x = Math.sin(h * 34) * .03 * (1 - h); } if (!e.open && h > .6) this.burst(e); e.open = Math.max(0, h - .6);
-        if (h > .72 && e.onHatch) { const f = e.onHatch; e.onHatch = null; f(); } e.alpha = Math.max(0, Math.min(1, (1.35 - h) / .35)); if (h > 1.35) e.gone = true; busy = true; continue;
-      }
-      if (e.leaving) { e.vx += e.dir * 16 * dt; e.x += e.vx * dt; if (Math.abs(e.x) > this.reach) e.gone = true; busy = true; continue; }
-      if (!e.drag) { const f = -90 * e.x - 13 * e.vx; e.vx += f * dt; e.x += e.vx * dt; if (Math.abs(e.x) + Math.abs(e.vx) > .002) busy = true; else e.x = e.vx = 0; }
-      const fy = EGG_KNOBS.turnStiffness * (e.yawT - e.yaw) - 14.5 * e.vyaw; e.vyaw += fy * dt; e.yaw += e.vyaw * dt; if (Math.abs(e.yawT - e.yaw) + Math.abs(e.vyaw) > .002) busy = true; else { e.yaw = e.yawT; e.vyaw = 0; }
-      if (e.hop > 0 || e.vhop > 0) { e.vhop -= 13 * dt; e.hop += e.vhop * dt; if (e.hop <= 0) { e.hop = 0; e.vhop = e.vhop < -1.6 ? -e.vhop * .28 : 0; } busy = true; }
-      if (e.alpha < 1) { e.alpha = Math.min(1, e.alpha + dt * 6); busy = true; }
-    }
-    for (const b of this.bits) { b.vy -= 5.2 * dt; b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; busy = true; } this.bits = this.bits.filter(b => b.life > 0);
-    this.eggs = this.eggs.filter(e => !e.gone); this.draw(); if (busy) this.raf = requestAnimationFrame(t => this.tick(t));
-  }
-  // crumbs of shell when an egg opens
-  burst(e) { const P = paintOf(e.bird).shell; for (let i = 0; i < 22; i++) { const a = -.2 + Math.random() * 3.54, v = .7 + Math.random() * 1.5; this.bits.push({ x: Math.cos(a) * .6, y: .2, vx: Math.cos(a) * v, vy: Math.abs(Math.sin(a)) * v + .5, s: 1 + Math.random() * 2.6 | 0, c: P[1 + i % 3], life: .5 + Math.random() * .4 }); } }
-  size() {
-    const dpr = Math.min(4, devicePixelRatio || 1), w = this.cv.clientWidth, h = this.cv.clientHeight, W = Math.round(w * dpr), H = Math.round(h * dpr), N = EGG_KNOBS.big;
-    if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; }
-    const want = Math.max(20, Math.min(h * .42, w * .54)) * 2 * dpr; this.z = Math.max(1, Math.round(want / N)); while (this.z > 1 && (N * this.z > H * .98 || N * this.z * .8 > W * .94)) this.z--; this.S0 = N * this.z / 2 / dpr; this.reach = w / 2 / this.S0 + 1.2;
-    const gw = Math.ceil(W / this.z), gh = Math.ceil(H / this.z); if (!gw || !gh) return false; if (!this.sheet || this.sheet.w !== gw || this.sheet.h !== gh) this.sheet = newSheet(gw, gh); return true;
-  }
-  draw() {
-    if (!this.size()) return; const s = this.sheet, N = EGG_KNOBS.big, half = N / 2, dark = 0x55140a10, g = this.g, z = this.z, X0 = Math.round((this.cv.width - s.w * z) / 2), Y0 = Math.round((this.cv.height - s.h * z) / 2);
-    g.clearRect(0, 0, this.cv.width, this.cv.height); g.imageSmoothingEnabled = false; s.d.fill(0);
-    const lay = () => { g.drawImage(s.show(), X0, Y0, s.w * z, s.h * z); s.d.fill(0); };
-    const mid = Math.round(s.w / 2), ground = Math.round(s.h / 2 + half) - 1, snap = (v, n) => Math.round(v * n) / n;
-    for (const e of this.eggs) {
-      const k = e.bird.point, roll = snap(-e.x / .84, 8), yaw = e.yaw === e.yawT ? e.yaw : snap(e.yaw, 6);
-      // how high the middle of the egg sits while it rolls over its uneven shape
-      let low = 9; for (let i = 0; i <= 24; i++) { const t = (i / 24 - .5) * Math.PI, r = eggRadius(t, k), y = Math.sin(t); low = Math.min(low, y * Math.cos(roll) - Math.abs(r * Math.sin(roll))); }
-      const cx = mid + Math.round(e.x * half), hop = Math.round(e.hop * half), cy = Math.round(ground + low * half) - hop, wide = (.8 + .2 * Math.abs(Math.sin(roll))) * half * (1 - e.hop * .35);
-      setShadow(s, cx + 6, ground - 1, wide, wide * .17, dark, e.alpha);
-      const o = { yaw, roll, light: -snap(this.look, 24) * 1.6, seen: e.alpha };
-      const part = (x, y, more) => { const q = { ...o, ...more }; setEgg(s, x, y, N, e.bird, e.faces, q); lay(); writeWord(g, e.bird, e.words, X0 + x * z, Y0 + y * z, z, q); };
-      if (e.open > 0) { const p = e.open; part(cx, cy, { cut: 1 }); part(cx + Math.round(.75 * p * half), cy - Math.round((1.5 * p - 1.5 * p * p) * half), { cut: 2, roll: snap(-1.5 * p, 8) }); }
-      else part(cx, cy, { crack: e.crack });
-    }
-    for (const b of this.bits) { const x = Math.round(mid + b.x * half), y = Math.round(s.h / 2 - b.y * half); for (let j = 0; j < b.s; j++) for (let i = 0; i < b.s; i++) if (x + i >= 0 && x + i < s.w && y + j >= 0 && y + j < s.h) s.d[(y + j) * s.w + x + i] = b.c; }
-    if (this.bits.length) lay();
-  }
-}
-
-</script>
-<script>
-/* ============================================================
-   THE NEST
-   Woven from ribbons. Every word you know is written on one of them,
-   so the nest only grows when your French does. Today's words are the
-   eggs lying in it.
-   ============================================================ */
-
-/* ---------- KNOBS ---------- */
-const NEST_KNOBS = {
-  straw: ["#dcbd80", "#cfa765", "#e6cd98", "#b98a4a", "#c99c58", "#a87a40", "#ead8ae"], // ribbon colours
-  ink: "#2c1a0c",       // lettering on the ribbons
-  bare: 190,            // plain ribbons that are there from day one
-  fullAt: 420,          // number of known words at which the nest is full size
-  ribbon: 15,           // ribbon width
-  pixel: true,          // false = the smooth woven nest
-  across: 210           // squares across the pixel nest
-};
-
-class Nest {
-  constructor(canvas) { this.cv = canvas; this.words = []; this.eggs = []; this.fresh = []; }
-
-  /* words: [{id, fr, strong}], eggs: [{deck, id}], fresh: ids woven in with an animation */
-  set(words, eggs, fresh = []) {
-    this.words = words; this.eggs = eggs; this.fresh = fresh; this.paint();
-  }
-
-  // one ribbon's path. s = 0..1 seed values, layer: "back" (far rim), "in" (inside wall) or "front"
-  path(R, layer, len) {
-    const { cx, cy, rx, ry, deep, grow } = this.g, L = len / rx;                    // length as an angle
-    let a, dir, lift, r0, r1;
-    if (R.fix) { const [a, lv] = R.fix, q = 1.01 - .3 * lv * lv; return this.curve(i => { const t = a + (.5 - i) * L / q; return [cx + Math.cos(t) * rx * q, cy + Math.sin(t) * ry * q + lv * deep]; }); }
-    const drift = (R() - .5) * .16, poke = R() < .16 ? .07 + R() * .1 : 0;
-    if (layer === "front") {
-      const lv = Math.pow(R(), .8), sag = lv * deep, sh = 1 - .3 * lv * lv;
-      a = Math.PI * (.06 + .88 * R()); a = Math.max(L * .5, Math.min(Math.PI - L * .5, a));
-      return this.curve(i => { const t = a + (.5 - i) * L, q = sh * (1 + drift * (i - .5)) + poke * Math.max(0, i - .7) * 2; return [cx + Math.cos(t) * rx * q, cy + Math.sin(t) * ry * q + sag + (i - .5) * drift * 60 * this.k]; });
-    }
-    if (layer === "in") {
-      const lv = R(), sh = .93 - .33 * lv; a = Math.PI * (1.04 + .92 * R());
-      return this.curve(i => { const t = a + (i - .5) * L, q = sh * (1 + drift * .5 * (i - .5)); return [cx + Math.cos(t) * rx * q, cy + Math.sin(t) * ry * q + lv * deep * .42]; });
-    }
-    const up = R() * grow; a = Math.PI * (1 + R());
-    return this.curve(i => { const t = a + (i - .5) * L, q = 1 - .06 + .1 * up * R.keep + drift * (i - .5) + poke * Math.max(0, i - .7) * 2.4; return [cx + Math.cos(t) * rx * q, cy + Math.sin(t) * ry * q - up * 16 * this.k]; });
-  }
-  curve(f) { const p = []; for (let i = 0; i <= 12; i++) p.push(f(i / 12)); return p; }
-
-  ribbon(g, p, colour, width, text, dark, upto = 1) {
-    if (NEST_KNOBS.pixel) return this.pixelRibbon(null, p, colour, width, text, dark);
-    const n = Math.max(2, Math.ceil(p.length * upto)), trace = () => { g.beginPath(); for (let i = 0; i < n; i++) i ? g.lineTo(p[i][0], p[i][1]) : g.moveTo(p[i][0], p[i][1]); };
-    const body = dark ? blend(colour, "#2a1708", dark) : colour; g.lineCap = "butt"; g.lineJoin = "round";
-    trace(); g.strokeStyle = "rgba(38,20,8,.55)"; g.lineWidth = width + 2.2 * this.k; g.stroke();
-    trace(); g.strokeStyle = body; g.lineWidth = width; g.stroke();
-    g.save(); g.translate(0, -width * .33); trace(); g.strokeStyle = "rgba(255,246,220,.28)"; g.lineWidth = width * .16; g.stroke(); g.restore();
-    if (text && upto > .98) this.letter(g, p, text, width);
-  }
-  letter(g, p, text, width) {
-    // walk along the ribbon and set one letter at a time
-    const d = [0]; for (let i = 1; i < p.length; i++) d.push(d[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
-    g.font = "700 " + width * .8 + "px 'Averia Serif Libre', Georgia, serif"; g.fillStyle = NEST_KNOBS.ink; g.textAlign = "center"; g.textBaseline = "middle";
-    let at = (d[d.length - 1] - g.measureText(text).width) / 2, j = 1;
-    for (const ch of text) { const w = g.measureText(ch).width, c = at + w / 2; while (j < d.length - 1 && d[j] < c) j++; const f = (c - d[j - 1]) / (d[j] - d[j - 1] || 1), x = p[j - 1][0] + (p[j][0] - p[j - 1][0]) * f, y = p[j - 1][1] + (p[j][1] - p[j - 1][1]) * f; g.save(); g.translate(x, y); g.rotate(Math.atan2(p[j][1] - p[j - 1][1], p[j][0] - p[j - 1][0])); g.fillText(ch, 0, width * .04); g.restore(); at += w; }
-  }
-  measure(text, width) { if (NEST_KNOBS.pixel) return wordWidth(text) + 11; const g = this.cv.getContext("2d"); g.font = "700 " + width * .8 + "px 'Averia Serif Libre', Georgia, serif"; return g.measureText(text).width + width * 1.3; }
-
-  layout() {
-    const dpr = Math.min(2.5, devicePixelRatio || 1), w = this.cv.clientWidth, h = this.cv.clientHeight; this.cv.width = Math.round(w * dpr); this.cv.height = Math.round(h * dpr);
-    let W = this.cv.width, H = this.cv.height - 26 * dpr; this.z = 1;
-    if (NEST_KNOBS.pixel) { this.z = Math.max(1, Math.round(Math.min(W, H * 1.36) / NEST_KNOBS.across)); W = Math.ceil(W / this.z); H = H / this.z; this.sheet = newSheet(W, Math.ceil(this.cv.height / this.z)); }
-    const u = Math.min(W, H * 1.36), grow = Math.min(1, .3 + .7 * Math.sqrt(this.words.length / NEST_KNOBS.fullAt)); this.k = u / 420;
-    this.g = { cx: W / 2, cy: H * .43 - grow * u * .015, rx: u * (.395 + .055 * grow), ry: u * (.165 + .012 * grow), deep: u * (.14 + .11 * grow), grow }; this.dpr = dpr;
-    return this.g;
-  }
-
-  paint() {
-    if (!this.cv.clientWidth) return; const G = this.layout(), g = this.cv.getContext("2d"), { cx, cy, rx, ry, deep } = G, k = this.k, day = today(); this.hit = [];
-    const px = NEST_KNOBS.pixel, layers = { back: [], in: [], front: [] };
-    // plain ribbons
-    for (let i = 0; i < NEST_KNOBS.bare; i++) { const R = rng(i * 7919 + 5); R.keep = R(); const l = i % 10 < 6 ? "front" : i % 10 < 8 ? "in" : "back"; layers[l].push({ R, len: (60 + R() * 90) * k, w: px ? 3 + Math.floor(R() * 4) : (4 + R() * 7) * k, col: NEST_KNOBS.straw[Math.floor(R() * 7)], z: R() - 1.2 }); }
-    // one ribbon per word; which ones lie on top changes from day to day
-    const w = px ? 11 : NEST_KNOBS.ribbon * k * (this.cv.clientWidth < 420 ? 1 : .86);
-    for (const x of this.words) { const R = rng(seedOf(x.id)); R.keep = R(); const l = R() < .8 ? "front" : "back", z = rng(seedOf(x.id) + day)(); layers[l].push({ R, word: x, len: this.measure(x.fr, w), w, col: NEST_KNOBS.straw[Math.floor(R() * 7)], z: this.fresh.includes(x.id) ? 2 + z : z }); }
-    g.clearRect(0, 0, this.cv.width, this.cv.height);
-    // ground shadow
-    if (px) setShadow(this.sheet, cx, cy + ry + deep * .82, rx * 1.02, rx * .17, 0x55140a10); else {
-    g.save(); g.translate(cx, cy + ry + deep * .82); g.scale(1, .2); const sh = g.createRadialGradient(0, 0, rx * .3, 0, 0, rx * 1.08); sh.addColorStop(0, "rgba(0,0,0,.5)"); sh.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = sh; g.beginPath(); g.arc(0, 0, rx * 1.1, 0, 7); g.fill(); g.restore(); }
-    // the top ribbons are picked so they don't cover each other: those are the words you can read today
-    // in pixels the readable ones are laid in rows, so more of them fit
-    const rows = list => { const words = list.filter(s => s.word).sort((a, b) => b.z - a.z), lvs = [], sag = v => ry * (1.01 - .3 * v * v) + v * deep; for (let v = .02, y = -99; v <= 1.02; v += .01) if (sag(v) - y >= 12.6) { lvs.push(v); y = sag(v); }
-      for (let r = 0; r < lvs.length; r++) { const lv = lvs[r], q = 1.01 - .3 * lv * lv, R = rng(day * 31 + r); let a = Math.PI * (.86 - R() * .1); for (let tries = 0; tries < words.length;) { const s = words[tries], L = s.len / rx / q; if (a - L < Math.PI * .14) { tries++; if (tries > 40) break; continue; } words.splice(tries, 1); s.R.fix = [a - L / 2, lv]; s.p = this.path(s.R, "front", s.len); s.z = (this.fresh.includes(s.word.id) ? 2 : 0) + 5 + r * .01; a -= L + (R() < .3 ? 5 + R() * 9 : 1) / rx; } } return list.sort((a, b) => a.z - b.z); };
-    const order = list => { list.forEach(s => s.p = this.path(s.R, s.layer, s.len)); if (px && list === layers.front) return rows(list); list.sort((a, b) => a.z - b.z); const top = [];
-      for (let i = list.length - 1; i >= 0; i--) { const s = list[i]; if (!s.word || s.layer === "in" || px && (Math.abs(s.p[12][1] - s.p[0][1]) > Math.abs(s.p[12][0] - s.p[0][0]) * .5 || Math.abs(s.p[12][0] - s.p[0][0]) < s.len - 7)) continue; const pts = [1, 4, 8, 11].map(q => s.p[q]), m = s.p[6]; s.near = list.length - i; if (top.length < 60 && top.every(o => Math.abs(o.m[1] - m[1]) > 90 * this.k || Math.abs(o.m[0] - m[0]) > 160 * this.k || o.pts.every(a => pts.every(b => Math.abs(a[1] - b[1]) > s.w * (px ? 1.12 : .92) || Math.abs(a[0] - b[0]) > s.len * .17)))) { top.push({ pts, m }); s.z += 5; } }
-      return list.sort((a, b) => a.z - b.z); };
-    const lay = (list, dark) => order(list).forEach(s => { const p = s.p; if (s.word && this.fresh.includes(s.word.id)) { this.late.push({ ...s, p }); return; } this.ribbon(g, p, s.col, s.w, s.word && (px ? s.z > 4 : s.z > 4 || s.near < 260) && s.word.fr, dark); /* words buried deep are ribbons only */ if (s.word && s.layer !== "in") this.hit.push({ p, w: s.w, id: s.word.id }); });
-    this.late = []; for (const l in layers) layers[l].forEach(s => s.layer = l);
-    lay(layers.back, .06);
-    // the hollow
-    if (px) { this.oval(cx, cy + deep * .05, rx * .94, ry * .96, "#3a2210"); this.keepIn = (x, y) => ((x - cx) / (rx * .95)) ** 2 + ((y - cy - deep * .05) / (ry * .98)) ** 2 < 1; lay(layers.in, .5); this.keepIn = null; this.oval(cx, cy + ry * .42, rx * .72, ry * .6, "#2a170c", true); } else {
-    g.fillStyle = "#3a2210"; g.beginPath(); g.ellipse(cx, cy + deep * .05, rx * .94, ry * .96, 0, 0, 7); g.fill();
-    g.save(); g.beginPath(); g.ellipse(cx, cy + deep * .05, rx * .95, ry * .98, 0, 0, 7); g.clip(); lay(layers.in, .42);
-    const dim = g.createRadialGradient(cx, cy + ry * .5, 0, cx, cy + ry * .5, rx * .8); dim.addColorStop(0, "rgba(24,12,4,.72)"); dim.addColorStop(1, "rgba(24,12,4,0)"); g.fillStyle = dim; g.fillRect(cx - rx, cy - ry * 2, rx * 2, ry * 4); g.restore(); }
-    // eggs
-    const n = Math.min(7, this.eggs.length), spots = { 0: [], 1: [[0, .1, .12]], 2: [[-.2, .06, -.3], [.2, .12, .25]], 3: [[-.3, .02, -.4], [.29, .03, .42], [0, .2, .06]], 4: [[-.38, 0, -.5], [.02, -.12, .1], [.4, .02, .5], [.04, .24, -.12]], 5: [[-.24, -.16, -.2], [.22, -.17, .25], [-.44, .12, -.55], [.45, .14, .5], [0, .26, .08]] }, many = [[-.3, -.2, -.25], [.02, -.27, .08], [.33, -.19, .3], [-.5, .06, -.6], [.52, .08, .58], [-.2, .26, -.14], [.2, .28, .2]];
-    (spots[n] || many.slice(0, n)).forEach(([x, y, a], i) => {
-      const e = this.eggs[i], size = rx * (n > 5 ? .52 : .58), N = px ? Math.round(size) : 44, z = px ? 1 : Math.max(1, Math.round(size / N)), im = eggThumb(e.deck, i % 3, N, -Math.round(a * 8) / 8, false), X = Math.round(cx + x * rx * 1.02 - im.width * z / 2), Y = Math.round(cy + y * ry * 1.5 - size * .08 - im.height * z / 2);
-      if (px) { setShadow(this.sheet, cx + x * rx * 1.02 + size * .05, cy + y * ry * 1.5 + size * .24, size * .42, size * .2, packed("#1d0f08")); return this.sheet.add(im, X, Y); }
-      g.save(); g.translate(X + im.width * z / 2 + size * .05, Y + im.height * z / 2 + size * .3); g.scale(1, .5); g.fillStyle = "rgba(16,7,2,.45)"; g.beginPath(); g.arc(0, 0, size * .42, 0, 7); g.fill(); g.restore();
-      g.imageSmoothingEnabled = false; g.drawImage(im, X, Y, im.width * z, im.height * z); g.imageSmoothingEnabled = true; });
-    if (px) this.bowl("#5a3818"); else {
-    g.fillStyle = "#6b4520"; g.beginPath(); g.moveTo(cx - rx * .97, cy); g.ellipse(cx, cy, rx * .97, ry * 1.0, 0, Math.PI, 0, true); g.lineTo(cx + rx * .97, cy); g.bezierCurveTo(cx + rx * .95, cy + deep * .8 + ry * .5, cx + rx * .6, cy + deep * .9 + ry * .8, cx, cy + deep * .93 + ry * .8); g.bezierCurveTo(cx - rx * .6, cy + deep * .9 + ry * .8, cx - rx * .95, cy + deep * .8 + ry * .5, cx - rx * .97, cy); g.fill("evenodd"); }
-    lay(layers.front, 0);
-    if (px) this.sheetOut(g);
-    if (this.late.length) this.weave();
-  }
-
-  /* ---------- the same nest, square by square ---------- */
-  sheetOut(g) { g.imageSmoothingEnabled = false; g.drawImage(this.sheet.show(), 0, 0, this.sheet.w * this.z, this.sheet.h * this.z); }
-  oval(cx, cy, rx, ry, colour, chequer) { const { w, d } = this.sheet, c = packed(colour); for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) { const e = ((x + .5 - cx) / rx) ** 2 + ((y + .5 - cy) / ry) ** 2; if (e < 1 && (!chequer || e < .5 || (x + y) & 1)) d[y * w + x] = c; } }
-  bowl(colour) {
-    const { cx, cy, rx, ry, deep } = this.g, { w, h, d } = this.sheet, c = packed(colour);
-    for (let x = Math.ceil(cx - rx * .95); x <= cx + rx * .95; x++) { const q = Math.min(1, Math.abs(x - cx) / (rx * .97)), top = cy + ry * Math.sqrt(1 - q * q), end = cy + (deep * .93 + ry * .8) * Math.sqrt(1 - q ** 2.6); for (let y = Math.round(top); y <= end && y < h; y++) d[y * w + x] = c; }
-  }
-  // one ribbon: walk along it and set a column of squares at each step
-  pixelRibbon(s, p, colour, width, text, dark, lift = 0) {
-    const { w, h, d } = this.sheet, body = dark ? blend(colour, "#2a1708", dark) : colour, line = packed(blend(body, "#1a0a1e", .72)), tones = [blend(body, "#fff6dc", .5), body, blend(body, "#5a2a3a", .26)].map(packed), W = Math.round(width), top = -(W >> 1), put = (x, y, c) => { if (x >= 0 && y >= 0 && x < w && y < h && (!this.keepIn || this.keepIn(x, y))) d[y * w + x] = c; };
-    const n = p.length, a = p[0], b = p[n - 1], flat = Math.abs(b[0] - a[0]) >= Math.abs(b[1] - a[1]), u = flat ? 0 : 1, v = 1 - u, pts = a[u] <= b[u] ? p : [...p].reverse(), from = Math.round(pts[0][u]), to = Math.round(pts[n - 1][u]);
-    const at = q => { let i = 1; while (i < n - 1 && pts[i][u] < q) i++; const f = Math.max(0, Math.min(1, (q - pts[i - 1][u]) / (pts[i][u] - pts[i - 1][u] || 1))); return Math.round(pts[i - 1][v] + (pts[i][v] - pts[i - 1][v]) * f) + (flat ? lift : 0); };
-    for (const pass of [0, 1]) for (let q = from; q <= to; q++) { const m = at(q), end = q === from || q === to; for (let j = -1; j <= W; j++) { const edge = j < 0 || j === W || end; if (edge !== !pass) continue; if (end && (j < 0 || j === W)) continue; const c = edge ? line : j === 0 && W > 2 ? tones[0] : j >= W - (W > 7 ? 2 : 1) ? tones[2] : tones[1]; flat ? put(q, m + top + j, c) : put(m + top + j, q + lift, c); } }
-    // words only go on ribbons that lie flat enough to read
-    const tw = text ? wordWidth(text) : 0; if (!text || !flat || to - from < tw + 1 || Math.abs(b[1] - a[1]) > (to - from) * .85) return;
-    const ink = packed(NEST_KNOBS.ink); let x = Math.round((from + to) / 2 - wordWidth(text) / 2); for (const ch of text) { const g = glyphOf(ch), y = at(x + (g[0] >> 1)) + top + (W >= 11 ? 8 : 7); setLetters(ch, x, y, (X, Y) => put(X, Y, ink)); x += g[3]; }
-  }
-  // new words slide into place one after the other
-  weave() {
-    if (NEST_KNOBS.pixel) return this.weavePixels();
-    const base = document.createElement("canvas"); base.width = this.cv.width; base.height = this.cv.height; base.getContext("2d").drawImage(this.cv, 0, 0);
-    const g = this.cv.getContext("2d"), still = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), list = this.late, me = this.job = {};
-    const step = now => { if (me !== this.job) return; const t = still ? 99 : (now - t0) / 1000; g.clearRect(0, 0, base.width, base.height); g.drawImage(base, 0, 0); let busy = false;
-      list.forEach((s, i) => { const q = Math.max(0, Math.min(1, (t - .25 - i * .11) / .5)), e = 1 - (1 - q) ** 3; if (q < 1) busy = true; if (!q) return; g.save(); g.translate(0, (e - 1) * 70 * this.k); g.globalAlpha = Math.min(1, q * 2); this.ribbon(g, s.p, blend(s.col, "#fff6dc", .45), s.w * 1.06, s.word.fr, 0); g.restore(); });
-      if (busy) requestAnimationFrame(step); else list.forEach(s => this.hit.push({ p: s.p, w: s.w, id: s.word.id })); };
-    requestAnimationFrame(step);
-  }
-  weavePixels() {
-    const g = this.cv.getContext("2d"), s = this.sheet, base = s.d.slice(), still = matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now(), list = this.late, me = this.job = {};
-    const step = now => { if (me !== this.job) return; const t = still ? 99 : (now - t0) / 1000; s.d.set(base); let busy = false;
-      list.forEach((r, i) => { const q = Math.max(0, Math.min(1, (t - .25 - i * .11) / .5)), e = 1 - (1 - q) ** 3; if (q < 1) busy = true; if (q) this.pixelRibbon(null, r.p, blend(r.col, "#fff6dc", .45), r.w, r.word.fr, 0, Math.round((e - 1) * 34)); });
-      g.clearRect(0, 0, this.cv.width, this.cv.height); this.sheetOut(g); if (busy) requestAnimationFrame(step); else list.forEach(r => this.hit.push({ p: r.p, w: r.w, id: r.word.id })); };
-    requestAnimationFrame(step);
-  }
-  // which word is under the finger?
-  at(x, y) { x *= this.dpr / this.z; y *= this.dpr / this.z; for (let i = (this.hit || []).length - 1; i >= 0; i--) { const h = this.hit[i]; for (const q of h.p) if (Math.hypot(q[0] - x, q[1] - y) < h.w * .75) return h.id; } return null; }
-}
-
-</script>
-<script>
-/* ============================================================
-   SCREENS: home, studying, quiz, word list, settings
-   ============================================================ */
-const $ = (q, el = document) => el.querySelector(q);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const plural = (n, one, many) => n + " " + (n === 1 ? one : many);
-const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const I = {
-  back: icon("M15 5l-7 7 7 7"), undo: icon("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12"), voice: icon("M4 9.5v5h4l5 4v-13l-5 4zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"),
-  search: icon("M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L20 20"), close: icon("M6 6l12 12M18 6L6 18"), plus: icon("M12 5v14M5 12h14"), more: icon("M4 7h10M18 7h2M4 17h2M10 17h10M14 4.5v5M6 14.5v5"), shuffle: icon("M4 7h3l10 10h3M4 17h3l3-3M14 10l3-3h3M18 4.5L20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"), rule: icon("M6 4h12v16H6zM9.5 9h5M9.5 13h5")
-};
-
-/* ---------- everything the app remembers while it is open ---------- */
-const S = {
-  screen: "", mode: "cards", coll: "today",
-  prefs: loadPrefs(), prog: loadProgress(), nest: loadNest(), mine: loadMine(), grammar: PRACTICE.load(),
-  queue: [], total: 0, done: 0, peeked: false, side: false, history: [], woven: [], missed: [], hatched: 0,
-  quiz: [], qi: 0, picked: [], status: "", results: [], find: "", filter: "all", ob: null
-};
-const goal = () => (S.prefs && S.prefs.goal) || 12;
-const spanishOn = () => !S.prefs || S.prefs.es !== false;
-const everything = () => ALL.concat(S.mine);
-const cardsOf = id => id === "mine" ? S.mine : CARDS[id] || [];
-const collName = id => id === "today" ? "Today" : id === "all" ? "Shuffle" : id === "review" ? "Mistakes" : id === "mine" ? "My words" : (COLLECTIONS.find(c => c.id === id) || {}).name || "";
-const state = c => stateOf(c.id, S.prog, S.nest);
-const knownWords = () => everything().filter(c => !c.ruleId && S.prog.m[c.id]);
-const keep = () => { saveProgress(S.prog); saveNest(S.nest); };
-
-/* ---------- KNOBS: the card screens' colours. Pale eggs lie on the deep one, dark eggs on the pale one ---------- */
-const HUES = { violet: { deep: "#4e4299", pale: "#c5bff2" }, clay: { deep: "#97401f", pale: "#f4c5a0" }, fern: { deep: "#3e642f", pale: "#d0e2a2" } };
-const FIRST_HUE = "violet";   // the colour a new visitor gets
-const hue = () => HUES[document.documentElement.dataset.hue] || HUES[FIRST_HUE];
-const fieldOf = deck => lightness(birdFor(deck).base) > .3 ? hue().deep : hue().pale;
-
-/* ---------- look: follows the device unless you pick one ---------- */
-function applyLook() {
-  const l = S.prefs && S.prefs.look, r = document.documentElement;
-  if (l === "light" || l === "dark") r.dataset.look = l; else delete r.dataset.look;
-  r.dataset.hue = HUES[S.prefs && S.prefs.hue] ? S.prefs.hue : FIRST_HUE;
-}
-const isDark = () => { const r = document.documentElement; const l = r.dataset.look || r.dataset.theme; return l ? l === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-function setField(colour) {
-  const r = document.documentElement.style;
-  if (!colour) { ["--field", "--on"].forEach(v => r.removeProperty(v)); }
-  else { const c = isDark() ? blend(colour, getComputedStyle(document.documentElement).getPropertyValue("--D1").trim(), .66) : colour; r.setProperty("--field", c); r.setProperty("--on", lightness(c) > .24 ? "#17130d" : "#fbf6ea"); }
-  const t = $("meta[name=theme-color]"); if (t) t.content = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
-}
-
-/* ---------- voice ----------
-   The app has no sounds of its own: it asks the browser (or the phone) to say the word.
-   To keep that clean: it picks a proper French voice instead of the first one on the list, hands it a finished
-   sentence, and closes the browser's voice as soon as the word is over, so nothing is left running. */
-let tts, talkTimer, hush;
-// the robot voices that newer Macs and iPads list beside the good ones, and old joke voices
-const ROBOTS = /\b(eddy|flo|grandma|grandpa|jacques|reed|rocko|sandy|shelley|espeak)\b/i;
-const NICE = /natural|neural|premium|enhanced|amélie|amelie|chantal|thomas|audrey|aurélie|aurelie|marie|google/i;
-function frenchVoice(fr) {
-  const code = v => (v.lang || "").replace("_", "-").toLowerCase(), score = v => (code(v) === fr.toLowerCase() ? 4 : 0) + (ROBOTS.test(v.name + " " + v.voiceURI) ? -6 : 0) + (NICE.test(v.name) ? 1 : 0);
-  return speechSynthesis.getVoices().filter(v => /^fr\b/.test(code(v))).sort((a, b) => score(b) - score(a))[0];
-}
-function say(word) {
-  const fr = S.prefs && S.prefs.accent === "fr" ? "fr-FR" : "fr-CA", cap = window.Capacitor;
-  let text = word.replace(/…/g, "").replace(/\s*[→+·/]\s*/g, ", ").trim(); if (!/[.!?]$/.test(text)) text += ".";   // a full stop lets the voice finish instead of cutting off
-  // in the phone app, use the phone's own voice (Android's web view has none)
-  if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.registerPlugin) {
-    if (!tts) tts = cap.registerPlugin("TextToSpeech"); const other = fr === "fr-CA" ? "fr-FR" : "fr-CA";
-    tts.isLanguageSupported({ lang: fr }).then(r => tts.speak({ text, lang: r && r.supported === false ? other : fr, rate: VOICE_SPEED })).catch(e => console.warn("Wordnest voice:", e)); return;
-  }
-  if (!("speechSynthesis" in window)) return toast("This browser can't speak. Try Safari or Chrome.");
-  clearTimeout(hush); if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text), v = frenchVoice(fr); u.lang = v ? v.lang.replace("_", "-") : fr; u.rate = VOICE_SPEED; if (v) u.voice = v;
-  const quiet = after => { clearTimeout(hush); hush = setTimeout(() => speechSynthesis.cancel(), after); };
-  u.onend = () => { if (say.now === u) quiet(250); }; u.onerror = e => { if (say.now !== u) return; quiet(250); console.warn("Wordnest voice:", e.error); };
-  say.now = u; speechSynthesis.speak(u); quiet(6000 + text.length * 160);   // and if the browser never says it has finished, close it anyway
-}
-addEventListener("pagehide", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); });
-function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(talkTimer); talkTimer = setTimeout(() => el.classList.remove("on"), 3200); }
-
-/* ---------- the two pictures are made once and moved between screens ---------- */
-const nestCanvas = document.createElement("canvas"), stageCanvas = document.createElement("canvas");
-nestCanvas.className = "nest"; stageCanvas.className = "egg";
-const nest = new Nest(nestCanvas); let stage = null;
-function getStage() { if (!stage) stage = new EggStage(stageCanvas); return stage; }
-function fillThumbs(root = document) {
-  const list = [...root.querySelectorAll("canvas[data-egg]")];
-  // a few eggs per frame, so the screen itself shows at once
-  list.forEach(c => { c.style.height = (+c.dataset.h || 84) + "px"; });
-  const some = () => { const t = performance.now(); while (list.length && performance.now() - t < 32) { const c = list.shift(); if (!c.isConnected) continue; placeEgg(c, c.dataset.egg.split(":")[0], +c.dataset.h || 84); c.removeAttribute("data-egg"); } if (list.length) requestAnimationFrame(some); }; some();
-}
-
-function go(screen) {
-  closeSheet(true); clearTimeout(S.timer); S.screen = screen; document.body.dataset.screen = screen;
-  if (screen !== "study" && screen !== "quiz" && screen !== "onboard") { if (stage) stage.clear(); setField(null); }
-  ({ home: drawHome, study: drawStudy, quiz: drawQuiz, done: drawDone, words: drawWords, onboard: drawOnboard })[screen]();
-  if (screen !== "words") scrollTo(0, 0);
-}
-function put(html) { const m = $("#screen"); m.innerHTML = html; fillThumbs(m); return m; }
-
-/* ============================================================ HOME */
-function plan(extra) { return todaysEggs({ prog: S.prog, nest: S.nest, prefs: S.prefs, mine: S.mine, size: goal() }); }
-function drawHome() {
-  const { list, due } = plan(), rested = S.nest.n === today(), known = knownWords(), streak = streakOf(S.prog.days), mistakes = PRACTICE.queue(S.grammar, ALL).length;
-  const tile = c => { const l = cardsOf(c.id), k = l.filter(x => S.prog.m[x.id]).length; return `<button class="tile" data-open="${c.id}"><canvas data-egg="${c.id}:0" data-h="88" aria-hidden="true"></canvas><b>${esc(c.name)}</b><span>${k}<i>/${l.length}</i></span></button>`; };
-  const order = collectionOrder(S.prefs);
-  put(`<div class="home">
-    <section class="perch">
-      <header class="bar"><h1>Wordnest</h1><button class="round" data-do="words" aria-label="Find a word">${I.search}</button><button class="round" data-do="stats" aria-label="Streak and settings, ${plural(streak, "day", "days")}">${streak ? `<b>${streak}</b>` : I.more}</button></header>
-      <div class="nestbox" role="img" aria-label="A nest with ${plural(known.length, "word", "words")} woven into it and ${plural(rested && !due ? 0 : list.length, "egg", "eggs")} inside"></div>
-      <div class="gorow"><button class="go" data-do="start">${rested && !due ? "More" : "Start"} <span>${list.length}</span></button><div class="switch" role="group" aria-label="How to practise"><button data-mode="cards" aria-pressed="${S.mode === "cards"}">Cards</button><button data-mode="quiz" aria-pressed="${S.mode === "quiz"}">Quiz</button></div></div>
-    </section>
-    <section class="shelf">
-      <div class="head"><h2>Collections</h2><button class="text" data-open="all">${I.shuffle}Shuffle</button></div>
-      <div class="tiles">${S.mine.length ? tile({ id: "mine", name: "My words" }) : ""}${order.filter(c => !c.id.startsWith("rules-")).map(tile).join("")}<button class="tile add" data-do="add"><span class="hole">${I.plus}</span><b>Add a word</b><span></span></button></div>
-      <div class="head"><h2>Grammar</h2>${mistakes ? `<button class="text" data-open="review">Mistakes <b>${mistakes}</b></button>` : ""}</div>
-      <div class="tiles">${order.filter(c => c.id.startsWith("rules-")).map(tile).join("")}</div>
-    </section></div>`);
-  $(".nestbox").append(nestCanvas);
-  nest.set(known.map(c => ({ id: c.id, fr: c.fr })), rested && !due ? [] : list);
-}
-nestCanvas.addEventListener("click", e => {
-  const r = nestCanvas.getBoundingClientRect(), id = nest.at(e.clientX - r.left, e.clientY - r.top), c = id && everything().find(x => x.id === id);
-  if (c) { say(c.fr); return wordSheet(c); }
-  if (S.screen === "home") openColl("today");
-});
-
-/* ============================================================ STARTING A SITTING */
-function openColl(id) {
-  if (id === "review") return openReview();
-  S.coll = id; const m = S.prog.m; let pool;
-  if (id === "today") pool = plan().list;
-  else if (id === "all") pool = shuffle(ALL.filter(c => !m[c.id])).slice(0, 20);
-  else { const l = cardsOf(id), day = today(), rank = c => { const s = state(c), w = S.nest.w[c.id]; return w && w[1] <= day ? 0 : s === "new" ? 1 : s === "warm" ? 2 : 3; }; pool = shuffle(l).sort((a, b) => rank(a) - rank(b)).slice(0, goal()); }
-  Object.assign(S, { history: [], woven: [], missed: [], hatched: 0, results: [], done: 0 });
-  if (!pool.length) return go("done");
-  if (S.mode === "quiz") { const src = id === "today" || id === "all" || cardsOf(id).length < 6 ? everything() : cardsOf(id); S.quiz = makeQuiz(pool.slice(0, QUIZ), src); S.qi = 0; return go("quiz"); }
-  S.queue = pool.map(card => ({ card, slipped: 0 })); S.total = pool.length; go("study");
-}
-function openReview() {
-  const cards = PRACTICE.queue(S.grammar, ALL).slice(0, QUIZ); if (!cards.length) return go("home");
-  S.quiz = cards.map(c => makeRuleQuestion(c, PRACTICE.nextVariant(S.grammar, c)));
-  Object.assign(S, { coll: "review", qi: 0, history: [], woven: [], missed: [], hatched: 0, results: [], done: 0 }); go("quiz");
-}
-function finishSitting() {
-  const k = dayKey(new Date()); if (!S.prog.days.includes(k)) S.prog = { ...S.prog, days: S.prog.days.concat(k).slice(-400) };
-  if (S.coll === "today") S.nest = { ...S.nest, n: today() };
-  keep(); go("done");
-  // ask the browser not to clear saved words (Firefox would show a pop-up for this, so it is left alone there)
-  if (navigator.storage && navigator.storage.persist && !/firefox/i.test(navigator.userAgent)) navigator.storage.persist().catch(() => {});
-}
-const back = d => d === 1 ? "tomorrow" : d < 45 ? d + " days" : Math.round(d / 30) + " months";
-function grade(card, good, how) {
-  const had = S.prog.m[card.id], r = answer(card.id, good, S.prog, S.nest, how); S.prog = r.prog; S.nest = r.nest; keep();
-  if (good && !had && !card.ruleId && !S.woven.includes(card.id)) S.woven.push(card.id);
-  if (!good) { S.woven = S.woven.filter(i => i !== card.id); if (!S.missed.includes(card.id)) S.missed.push(card.id); }
-  if (r.hatched) S.hatched++;
+const back=d=>d===1?"tomorrow":d<45?d+" days":Math.round(d/30)+" months";
+function grade(card,good,how){
+  const had=S.prog.m[card.id],r=answer(card.id,good,S.prog,S.nest,how);S.prog=r.prog;S.nest=r.nest;keep();
+  if(good&&!had&&!card.ruleId&&!S.woven.includes(card.id))S.woven.push(card.id);
+  if(!good){S.woven=S.woven.filter(i=>i!==card.id);if(!S.missed.includes(card.id))S.missed.push(card.id);}
+  if(r.hatched)S.hatched++;
   return r;
 }
-const topBar = (dots, extra = "") => `<header class="bar study"><button class="round" data-do="home" aria-label="Back to the nest">${I.back}</button><div class="where"><b>${esc(collName(S.coll))}</b><div class="dots" aria-hidden="true">${dots}</div></div>${extra}</header>`;
-const modeButton = () => S.coll === "review" ? `<span class="round ghost"></span>` : `<button class="text flip" data-do="flipmode">${S.mode === "cards" ? "Quiz" : "Cards"}</button>`;
+const topBar=(dots,extra="")=>`<header class="bar"><button class="round" data-do="home" aria-label="Back to the table">${I.back}</button><div class="where"><b>${esc(collName(S.coll))}</b><div class="dots" aria-hidden="true">${dots}</div></div>${extra}</header>`;
+const modeButton=()=>S.coll==="review"?`<span class="round" style="visibility:hidden"></span>`:`<button class="text" data-do="flipmode">${S.mode==="cards"?"Quiz":"Cards"}</button>`;
+const dots=()=>{let h="";for(let i=0;i<S.total;i++)h+=`<i class="${i<S.done?"on":""}"></i>`;return h;};
 
-/* ============================================================ CARDS (EGGS) */
-const eggOf = c => ({ id: c.id, deck: c.deck, bird: birdFor(c.deck), front: c.fr, back: c.en, backSmall: "" });
-function drawStudy() {
-  put(`<div class="sit">${topBar(dots(), modeButton())}
-    <div class="stage" tabindex="0" role="button" aria-label="Turn the egg"></div>
-    <div class="info" aria-live="polite"></div>
-    <footer class="acts"><button class="round" data-do="undo" aria-label="Undo">${I.undo}</button><button class="again" data-do="again">Again</button><button class="got" data-do="got">Got it <span></span></button></footer></div>`);
-  $(".stage").append(stageCanvas); wireStage(getStage()); showEgg(0);
+/* crumb cards */
+function drawStudy(){
+  put(`${topBar(dots(),modeButton())}
+  <div class="stage"><button class="crumb" data-do="turn" aria-label="Turn the card"></button></div>
+  <div class="info" aria-live="polite"></div>
+  <footer class="acts"><button class="round" data-do="undo" aria-label="Undo" style="align-self:center">${I.undo}</button>
+  <button class="again" data-do="again">Again</button><button class="got" data-do="got">Got it<span></span></button></footer>`);
+  showCard();
 }
-const dots = () => { let h = ""; for (let i = 0; i < S.total; i++) h += `<i class="${i < S.done ? "on" : ""}"></i>`; return h; };
-function showEgg(from) {
-  const q = S.queue[0]; S.peeked = S.side = false; setField(fieldOf(q.card.deck));
-  getStage().show(eggOf(q.card), from); drawInfo(); $(".dots").innerHTML = dots();
+function showCard(){
+  const q=S.queue[0],c=q.card;S.peeked=S.side=false;
+  $(".crumb").classList.remove("flipped");
+  $(".crumb").innerHTML=`
+    <span class="face"><span class="kicker">${esc(kindLabel(c))}</span><span class="word">${esc(c.fr)}</span><span class="sub2">${esc(c.say||c.ipa||"")}</span><span class="crumbs"><i></i></span></span>
+    <span class="face back"><span class="kicker">English</span><span class="word">${esc(c.en)}</span><span class="sub2">${esc(c.fr)}</span><span class="crumbs"><i></i></span></span>`;
+  $(".crumb").setAttribute("aria-label",c.fr+". Turn the card.");
+  drawInfo();$(".dots").innerHTML=dots();
 }
-function drawInfo() {
-  const q = S.queue[0], c = q.card, h = highlight(c), rule = ruleFor(c), side = S.side, hint = spanishOn() ? hintFor(c) : "";
-  const gender = c.g && !c.ruleId ? (c.g === "f" ? "feminine" : "masculine") : "", forms = [gender, c.un, c.pl, c.adj && c.adj.join(", "), c.pp && (c.aux + " " + c.pp), c.note].filter(Boolean).join(" · ");
-  $(".info").innerHTML = `<div class="say"><button class="round" data-do="voice" aria-label="Hear it">${I.voice}</button><span>${esc(c.say || "")}</span>${isQuebec(c) ? `<em title="Quebec word">QC</em>` : ""}${rule ? `<button class="text" data-do="rule">Rule</button>` : ""}</div>
-    ${c.ex ? `<p class="ex">${esc(h.pre)}<b>${esc(h.hit)}</b>${esc(h.post)}</p>` : ""}
-    <div class="turned ${side ? "on" : ""}" ${side ? "" : 'aria-hidden="true"'}>${side ? `${c.exEn ? `<p>${esc(c.exEn)}</p>` : ""}${forms ? `<p class="forms">${esc(forms)}</p>` : ""}${hint ? `<p class="hint">${esc(hint)}</p>` : ""}` : ""}</div>`;
-  $(".stage").setAttribute("aria-label", (side ? c.en : c.fr) + ". Turn the egg.");
-  const r = answer(c.id, true, S.prog, S.nest, { peeked: S.peeked, slipped: q.slipped > 0 }); $(".got span").textContent = r.hatched ? "hatch" : back(r.days); $("[data-do=undo]").disabled = !S.history.length;
+function drawInfo(){
+  const q=S.queue[0],c=q.card,h=highlight(c),rule=ruleFor(c),hint=spanishOn()?hintFor(c):"";
+  const gender=c.g&&!c.ruleId?(c.g==="f"?"feminine":"masculine"):"",forms=[gender,c.un,c.pl,c.adj&&c.adj.join(", "),c.pp&&(c.aux+" "+c.pp),c.note].filter(Boolean).join(" · ");
+  $(".info").innerHTML=`<div class="say"><button class="round" data-do="voice" aria-label="Hear it">${I.voice}</button><span>${esc(c.say||"")}</span>${isQuebec(c)?`<em title="Quebec word">QC</em>`:""}${rule?`<button class="text" data-do="rule">Recipe</button>`:""}</div>
+  ${c.ex?`<p class="ex">${esc(h.pre)}<b>${esc(h.hit)}</b>${esc(h.post)}</p>`:""}
+  <div class="turned">${S.side?`${c.exEn?`<p>${esc(c.exEn)}</p>`:""}${forms?`<p class="forms">${esc(forms)}</p>`:""}${hint?`<p class="hint">${esc(hint)}</p>`:""}`:""}</div>`;
+  const r=answer(c.id,true,S.prog,S.nest,{peeked:S.peeked,slipped:q.slipped>0});
+  $(".got span").textContent=r.hatched?"into the tin":back(r.days);
+  $("[data-do=undo]").disabled=!S.history.length;
 }
-function turnEgg() { S.side = !S.side; if (S.side) S.peeked = true; getStage().turn(S.side); drawInfo(); }
-function rate(good) {
-  if (S.busy || !S.queue.length) return; const q = S.queue[0], st = getStage();
-  S.history.unshift({ prog: S.prog, nest: S.nest, queue: S.queue.map(x => ({ ...x })), done: S.done, woven: [...S.woven], missed: [...S.missed], hatched: S.hatched }); S.history.length = Math.min(8, S.history.length);
-  const r = grade(q.card, good, { peeked: S.peeked, slipped: q.slipped > 0 }); S.queue.shift();
-  if (good) S.done++; else if (q.slipped < 2) S.queue.splice(Math.min(3, S.queue.length), 0, { card: q.card, slipped: q.slipped + 1 }); else S.done++;
-  const next = from => { S.busy = false; if (S.queue.length) showEgg(from); else finishSitting(); };
-  if (r.hatched && !STILL) { S.busy = true; $(".sit").classList.add("hatching"); st.hatch(() => { if (S.screen !== "study") { S.busy = false; return; } const f = document.createElement("div"); f.className = "freed"; f.textContent = q.card.fr; $(".stage").append(f); $(".dots").innerHTML = dots(); S.timer = setTimeout(() => { f.remove(); const s = $(".sit"); if (s) s.classList.remove("hatching"); next(0); }, 1150); }); return; }
-  st.leave(good ? 1 : -1); if (S.queue.length) next(good ? -1 : 1); else S.timer = setTimeout(next, STILL ? 0 : 330);
+function turnCard(){S.side=!S.side;if(S.side)S.peeked=true;$(".crumb").classList.toggle("flipped",S.side);drawInfo();}
+function rate(good){
+  if(S.busy||!S.queue.length)return;const q=S.queue[0];
+  S.history.unshift({prog:S.prog,nest:S.nest,queue:S.queue.map(x=>({...x})),done:S.done,woven:[...S.woven],missed:[...S.missed],hatched:S.hatched});
+  S.history.length=Math.min(8,S.history.length);
+  grade(q.card,good,{peeked:S.peeked,slipped:q.slipped>0});S.queue.shift();
+  if(good)S.done++;else if(q.slipped<2)S.queue.splice(Math.min(3,S.queue.length),0,{card:q.card,slipped:q.slipped+1});else S.done++;
+  if(S.queue.length)showCard();else finishSitting();
 }
-function undo() { const h = S.history.shift(); if (!h || S.busy) return; Object.assign(S, h); keep(); showEgg(0); }
+function undo(){const h=S.history.shift();if(!h)return;Object.assign(S,h);keep();showCard();}
 
-// touch and mouse on the egg: tap turns it, dragging rolls it away
-function wireStage(st) {
-  const el = $(".stage"); let d = null;
-  el.onpointerdown = e => { if (e.button) return; d = { id: e.pointerId, x: e.clientX, t: performance.now(), dx: 0 }; try { el.setPointerCapture(e.pointerId); } catch (_) {} };
-  el.onpointermove = e => { if (!d) { if (e.pointerType === "mouse" && !STILL) { const r = el.getBoundingClientRect(); st.lookT = ((e.clientX - r.left) / r.width - .5) * .5; st.wake(); } return; } if (e.pointerId !== d.id) return; d.dx = e.clientX - d.x; if (Math.abs(d.dx) > 6) { d.moved = true; if (!STILL) st.dragTo(d.dx); el.dataset.pull = Math.abs(d.dx) > 70 ? d.dx > 0 ? "yes" : "no" : ""; } };
-  const up = e => { if (!d || e.pointerId !== d.id) return; const { dx, moved, t } = d, fast = Math.abs(dx) / (performance.now() - t) > .55; d = null; el.dataset.pull = ""; st.release(); if (e.type === "pointercancel") return; if (!moved) return el.onTurn ? el.onTurn() : turnEgg(); if (Math.abs(dx) > 90 || fast && Math.abs(dx) > 34) (el.onRate || rate)(dx > 0); };
-  el.onpointerup = up; el.onpointercancel = up; el.onpointerleave = () => { st.lookT = 0; st.wake(); };
+/* quiz */
+function drawQuiz(){
+  const d=S.quiz.map((_,i)=>`<i class="${i<S.results.length?S.results[i]?"on":"off":""}"></i>`).join("");
+  put(`${topBar(d,modeButton())}<div class="ask"></div>`);
+  S.picked=[];S.status="";drawAsk();
 }
+function drawAsk(){
+  const q=S.quiz[S.qi],done=!!S.status;let h="";
+  if(q.big)h+=`<p class="prompt">${esc(q.prompt)}</p>`;
+  else h+=`<p class="prompt">${esc(q.prompt).replace("____",'<span class="gap">&nbsp;</span>')}</p>`;
+  h+=`<p class="sub">${esc(q.kind==="gender"||q.kind==="fill"||q.kind==="rule"?q.sub:q.ask)}${q.speak||q.kind==="gender"?` <button class="round" data-do="voice" aria-label="Hear it">${I.voice}</button>`:""}</p>`;
+  if(q.bank)h+=`<div class="line" aria-label="Your sentence">${S.picked.map(i=>`<button class="strip" data-drop="${i}">${esc(q.bank.find(b=>b.i===i).t)}</button>`).join("")}</div><div class="bank">${q.bank.map(b=>`<button class="strip" data-pick="${b.i}" ${S.picked.includes(b.i)?"disabled":""}>${esc(b.t)}</button>`).join("")}</div>`;
+  else h+=`<div class="opts ${q.options.length===2?"two":""}">${q.options.map((o,i)=>`<button data-choose="${i}" class="${done?o.ok?"right":S.picked.includes(i)?"wrong":"rest":""}" ${done?"disabled":""}>${esc(o.t)}${o.note?`<span style="display:block;font-size:13px;color:var(--soft);font-weight:500">${esc(o.note)}</span>`:""}</button>`).join("")}</div>`;
+  if(done&&(S.status==="wrong"||q.kind==="rule"))h+=`<div class="told" role="status"><b>${S.status==="right"?"Right.":"Not quite."}</b> ${esc(q.reveal)}${q.explanation?`<p>${esc(q.explanation)}</p>`:""}</div><button class="go wide" data-do="next">Continue</button>`;
+  else if(q.bank&&!done)h+=`<button class="go wide" data-do="check" ${S.picked.length?"":"disabled"}>Check</button>`;
+  else if(done)h+=`<span class="sr" role="status">Right</span>`;
+  $(".ask").innerHTML=h;
+  const d=$(".dots");if(d)d.innerHTML=S.quiz.map((_,i)=>`<i class="${i<S.results.length?S.results[i]?"on":"off":""}"></i>`).join("");
+}
+function settle(ok,picked){
+  const q=S.quiz[S.qi];S.status=ok?"right":"wrong";S.picked=picked;grade(q.card,ok,{peeked:true});
+  if(q.kind==="rule"){S.grammar=PRACTICE.record(S.grammar,q.card.id,q.variant,ok,S.coll==="review");PRACTICE.save(S.grammar);}
+  S.results.push(ok);drawAsk();
+  if(ok&&q.kind!=="rule")S.timer=setTimeout(nextQuestion,950);
+  else{const n=$("[data-do=next]");if(n)n.focus({preventScroll:true});}
+}
+function choose(i){const q=S.quiz[S.qi];if(!S.status&&q.options&&q.options[i])settle(!!q.options[i].ok,[i]);}
+function checkLine(){const q=S.quiz[S.qi];if(S.status||!S.picked.length)return;settle(S.picked.map(i=>norm(q.bank.find(b=>b.i===i).t)).join(" ")===q.target.map(norm).join(" "),S.picked);}
+function nextQuestion(){clearTimeout(S.timer);if(!S.status||S.screen!=="quiz")return;S.status="";S.picked=[];S.qi++;if(S.qi>=S.quiz.length)finishSitting();else drawAsk();}
 
-/* ============================================================ QUIZ */
-function drawQuiz() {
-  const dotsQ = S.quiz.map((_, i) => `<i class="${i < S.results.length ? S.results[i] ? "on" : "off" : ""}"></i>`).join("");
-  put(`<div class="sit quiz">${topBar(dotsQ, modeButton())}<div class="stage" aria-hidden="true"></div><div class="ask"></div></div>`);
-  $(".stage").append(stageCanvas); getStage(); S.picked = []; S.status = ""; showQuestion(0);
-}
-const onShell = q => q.kind === "gender" || q.kind === "mc";
-function showQuestion(from) {
-  const q = S.quiz[S.qi]; setField(fieldOf(q.card.deck)); getStage().show({ ...eggOf(q.card), front: onShell(q) ? q.prompt : "", back: "" }, from); drawAsk();
-}
-function drawAsk() {
-  const q = S.quiz[S.qi], done = !!S.status; let h = "";
-  if (!onShell(q)) h += `<p class="prompt">${esc(q.prompt).replace("____", '<span class="gap">&nbsp;</span>')}</p>`;
-  h += `<p class="sub">${esc(q.kind === "gender" || q.kind === "fill" || q.kind === "rule" ? q.sub : q.kind === "mc" ? q.ask : "")}${q.speak || q.kind === "gender" ? ` <button class="round" data-do="voice" aria-label="Hear it">${I.voice}</button>` : ""}</p>`;
-  if (q.bank) h += `<div class="line" aria-label="Your sentence">${S.picked.map(i => `<button class="strip" data-drop="${i}">${esc(q.bank.find(b => b.i === i).t)}</button>`).join("")}</div><div class="bank">${q.bank.map(b => `<button class="strip" data-pick="${b.i}" ${S.picked.includes(b.i) ? "disabled" : ""}>${esc(b.t)}</button>`).join("")}</div>`;
-  else h += `<div class="opts ${q.options.length === 2 ? "two" : ""}">${q.options.map((o, i) => `<button data-choose="${i}" class="${done ? o.ok ? "right" : S.picked.includes(i) ? "wrong" : "rest" : ""}" ${done ? "disabled" : ""}>${esc(o.t)}</button>`).join("")}</div>`;
-  if (done && (S.status === "wrong" || q.kind === "rule")) h += `<div class="told" role="status"><b>${S.status === "right" ? "Right." : "Not quite."}</b> ${esc(q.reveal)}${q.explanation ? `<p>${esc(q.explanation)}</p>` : ""}</div><button class="go wide" data-do="next">Continue</button>`;
-  else if (q.bank && !done) h += `<button class="go wide" data-do="check" ${S.picked.length ? "" : "disabled"}>Check</button>`;
-  else if (done) h += `<span class="sr" role="status">Right</span>`;
-  $(".ask").innerHTML = h;
-}
-function settle(ok, picked) {
-  const q = S.quiz[S.qi]; S.status = ok ? "right" : "wrong"; S.picked = picked; grade(q.card, ok, { peeked: true });
-  if (q.kind === "rule") { S.grammar = PRACTICE.record(S.grammar, q.card.id, q.variant, ok, S.coll === "review"); PRACTICE.save(S.grammar); }
-  S.results.push(ok); const st = getStage(); if (q.kind !== "mc") st.relabel(q.card.fr, "");
-  ok ? st.jump() : st.shake(); drawAsk(); $(".dots").children[S.qi].className = ok ? "on" : "off";
-  if (ok && q.kind !== "rule") S.timer = setTimeout(nextQuestion, 950); else { const n = $("[data-do=next]"); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: "nearest", behavior: STILL ? "auto" : "smooth" }); } }
-}
-function choose(i) { const q = S.quiz[S.qi]; if (!S.status && q.options && q.options[i]) settle(!!q.options[i].ok, [i]); }
-function checkLine() { const q = S.quiz[S.qi]; if (S.status || !S.picked.length) return; settle(S.picked.map(i => norm(q.bank.find(b => b.i === i).t)).join(" ") === q.target.map(norm).join(" "), S.picked); }
-function nextQuestion() { clearTimeout(S.timer); if (!S.status || S.screen !== "quiz") return; const ok = S.status === "right"; getStage().leave(ok ? 1 : -1); S.status = ""; S.picked = []; S.qi++; if (S.qi >= S.quiz.length) finishSitting(); else showQuestion(ok ? -1 : 1); }
-
-/* ============================================================ AFTER A SITTING */
-function drawDone() {
-  const quiz = S.results.length, right = S.results.filter(Boolean).length, n = S.woven.length, by = id => everything().find(c => c.id === id), left = S.coll === "review" ? PRACTICE.queue(S.grammar, ALL).length : 1;
-  const title = quiz ? right + " / " + quiz : S.done || S.missed.length ? (S.hatched ? plural(S.hatched, "word", "words") + " hatched" : n ? plural(n, "word", "words") + " woven in" : "All done") : "You know them all";
-  put(`<div class="home done"><section class="perch"><header class="bar"><button class="round" data-do="home" aria-label="Back to the nest">${I.back}</button></header><div class="nestbox"></div></section>
-    <section class="shelf"><h2 class="big">${title}</h2>${quiz && n ? `<p class="lead">${plural(n, "word", "words")} woven in</p>` : ""}
-    ${S.missed.length ? `<h3>Back tomorrow</h3><div class="strips">${S.missed.map(by).filter(Boolean).map(c => `<button class="strip" data-word="${esc(c.id)}">${esc(c.fr)}</button>`).join("")}</div>` : ""}
-    <div class="gorow"><button class="go" data-do="home">Done</button>${left ? `<button class="again" data-do="more">${S.coll === "review" ? "Mistakes " + left : "Another " + (quiz ? QUIZ : S.coll === "all" ? 20 : Math.min(goal(), S.coll === "today" ? 99 : cardsOf(S.coll).length))}</button>` : ""}</div></section></div>`);
-  $(".nestbox").append(nestCanvas); nest.set(knownWords().map(c => ({ id: c.id, fr: c.fr })), [], S.woven);
+function drawDone(){
+  const quiz=S.results.length,right=S.results.filter(Boolean).length,n=S.woven.length,by=id=>everything().find(c=>c.id===id);
+  const left=S.coll==="review"?PRACTICE.queue(S.grammar,ALL).length:1;
+  const title=quiz?right+" / "+quiz:S.hatched?plural(S.hatched,"crumb","crumbs")+" in the tin":n?plural(n,"crumb","crumbs")+" kept":S.done||S.missed.length?"All done":"You know them all";
+  put(`<header class="bar"><button class="round" data-do="home" aria-label="Back to the table">${I.back}</button></header>
+  <section class="table">${tableScene(0)}<div class="tin">Tin · <b>${knownWords().length}</b> kept</div></section>
+  <h2 class="big">${title}</h2>
+  ${S.missed.length?`<p class="lead">Back tomorrow</p><div class="strips">${S.missed.map(by).filter(Boolean).map(c=>`<button class="strip" data-word="${esc(c.id)}">${esc(c.fr)}</button>`).join("")}</div>`:""}
+  <div class="gorow"><button class="go" data-do="home">Done</button>${left?`<button class="again" data-do="more" style="flex:1">${S.coll==="review"?"Mistakes "+left:"More crumbs"}</button>`:""}</div>`);
 }
 
-/* ============================================================ ALL WORDS */
-const FILTERS = [["all", "All"], ["warm", "On the way"], ["known", "Known"], ["new", "New"]];
-function drawWords() {
-  put(`<div class="words"><header class="bar"><button class="round" data-do="home" aria-label="Back to the nest">${I.back}</button><input id="find" type="search" placeholder="Français or English" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(S.find)}" aria-label="Find a word"><button class="round" data-do="add" aria-label="Add a word">${I.plus}</button></header>
-    <div class="filters" role="group">${FILTERS.map(([id, t]) => `<button data-filter="${id}" aria-pressed="${S.filter === id}">${t}</button>`).join("")}</div><div class="list"></div></div>`);
-  $("#find").oninput = e => { S.find = e.target.value; drawList(); }; drawList();
+/* all words */
+const FILTERS=[["all","All"],["warm","On the way"],["known","In the tin"],["new","New"]];
+function drawWords(){
+  put(`<header class="bar"><button class="round" data-do="home" aria-label="Back to the table">${I.back}</button>
+  <input id="find" type="search" placeholder="Français or English" autocomplete="off" autocapitalize="none" spellcheck="false" value="${esc(S.find)}" aria-label="Find a word">
+  <button class="round" data-do="add" aria-label="Add a word">${I.plus}</button></header>
+  <div class="filters" role="group">${FILTERS.map(([id,t])=>`<button data-filter="${id}" aria-pressed="${S.filter===id}">${t}</button>`).join("")}</div><div class="list"></div>`);
+  $("#find").oninput=e=>{S.find=e.target.value;drawList();};drawList();
 }
-function drawList() {
-  const f = norm(S.find.trim()), hit = c => (S.filter === "all" || state(c) === S.filter) && (!f || norm(c.fr + " " + c.en).includes(f)), order = [{ id: "mine", name: "My words" }].concat(collectionOrder(S.prefs)); let h = "", n = 0;
-  for (const c of order) { const l = cardsOf(c.id).filter(hit); if (!l.length) continue; n += l.length; const b = birdFor(c.id);
-    h += `<section style="contain-intrinsic-size:auto ${l.length * 52 + 70}px"><div class="group"><canvas data-egg="${c.id}:0" data-h="44" aria-hidden="true"></canvas><h2>${esc(c.name)}</h2><button class="text" data-say="${esc(b.fr)}" title="${esc(b.en)}">${esc(b.fr)}</button></div>${l.map(x => `<button class="row" data-word="${esc(x.id)}"><b>${esc(x.fr)}</b><span>${esc(x.en)}</span><i class="${state(x)}" title="${{ new: "New", warm: "On the way", known: "Known" }[state(x)]}"></i></button>`).join("")}</section>`; }
-  const el = $(".list"); el.innerHTML = n ? h : `<p class="none">${f ? `Nothing for “${esc(S.find)}”. <button class="text" data-do="add">Add it</button>` : "Nothing here yet."}</p>`; fillThumbs(el);
-}
-
-/* ============================================================ SHEETS */
-let sheetBack = null;
-function openSheet(html, cls = "") {
-  const s = $("#sheet"); if (s.hidden) sheetBack = document.activeElement; s.innerHTML = `<div class="veil" data-do="close"></div><div class="paper ${cls}" role="dialog" aria-modal="true" tabindex="-1"><button class="round shut" data-do="close" aria-label="Close">${I.close}</button>${html}</div>`; s.hidden = false; fillThumbs(s); $(".paper").focus({ preventScroll: true });
-}
-function closeSheet(quiet) { const s = $("#sheet"); if (s.hidden) return; s.hidden = true; s.innerHTML = ""; if (!quiet && sheetBack && sheetBack.isConnected) sheetBack.focus({ preventScroll: true }); }
-
-function wordSheet(c) {
-  const w = S.nest.w[c.id], st = state(c), hint = spanishOn() ? hintFor(c) : "", d = w ? w[1] - today() : 0;
-  const when = st === "new" ? "" : !w ? "Known" : (st === "known" ? "Hatched. " : "") + (d <= 0 ? "Back today" : "Back " + (d === 1 ? "tomorrow" : "in " + back(d)));
-  openSheet(`<canvas class="hero" data-egg="${c.deck}:0" data-h="96" aria-hidden="true"></canvas><h2 class="big">${esc(c.fr)}</h2><p class="lead">${esc(c.en)}</p>
-    <div class="say"><button class="round" data-say="${esc(c.fr)}" aria-label="Hear it">${I.voice}</button><span>${esc(c.say || "")}</span></div>
-    ${c.ex ? `<p class="ex">${esc(c.ex)}</p>` : ""}${c.exEn ? `<p>${esc(c.exEn)}</p>` : ""}${[c.g && !c.ruleId ? (c.g === "f" ? "feminine" : "masculine") : "", c.un, c.pl, c.adj && c.adj.join(", ")].filter(Boolean).length ? `<p class="forms">${esc([c.g ? (c.g === "f" ? "feminine" : "masculine") : "", c.un, c.pl, c.adj && c.adj.join(", ")].filter(Boolean).join(" · "))}</p>` : ""}${hint ? `<p class="hint">${esc(hint)}</p>` : ""}${when ? `<p class="when">${when}</p>` : ""}
-    <div class="gorow">${d <= 0 && w ? "" : `<button class="again" data-today="${esc(c.id)}">Put in today's nest</button>`}${c.deck === "mine" ? `<button class="again" data-edit="${esc(c.id)}">Edit</button>` : ""}</div>`);
-}
-function ruleSheet(c) { const r = ruleFor(c); if (!r) return; openSheet(`<h2 class="big">${esc(r.title)}</h2><p>${esc(r.intro)}</p><dl class="rows">${r.rows.map(([a, b, e]) => `<div><dt>${esc(a)}</dt><dd><b>${esc(b)}</b><span>${esc(e)}</span></dd></div>`).join("")}</dl><p>${esc(r.note)}</p>`); }
-function addSheet(id) {
-  const c = S.mine.find(x => x.id === id) || { fr: S.screen === "words" && !id ? S.find : "", en: "", ex: "", exEn: "" };
-  openSheet(`<h2 class="big">${id ? "Edit" : "Add a word"}</h2><form id="word"><label>Français<input id="w-fr" name="fr" required maxlength="60" autocomplete="off" autocapitalize="none" lang="fr" placeholder="la formation" value="${esc(c.fr)}"></label><label>English<input id="w-en" name="en" required maxlength="80" autocomplete="off" placeholder="training" value="${esc(c.en)}"></label><label>Example, if you have one<input id="w-ex" name="ex" maxlength="140" autocomplete="off" lang="fr" value="${esc(c.ex)}"></label><label>Example in English<input id="w-exen" name="exEn" maxlength="140" autocomplete="off" value="${esc(c.exEn)}"></label><div class="gorow"><button class="go">Save</button>${id ? `<button type="button" class="again" data-remove="${esc(id)}">Delete</button>` : ""}</div></form>`);
-  const f = $("#word"); f.onsubmit = e => { e.preventDefault(); const v = n => f.elements[n].value.trim().replace(/\s+/g, " "); if (!v("fr") || !v("en")) return; const card = mineCard({ id: id || "mine-" + Date.now().toString(36), fr: v("fr"), en: v("en"), ex: v("ex"), exEn: v("exEn") }); S.mine = id ? S.mine.map(x => x.id === id ? card : x) : [card, ...S.mine]; saveMine(S.mine); closeSheet(); go(S.screen === "words" ? "words" : "home"); toast(id ? "Saved" : card.fr + " is in the nest box"); };
-  if (matchMedia("(pointer:fine)").matches) $("#w-fr").focus();
+function drawList(){
+  const f=norm(S.find.trim()),hit=c=>(S.filter==="all"||state(c)===S.filter)&&(!f||norm(c.fr+" "+c.en).includes(f));
+  const order=[{id:"mine",name:"My words"}].concat(collectionOrder(S.prefs));let h="",n=0;
+  for(const c of order){const l=cardsOf(c.id).filter(hit);if(!l.length)continue;n+=l.length;
+    h+=`<div class="group"><h2>${esc(c.name)}</h2><span style="color:var(--soft)">${l.length}</span></div>${l.map(x=>`<button class="row" data-word="${esc(x.id)}"><b>${esc(x.fr)}</b><span>${esc(x.en)}</span><i class="${state(x)}"></i></button>`).join("")}`;}
+  $(".list").innerHTML=n?h:`<p class="none">${f?`Nothing for “${esc(S.find)}”.`:"Nothing here yet."}</p>`;
 }
 
-function statsSheet() {
-  const days = S.prog.days, now = new Date(), mon = addDays(now, -((now.getDay() + 6) % 7)), t = today(), streak = streakOf(days), best = Math.max(streak, bestOf(days)), known = everything().filter(c => state(c) === "known").length, warm = everything().filter(c => state(c) === "warm").length;
-  const ids = new Set(everything().map(c => c.id)), load = Array.from({ length: 7 }, (_, i) => Object.keys(S.nest.w).filter(id => ids.has(id) && (i ? S.nest.w[id][1] === t + i : S.nest.w[id][1] <= t)).length), top = Math.max(4, ...load), p = S.prefs || {};
-  const acc = PRACTICE.accuracy(S.grammar, ALL), pick = (key, now, list) => `<div class="switch" role="group">${list.map(([v, l]) => `<button data-set="${key}:${v}" aria-pressed="${String(now) === String(v)}">${l}</button>`).join("")}</div>`;
-  openSheet(`<h2 class="big">${plural(streak, "day", "days")}</h2>
-    <div class="week">${["M", "T", "W", "T", "F", "S", "S"].map((l, i) => { const k = dayKey(addDays(mon, i)); return `<span class="${days.includes(k) ? "on" : ""} ${k === dayKey(now) ? "now" : ""}"><i></i>${l}</span>`; }).join("")}</div>
-    <dl class="nums"><div><dt>Longest</dt><dd>${best}</dd></div><div><dt>Known</dt><dd>${known}</dd></div><div><dt>On the way</dt><dd>${warm}</dd></div><div><dt>Grammar</dt><dd>${acc.attempts ? Math.round(100 * acc.correct / acc.attempts) + "%" : "0%"}</dd></div></dl>
-    <h3>Words coming back</h3><div class="load">${load.map((n, i) => `<div><b>${n || ""}</b><i style="height:${Math.round(n / top * 56) + 3}px"></i><span>${i ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][addDays(now, i).getDay()] : "Today"}</span></div>`).join("")}</div>
-    <h3>Settings</h3><div class="sets"><label>Eggs a day</label>${pick("goal", goal(), [[5, 5], [12, 12], [20, 20]])}<label>French</label>${pick("accent", p.accent || "qc", [["qc", "Quebec"], ["fr", "France"]])}<label>Spanish hints</label>${pick("es", spanishOn(), [[true, "On"], [false, "Off"]])}<label>Colour</label>${pick("hue", document.documentElement.dataset.hue, [["violet", "Violet"], ["clay", "Clay"], ["fern", "Fern"]])}<label>Look</label>${pick("look", p.look || "auto", [["auto", "Auto"], ["light", "Day"], ["dark", "Night"]])}</div>
-    <div class="gorow small"><button class="again" data-do="save">Save a backup</button><button class="again" data-do="load">Load a backup</button><button class="again" data-do="redo">Redo setup</button><button class="again" data-do="reset">Forget known words</button></div><input id="file" type="file" accept=".json,application/json" hidden>`);
+/* sheets */
+let sheetBack=null;
+function openSheet(html){const s=$("#sheet");sheetBack=document.activeElement;s.innerHTML=`<div class="sheetcard"><button class="round x" data-do="closesheet" aria-label="Close">${I.close}</button>${html}</div>`;s.hidden=false;}
+function closeSheet(quiet){const s=$("#sheet");if(!s||s.hidden)return;s.hidden=true;s.innerHTML="";if(!quiet&&sheetBack&&sheetBack.isConnected)sheetBack.focus({preventScroll:true});}
+function wordSheet(c){
+  const hint=spanishOn()?hintFor(c):"";
+  openSheet(`<h2>${esc(c.fr)}</h2><p><b>${esc(c.en)}</b>${c.say?` · ${esc(c.say)}`:""}</p>
+  ${c.ex?`<p class="ex">${esc(c.ex)}</p><p>${esc(c.exEn||"")}</p>`:""}${hint?`<p>${esc(hint)}</p>`:""}
+  <div class="gorow"><button class="go" data-say="${esc(c.fr)}">Hear it</button></div>`);
 }
-function backup() { return JSON.stringify({ app: "wordnest", v: 1, saved: dayKey(new Date()), progress: S.prog, nest: S.nest, mine: S.mine, prefs: S.prefs, grammar: S.grammar }); }
-async function saveBackup() {
-  const text = backup(), name = "wordnest-" + dayKey(new Date()) + ".json", file = typeof File === "function" ? new File([text], name, { type: "application/json" }) : null;
-  if (file && matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
-  if (window.Capacitor || window.WN_PREVIEW) { try { await navigator.clipboard.writeText(text); toast("Backup copied. Paste it into a note."); } catch (e) { toast("Couldn't copy the backup here."); } return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+function ruleSheet(c){const r=ruleFor(c);if(!r)return;
+  openSheet(`<h2>${esc(r.title)}</h2><p>${esc(r.intro)}</p><dl class="rows">${r.rows.map(([a,b,e])=>`<div><dt>${esc(a)}</dt><dd><b>${esc(b)}</b><span>${esc(e)}</span></dd></div>`).join("")}</dl><p>${esc(r.note)}</p>`);}
+function addSheet(){
+  openSheet(`<h2>Add a word</h2>
+  <label class="field"><span>French</span><input id="addfr" autocomplete="off" placeholder="la miette"></label>
+  <label class="field"><span>English</span><input id="adden" autocomplete="off" placeholder="the crumb"></label>
+  <label class="field"><span>Example, if you like</span><input id="addex" autocomplete="off"></label>
+  <button class="go wide" data-do="saveword">Keep it</button>`);
+  setTimeout(()=>{const el=$("#addfr");if(el)el.focus();},60);
 }
-function loadBackup(text) {
-  try {
-    const b = JSON.parse(text); if (b.app !== "wordnest" || !b.progress || typeof b.progress.m !== "object" || !Array.isArray(b.progress.days)) throw 0;
-    localStorage.setItem(STORE, JSON.stringify({ m: b.progress.m, days: b.progress.days.filter(d => /^\d{4}-\d\d-\d\d$/.test(d)) })); if (b.nest) localStorage.setItem(NEST, JSON.stringify(b.nest)); if (Array.isArray(b.mine)) localStorage.setItem(MINE, JSON.stringify(b.mine)); if (b.prefs) savePrefs({ ...b.prefs, done: true }); if (b.grammar) PRACTICE.save(b.grammar);
-    Object.assign(S, { prefs: loadPrefs(), prog: loadProgress(), nest: loadNest(), mine: loadMine(), grammar: PRACTICE.load() }); applyLook(); go("home"); toast("Backup loaded");
-  } catch (e) { toast("That file isn't a Wordnest backup."); }
+function statsSheet(){
+  const streak=streakOf(S.prog.days),best=bestOf(S.prog.days),known=knownWords().length;
+  const p=S.prefs||{goal:12,accent:"qc",es:true};
+  openSheet(`<h2>Your table</h2>
+  <p>${plural(streak,"day","days")} in a row · best ${best} · ${known} crumbs in the tin</p>
+  <p><b>Crumbs a day</b></p><div class="pickrow">${GOALS.map(g=>`<button data-goal="${g.id}" aria-pressed="${goal()===g.id}">${g.id}</button>`).join("")}</div>
+  <p><b>Voice</b></p><div class="pickrow">${ACCENTS.map(a=>`<button data-accent="${a.id}" aria-pressed="${(p.accent||"qc")===a.id}">${esc(a.title)}</button>`).join("")}</div>
+  <p><b>Spanish hints</b></p><div class="pickrow"><button data-es="1" aria-pressed="${spanishOn()}">On</button><button data-es="0" aria-pressed="${!spanishOn()}">Off</button></div>`);
 }
+function setPref(k,v){S.prefs={done:true,why:"curious",level:"new",goal:12,accent:"qc",...(S.prefs||{}),[k]:v};savePrefs(S.prefs);}
 
-/* ============================================================ FIRST VISIT */
-const obSteps = o => ["welcome", "why", "level"].concat(o.level && o.level !== "new" ? ["check"] : []).concat(["goal", "accent"]);
-function drawOnboard() { if (!S.ob) S.ob = { step: 0, why: "", level: "", goal: 12, accent: "qc", check: [], ci: 0, known: [] }; obDraw(); }
-function obDraw() {
-  const o = S.ob, name = obSteps(o)[o.step], ask = { why: ["What's it for?", WHY, "why"], level: ["How's your French?", LEVELS, "level"], goal: ["Eggs a day?", GOALS.map(g => ({ id: g.id, title: String(g.id), sub: g.sub.split("· ")[1] })), "goal"], accent: ["Which French?", ACCENTS.map(a => ({ id: a.id, title: a.title })), "accent"] }[name];
-  const bar = `<header class="bar study">${o.step ? `<button class="round" data-do="obback" aria-label="Back">${I.back}</button>` : `<span></span>`}<button class="text" data-do="obskip">Skip</button></header>`;
-  if (ask) { if (stage) stage.clear(); const eggs = { why: ["chipping", "loon", "crow", "robin"], level: ["owl", "goose", "osprey"], goal: ["robin", "robin", "robin"], accent: ["crow", "murre"] }; setField(o.step % 2 ? hue().pale : hue().deep);
-    const deckOf = b => Object.keys(BIRD_OF).find(k => BIRD_OF[k] === b);
-    put(`<div class="sit ob">${bar}<h1>${ask[0]}</h1><div class="picks">${ask[1].map((x, i) => `<button data-ob="${ask[2]}:${x.id}" aria-pressed="${String(o[ask[2]]) === String(x.id)}">${name === "goal" ? `<span class="heap">${"<canvas></canvas>".repeat(i + 1).replace(/<canvas>/g, () => `<canvas data-egg="basics:0" data-h="40" aria-hidden="true">`)}</span>` : `<canvas data-egg="${deckOf(eggs[name][i])}:0" data-h="64" aria-hidden="true"></canvas>`}<b>${esc(x.title)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ""}</button>`).join("")}</div></div>`); return; }
-  const c = name === "check" ? o.check[o.ci] : null; setField(fieldOf(c ? c.deck : "basics")); S.side = false;
-  if (!$(".ob .stage")) { put(`<div class="sit ob">${bar}<h1></h1><div class="stage" tabindex="0" role="button"></div><footer class="acts"></footer></div>`); $(".stage").append(stageCanvas); wireStage(getStage()); }
-  $(".ob h1").textContent = c ? "Know this one?" : "Wordnest"; const el = $(".stage");
-  $(".acts").innerHTML = c ? `<button class="again" data-do="obno">Not yet</button><button class="got" data-do="obyes">I know it</button>` : `<button class="go wide" data-do="obnext">Let's go</button>`;
-  el.setAttribute("aria-label", (c ? c.fr : "Bonjour") + ". Turn the egg.");
-  getStage().show(c ? eggOf(c) : { id: "hello", deck: "basics", bird: BIRDS.robin, front: "Bonjour", back: "Hello" }, c && o.ci ? S.obDir : 0);
-  el.onTurn = () => { S.side = !S.side; getStage().turn(S.side); }; el.onRate = good => c ? obAnswer(good) : obGo(1);
-}
-function obGo(d) { S.ob.step = Math.max(0, Math.min(obSteps(S.ob).length - 1, S.ob.step + d)); obDraw(); }
-function obAnswer(k) { const o = S.ob; if (o.ci >= o.check.length) return; if (k) o.known.push(o.check[o.ci].id); getStage().leave(k ? 1 : -1); S.obDir = k ? -1 : 1; o.ci++; if (o.ci >= o.check.length) setTimeout(() => obGo(1), STILL ? 0 : 300); else obDraw(); }
-function obPick(key, val) {
-  const o = S.ob; o[key] = key === "goal" ? +val : val;
-  if (key === "level" && val !== "new") { const lv = LEVELS.find(l => l.id === val); o.check = shuffle([].concat(...lv.pool.map(id => CARDS[id] || [])).filter(c => !S.prog.m[c.id])).slice(0, 10); o.ci = 0; o.known = []; }
-  document.querySelectorAll("[data-ob]").forEach(b => b.setAttribute("aria-pressed", b.dataset.ob === key + ":" + val));
-  setTimeout(() => key === "accent" ? obFinish() : obGo(1), STILL ? 0 : 220);
-}
-function obFinish() {
-  const o = S.ob; S.prefs = { ...(S.prefs || {}), done: true, why: o.why || "curious", level: o.level || "new", goal: o.goal || 12, accent: o.accent || "qc" }; savePrefs(S.prefs);
-  const m = { ...S.prog.m }; o.known.forEach(id => m[id] = 1); S.prog = { ...S.prog, m }; keep(); S.ob = null; go("home");
-}
-function obSkip() { if (!S.prefs) { S.prefs = { done: true, why: "curious", level: "new", goal: 12, accent: "qc" }; savePrefs(S.prefs); } S.ob = null; go("home"); }
-
-/* ============================================================ BUTTONS AND KEYS */
-let armed = 0;
-const DO = {
-  home: () => go("home"), words: () => { S.find = ""; S.filter = "all"; go("words"); }, stats: statsSheet, start: () => openColl("today"), more: () => openColl(S.coll), close: () => closeSheet(), add: () => addSheet(),
-  again: () => rate(false), got: () => rate(true), undo, voice: () => say(S.screen === "quiz" ? S.quiz[S.qi].card.fr : S.queue[0].card.fr), rule: () => ruleSheet(S.queue[0].card), flipmode: () => { S.mode = S.mode === "cards" ? "quiz" : "cards"; openColl(S.coll); },
-  check: checkLine, next: nextQuestion, save: saveBackup, load: () => $("#file").click(), redo: () => { const p = S.prefs || {}; S.ob = { step: 1, why: p.why || "", level: "", goal: p.goal || 12, accent: p.accent || "qc", check: [], ci: 0, known: [] }; go("onboard"); },
-  reset: b => { if (Date.now() - armed > 3500) { armed = Date.now(); b.textContent = "Tap again to forget " + Object.keys(S.prog.m).length; b.classList.add("warn"); return; } armed = 0; S.prog = { ...S.prog, m: {} }; S.nest = { w: {}, n: 0 }; keep(); go("home"); toast("Starting fresh. Your streak is kept."); },
-  obnext: () => obGo(1), obback: () => obGo(-1), obskip: obSkip, obyes: () => obAnswer(true), obno: () => obAnswer(false)
-};
-document.addEventListener("click", e => {
-  const b = e.target.closest("button,[data-do]"); if (!b || b.disabled) return; const d = b.dataset;
-  if (d.do) return DO[d.do](b); if (d.open) return openColl(d.open); if (d.word) return wordSheet(everything().find(c => c.id === d.word)); if (d.say) return say(d.say); if (d.choose) return choose(+d.choose);
-  if (d.pick) { S.picked.push(+d.pick); return drawAsk(); } if (d.drop) { if (!S.status) { S.picked = S.picked.filter(i => i !== +d.drop); drawAsk(); } return; }
-  if (d.mode) { S.mode = d.mode; document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x.dataset.mode === S.mode)); return; }
-  if (d.filter) { S.filter = d.filter; document.querySelectorAll("[data-filter]").forEach(x => x.setAttribute("aria-pressed", x === b)); return drawList(); }
-  if (d.ob) { const [k, v] = d.ob.split(":"); return obPick(k, v); }
-  if (d.set) { const [k, v] = d.set.split(":"), p = S.prefs = { ...(S.prefs || { done: true, why: "curious", level: "new", goal: 12, accent: "qc" }) }; p[k] = k === "goal" ? +v : k === "es" ? v === "true" : v; savePrefs(p); applyLook(); const y = $(".paper").scrollTop; if (S.screen === "home") { drawHome(); setField(null); } statsSheet(); $(".paper").scrollTop = y; return; }
-  if (d.today) { const w = S.nest.w[d.today] || [S.prog.m[d.today] ? HATCH_AT : 0, 0, 0]; S.nest = { ...S.nest, w: { ...S.nest.w, [d.today]: [w[0], today(), w[2]] } }; keep(); closeSheet(); if (S.screen === "home") drawHome(); toast("In today's nest"); return; }
-  if (d.edit) return addSheet(d.edit);
-  if (d.remove) { if (!b.classList.contains("warn")) { b.classList.add("warn"); b.textContent = "Tap again to delete"; return; } S.mine = S.mine.filter(c => c.id !== d.remove); saveMine(S.mine); const m = { ...S.prog.m }, w = { ...S.nest.w }; delete m[d.remove]; delete w[d.remove]; S.prog = { ...S.prog, m }; S.nest = { ...S.nest, w }; keep(); return go(S.screen); }
+/* events */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-do],[data-open],[data-mode],[data-choose],[data-pick],[data-drop],[data-word],[data-filter],[data-say],[data-goal],[data-accent],[data-es]");
+  if(e.target.id==="sheet")return closeSheet();
+  if(!t)return;
+  const d=t.dataset;
+  if(d.open)return openColl(d.open);
+  if(d.mode){S.mode=d.mode;return drawHome();}
+  if(d.choose!==undefined)return choose(+d.choose);
+  if(d.pick!==undefined){S.picked.push(+d.pick);return drawAsk();}
+  if(d.drop!==undefined){S.picked=S.picked.filter(i=>i!==+d.drop);return drawAsk();}
+  if(d.word){const c=everything().find(x=>x.id===d.word);if(c)wordSheet(c);return;}
+  if(d.filter){S.filter=d.filter;return drawWords();}
+  if(d.say)return say(d.say);
+  if(d.goal){setPref("goal",+d.goal);return statsSheet();}
+  if(d.accent){setPref("accent",d.accent);return statsSheet();}
+  if(d.es!==undefined&&d.do===undefined){setPref("es",d.es==="1");return statsSheet();}
+  switch(d.do){
+    case "home":go("home");break;
+    case "start":openColl("today");break;
+    case "more":openColl(S.coll);break;
+    case "words":go("words");break;
+    case "stats":statsSheet();break;
+    case "add":addSheet();break;
+    case "closesheet":closeSheet();break;
+    case "turn":turnCard();break;
+    case "again":rate(false);break;
+    case "got":rate(true);break;
+    case "undo":undo();break;
+    case "voice":{const c=S.screen==="quiz"?S.quiz[S.qi].card:S.queue[0]&&S.queue[0].card;if(c)say(c.fr);break;}
+    case "rule":{const c=S.queue[0]&&S.queue[0].card;if(c)ruleSheet(c);break;}
+    case "flipmode":S.mode=S.mode==="cards"?"quiz":"cards";openColl(S.coll);break;
+    case "check":checkLine();break;
+    case "next":nextQuestion();break;
+    case "saveword":{
+      const fr=$("#addfr").value.trim(),en=$("#adden").value.trim(),ex=$("#addex").value.trim();
+      if(!fr||!en)return toast("French and English, then it keeps.");
+      S.mine=S.mine.concat(mineCard({id:"mine"+Date.now(),fr,en,ex}));saveMine(S.mine);closeSheet();toast("Kept in My words.");if(S.screen==="home")drawHome();break;}
+  }
 });
-document.addEventListener("change", e => { if (e.target.id === "file" && e.target.files[0]) { const r = new FileReader(); r.onload = () => loadBackup(r.result); r.readAsText(e.target.files[0]); } });
-// keys: arrows again / got it, space turns, S speaks, Z undoes, R rule, 1 to 4 answer, Enter continues, Esc back
-document.addEventListener("keydown", e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return; const k = e.key, hit = f => { e.preventDefault(); f(); }, open = !$("#sheet").hidden;
-  if (open) { if (k === "Escape") hit(closeSheet); if (k === "Tab") { const f = [...$(".paper").querySelectorAll("button,input:not([hidden])")].filter(x => !x.disabled); const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) hit(() => f[e.shiftKey ? f.length - 1 : 0].focus()); } return; }
-  if (/input|textarea/i.test(e.target.tagName)) { if (k === "Escape") hit(() => go("home")); return; }
-  const onButton = e.target.closest && e.target.closest("button") && (k === "Enter" || k === " ");
-  if (S.screen === "onboard") { const st = $(".stage"); if (!st) return; if (k === " " && !onButton) hit(st.onTurn); else if (k === "ArrowRight") hit(() => st.onRate(true)); else if (k === "ArrowLeft" && S.ob.step) hit(() => st.onRate(false)); return; }
-  if (k === "Escape" && S.screen !== "home") return hit(() => go("home"));
-  if (S.screen === "study") { if (k === "ArrowRight") hit(() => rate(true)); else if (k === "ArrowLeft") hit(() => rate(false)); else if ((k === " " || k === "Enter") && !onButton) hit(turnEgg); else if (/^s$/i.test(k)) hit(DO.voice); else if (/^z$/i.test(k)) hit(undo); else if (/^r$/i.test(k)) hit(DO.rule); }
-  if (S.screen === "quiz") { const q = S.quiz[S.qi]; if (/^[1-4]$/.test(k)) hit(() => choose(+k - 1)); else if (k === "Enter" && !onButton) hit(S.status ? nextQuestion : checkLine); else if (k === "Backspace" && q.bank && !S.status) hit(() => { S.picked.pop(); drawAsk(); }); else if (/^s$/i.test(k)) hit(DO.voice); }
+document.addEventListener("keydown",e=>{
+  if(!$("#sheet").hidden){if(e.key==="Escape")closeSheet();return;}
+  if(S.screen==="study"){if(e.key===" "||e.key==="Enter"){e.preventDefault();turnCard();}if(e.key==="ArrowRight")rate(true);if(e.key==="ArrowLeft")rate(false);}
 });
-let sizing; addEventListener("resize", () => { cancelAnimationFrame(sizing); sizing = requestAnimationFrame(() => { if (nestCanvas.isConnected) nest.paint(); if (stage && stageCanvas.isConnected) stage.wake(); }); });
-matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (S.queue[0] && S.screen === "study") setField(fieldOf(S.queue[0].card.deck)); });
-
-/* ---------- start ---------- */
-function start() {
-  applyLook(); if ("speechSynthesis" in window) speechSynthesis.getVoices();
-  const ready = document.fonts && document.fonts.load ? Promise.all(["700 20px 'Averia Serif Libre'", "400 20px 'Averia Serif Libre'", "700 20px 'Albert Sans'"].map(f => document.fonts.load(f))) : Promise.resolve();
-  Promise.race([ready, new Promise(r => setTimeout(r, 1500))]).then(() => go(S.prefs ? "home" : "onboard"));
+function start(){
+  if("speechSynthesis" in window)speechSynthesis.getVoices();
+  if(!S.prefs){S.prefs={done:true,why:"curious",level:"new",goal:12,accent:"qc"};savePrefs(S.prefs);}
+  go("home");
 }
 start();
 
