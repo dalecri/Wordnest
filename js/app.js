@@ -4,7 +4,8 @@
 
 /* ---------- KNOBS: change these first ---------- */
 const COMES_BACK = [1, 3, 10, 30, 90]; // days before a word returns: after a miss, then after the 1st, 2nd, 3rd right answer, then a last check
-const HATCH_AT = 4;                    // right answers (on different days) before the egg hatches
+const HATCH_AT = 4;                    // right answers (on different days) before a word is yours for good
+const OUT_AT = 10;                     // words to know before a section's cat comes out of its box and you get its tag
 const QUIZ = 10;                       // questions in one quiz
 const VOICE_SPEED = .82;               // 1 is normal talking speed
 
@@ -277,7 +278,7 @@ function bestOf(days){
    nest.w      = id -> [right answers in a row, day it returns, last day seen]
    Both live only on this device.
    ============================================================ */
-const NEST = "wordnest.nest.v1", MINE = "wordnest.mine.v1";
+const NEST = "wordnest.nest.v1", MINE = "wordnest.mine.v1", TAGS = "wordnest.cats.v1";
 const today = (d = new Date()) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
 function loadNest(){
   const out = { w: {}, n: 0 };
@@ -296,7 +297,7 @@ function mineCard(c){
 }
 function saveMine(l){ try { localStorage.setItem(MINE, JSON.stringify(l.map(({ id, fr, en, ex, exEn, g }) => ({ id, fr, en, ex, exEn, g })))); } catch(e) {} }
 
-// "new" never answered · "warm" on its way · "known" hatched (or learned in the first Wordnest)
+// "new" never answered · "warm" on its way · "known" for good (or learned in the first Wordnest)
 function stateOf(id, prog, nest){
   const w = nest.w[id]; if(w && w[0] < HATCH_AT) return "warm";
   return prog.m[id] ? "known" : w ? "warm" : "new";
@@ -313,8 +314,8 @@ function answer(id, good, prog, nest, { peeked = false, slipped = false, day = t
   const m = { ...prog.m }; if(good) m[id] = 1; else delete m[id];
   return { prog: { ...prog, m }, nest: { ...nest, w: { ...nest.w, [id]: [Math.min(step, HATCH_AT), due, day] } }, hatched, days: due - day };
 }
-// today's eggs: what is due first, then new words from the collections that suit you
-function todaysEggs({ prog, nest, prefs, mine, size, day = today() }){
+// today's cards: what is due first, then new words from the collections that suit you
+function todaysCards({ prog, nest, prefs, mine, size, day = today() }){
   const byId = {}; ALL.concat(mine).forEach(c => byId[c.id] = c);
   const due = Object.keys(nest.w).filter(id => byId[id] && nest.w[id][1] <= day).sort((a, b) => nest.w[a][1] - nest.w[b][1] || nest.w[a][0] - nest.w[b][0]);
   const list = due.slice(0, size).map(id => byId[id]);
@@ -330,6 +331,28 @@ function todaysEggs({ prog, nest, prefs, mine, size, day = today() }){
   const L = Object.values(lanes); let row = 0;
   while(list.length < size && L.some(l => l.length)){ const wide = L.filter(l => l.length).slice(0, 4), l = wide[row++ % wide.length]; list.push(l.shift()); }
   return { list, due: due.length };
+}
+/* ============================================================
+   CATS AND TAGS: which sections have been unlocked
+   Nothing is ever locked away: every section can be opened from the first day. What gets unlocked is its cat.
+   tags.t = section -> [day the cat came out (silver), day every word was known (gold, 0 = not yet)]
+   A tag you earned stays yours, even when a word slips later.
+   ============================================================ */
+function loadTags(){
+  try { const s = JSON.parse(localStorage.getItem(TAGS)); if(s && typeof s.t === "object"){ const t = {}; for(const id in s.t){ const v = s.t[id]; if(Array.isArray(v) && Number.isFinite(v[0])) t[id] = [v[0], Number.isFinite(v[1]) ? v[1] : 0]; } return { t }; } } catch(e) {}
+  return null;
+}
+function saveTags(x){ try { localStorage.setItem(TAGS, JSON.stringify(x)); } catch(e) {} }
+const outAt = total => total >= 5 ? Math.min(OUT_AT, total) : OUT_AT;
+// counts = section -> [words known, words in it]. Gives back the tags and the ones that are new
+function earnTags(tags, counts, day = today()){
+  const t = { ...(tags ? tags.t : {}) }, fresh = [];
+  for(const id in counts){
+    const [known, total] = counts[id]; if(!total) continue; const had = t[id], all = known >= total && total >= 5;
+    if(!had && known >= outAt(total)) { t[id] = [day, all ? day : 0]; fresh.push({ id, gold: all }); }
+    else if(had && !had[1] && all) { t[id] = [had[0], day]; fresh.push({ id, gold: true }); }
+  }
+  return { tags: { t }, fresh };
 }
 function mixUp(id, day){ let h = 7 + (Math.floor(day / 7) | 0); for(let i = 0; i < id.length; i++) h = Math.imul(h ^ id.charCodeAt(i), 16777619); return h >>> 0; }
 function hintFor(c){ return c.trap ? c.trap.t : SPANISH[c.fr.toLowerCase().replace(/’/g, "'")] || ""; }
