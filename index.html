@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Wordnest</title>
+<title>Atout</title>
 
 <meta name="theme-color" content="#a79fe6">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Wordnest">
+<meta name="apple-mobile-web-app-title" content="Atout">
 <link rel="icon" href="icon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <style>
@@ -502,7 +502,7 @@ window.WN_RULE_PRACTICE = (() => {
 </script>
 <script>
 /* ============================================================
-   WORDNEST: words, quizzes and memory (no drawing in this file)
+   ATOUT (formerly Wordnest): words, quizzes and memory (no drawing in this file)
    ============================================================ */
 
 /* ---------- KNOBS: change these first ---------- */
@@ -863,7 +863,7 @@ function hintFor(c){ return c.trap ? c.trap.t : SPANISH[c.fr.toLowerCase().repla
 </script>
 <script>
 /* ============================================================
-   CATS: every cat in Wordnest, typed by hand on a grid of letters
+   CATS: every cat in Atout, typed by hand on a grid of letters
    ============================================================
    How a cat is made: a BODY, then a HEAD, then a PROP, laid on top of each other.
    Each is a little block of typed lines you can edit right here. In a block:
@@ -1876,13 +1876,13 @@ function say(word) {
   // in the phone app, use the phone's own voice (Android's web view has none)
   if (cap && cap.isNativePlatform && cap.isNativePlatform() && cap.registerPlugin) {
     if (!tts) tts = cap.registerPlugin("TextToSpeech"); const other = fr === "fr-CA" ? "fr-FR" : "fr-CA";
-    tts.isLanguageSupported({ lang: fr }).then(r => tts.speak({ text, lang: r && r.supported === false ? other : fr, rate: VOICE_SPEED })).catch(e => console.warn("Wordnest voice:", e)); return;
+    tts.isLanguageSupported({ lang: fr }).then(r => tts.speak({ text, lang: r && r.supported === false ? other : fr, rate: VOICE_SPEED })).catch(e => console.warn("Atout voice:", e)); return;
   }
   if (!("speechSynthesis" in window)) return toast("This browser can't speak. Try Safari or Chrome.");
   clearTimeout(hush); if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text), v = frenchVoice(fr); u.lang = v ? v.lang.replace("_", "-") : fr; u.rate = VOICE_SPEED; if (v) u.voice = v;
   const quiet = after => { clearTimeout(hush); hush = setTimeout(() => speechSynthesis.cancel(), after); };
-  u.onend = () => { if (say.now === u) quiet(250); }; u.onerror = e => { if (say.now !== u) return; quiet(250); console.warn("Wordnest voice:", e.error); };
+  u.onend = () => { if (say.now === u) quiet(250); }; u.onerror = e => { if (say.now !== u) return; quiet(250); console.warn("Atout voice:", e.error); };
   say.now = u; speechSynthesis.speak(u); quiet(6000 + text.length * 160);   // and if the browser never says it has finished, close it anyway
 }
 addEventListener("pagehide", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); });
@@ -1935,7 +1935,7 @@ function drawHome() {
   const first = checkTags(), { list, due } = plan(), rested = S.nest.n === today(), known = knownWords(), streak = streakOf(S.prog.days), mistakes = PRACTICE.queue(S.grammar, ALL).length, done = rested && !due, order = collectionOrder(S.prefs).map(c => c.id), won = Object.keys(S.tags.t).length;
   put(`<div class="home">
     <section class="perch">
-      <header class="bar"><h1>Wordnest</h1><button class="round" data-do="words" aria-label="Find a word">${I.search}</button><button class="round ${won ? "pill" : ""}" data-do="tags" aria-label="Tags, ${won} of ${sections().length}">${I.tag}${won ? `<b>${won}</b>` : ""}</button><button class="round" data-do="stats" aria-label="Streak and settings, ${plural(streak, "day", "days")}">${streak ? `<b>${streak}</b>` : I.more}</button></header>
+      <header class="bar"><h1>Atout</h1><button class="round" data-do="words" aria-label="Find a word">${I.search}</button><button class="round ${won ? "pill" : ""}" data-do="tags" aria-label="Tags, ${won} of ${sections().length}">${I.tag}${won ? `<b>${won}</b>` : ""}</button><button class="round" data-do="stats" aria-label="Streak and settings, ${plural(streak, "day", "days")}">${streak ? `<b>${streak}</b>` : I.more}</button></header>
       <div class="bedbox" role="img" aria-label="${hostToday().name} the cat, asleep on ${done ? "the floor" : plural(list.length, "card", "cards")}. Its fur is made of the ${plural(known.length, "word", "words")} you know"></div>
       <div class="gorow"><button class="go" data-do="start">${done ? "More" : "Start"} <span>${list.length}</span></button><div class="switch" role="group" aria-label="How to practise"><button data-mode="cards" aria-pressed="${S.mode === "cards"}">Cards</button><button data-mode="quiz" aria-pressed="${S.mode === "quiz"}">Quiz</button></div></div>
     </section>
@@ -2171,7 +2171,7 @@ function statsSheet() {
 }
 function backup() { return JSON.stringify({ app: "wordnest", v: 1, saved: dayKey(new Date()), progress: S.prog, nest: S.nest, mine: S.mine, prefs: S.prefs, grammar: S.grammar, cats: S.tags }); }
 async function saveBackup() {
-  const text = backup(), name = "wordnest-" + dayKey(new Date()) + ".json", file = typeof File === "function" ? new File([text], name, { type: "application/json" }) : null;
+  const text = backup(), name = "atout-" + dayKey(new Date()) + ".json", file = typeof File === "function" ? new File([text], name, { type: "application/json" }) : null;
   if (file && matchMedia("(pointer:coarse)").matches && navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file] }); return; } catch (e) { if (e.name === "AbortError") return; } }
   if (window.Capacitor || window.WN_PREVIEW) { try { await navigator.clipboard.writeText(text); toast("Backup copied. Paste it into a note."); } catch (e) { toast("Couldn't copy the backup here."); } return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
@@ -2181,7 +2181,7 @@ function loadBackup(text) {
     const b = JSON.parse(text); if (b.app !== "wordnest" || !b.progress || typeof b.progress.m !== "object" || !Array.isArray(b.progress.days)) throw 0;
     localStorage.setItem(STORE, JSON.stringify({ m: b.progress.m, days: b.progress.days.filter(d => /^\d{4}-\d\d-\d\d$/.test(d)) })); if (b.nest) localStorage.setItem(NEST, JSON.stringify(b.nest)); if (Array.isArray(b.mine)) localStorage.setItem(MINE, JSON.stringify(b.mine)); if (b.prefs) savePrefs({ ...b.prefs, done: true }); if (b.grammar) PRACTICE.save(b.grammar); localStorage.removeItem(TAGS); if (b.cats) saveTags(b.cats);
     Object.assign(S, { prefs: loadPrefs(), prog: loadProgress(), nest: loadNest(), mine: loadMine(), grammar: PRACTICE.load(), tags: loadTags() || { t: {} }, fresh: [] }); applyLook(); go("home"); toast("Backup loaded");
-  } catch (e) { toast("That file isn't a Wordnest backup."); }
+  } catch (e) { toast("That file isn't an Atout backup."); }
 }
 
 /* ============================================================ FIRST VISIT */
@@ -2194,7 +2194,7 @@ function obDraw() {
     put(`<div class="sit ob">${bar}<h1>${ask[0]}</h1><div class="picks">${ask[1].map((x, i) => `<button data-ob="${ask[2]}:${x.id}" aria-pressed="${String(o[ask[2]]) === String(x.id)}">${name === "goal" ? `<span class="heap">${["food", "nature", "clothes"].slice(0, i + 1).map(d => `<i style="background:${CATS[d].card}"></i>`).join("")}</span>` : `<canvas data-cat="${cats[name][i]}:head" aria-hidden="true"></canvas>`}<b>${esc(x.title)}</b>${x.sub ? `<span>${esc(x.sub)}</span>` : ""}</button>`).join("")}</div></div>`); return; }
   const c = name === "check" ? o.check[o.ci] : null; setField(fieldOf()); S.side = false;
   if (!$(".ob .stage")) { put(`<div class="sit ob">${bar}<h1></h1><div class="stage" tabindex="0" role="button"></div><footer class="acts"></footer></div>`); $(".stage").append(getStage().el); wireStage(getStage()); }
-  $(".ob h1").textContent = c ? "Know this one?" : "Wordnest"; const el = $(".stage");
+  $(".ob h1").textContent = c ? "Know this one?" : "Atout"; const el = $(".stage");
   $(".acts").innerHTML = c ? `<button class="again" data-do="obno">Not yet</button><button class="got" data-do="obyes">I know it</button>` : `<button class="go wide" data-do="obnext">Let's go</button>`;
   el.setAttribute("aria-label", (c ? c.fr : "Bonjour") + ". Turn the card.");
   getStage().show(c ? { ...sides(c), next: o.check.slice(o.ci + 1, o.ci + 3).map(x => catOf(x.deck).card) } : { cat: "basics", word: "bonjour", rank: "A", front: `<h2 class="big-word" data-most="56" lang="fr">Bonjour</h2>`, back: `<h2 class="big-word" data-most="56">Hello</h2>`, next: [CATS.nature.card, CATS.clothes.card] }, c && o.ci ? S.obDir : 0);
