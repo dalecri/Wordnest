@@ -192,7 +192,7 @@ const modeButton = () => S.coll === "review" ? `<span class="round ghost"></span
 /* 10 is new, then jack, queen and king as it sticks, and an ace is yours for good */
 const rankOf = c => { const w = S.nest.w[c.id]; return state(c) === "known" ? "A" : !w ? "10" : ["10", "J", "Q", "K"][Math.min(3, w[0])]; };
 /* a section shows how many words you know up to 10, then climbs: a quarter, half, three quarters, all */
-const sectionRank = id => { const [k, n] = countOf(id), p = n ? k / n : 0; return p === 1 && n >= 5 ? "A" : k < outAt(n) ? String(k) : p >= .75 ? "K" : p >= .5 ? "Q" : p >= .25 ? "J" : "10"; };
+const sectionRank = id => { const [k, n] = countOf(id), p = n ? k / n : 0; return p === 1 && n >= 5 ? "A" : k < outAt(n) ? (k ? String(k) : "") : p >= .75 ? "K" : p >= .5 ? "Q" : p >= .25 ? "J" : "10"; };
 /* what is written on the two sides. The French and English are ordinary letters, easy to read */
 function sides(c) {
   const h = highlight(c), hint = spanishOn() ? hintFor(c) : "", gender = c.g && !c.ruleId ? (c.g === "f" ? "feminine" : "masculine") : "", forms = [gender, c.un, c.pl, c.adj && c.adj.join(", "), c.pp && (c.aux + " " + c.pp), c.note].filter(Boolean).join(" · ");
