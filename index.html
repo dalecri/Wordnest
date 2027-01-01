@@ -72,6 +72,9 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 @media(min-width:860px),(orientation:landscape) and (max-height:560px){.home{grid-template-columns:minmax(0,46fr) minmax(0,54fr)}.perch{position:sticky;top:0;height:100svh;padding-bottom:3svh}.bedbox{flex:0 1 min(58svh,40vw);height:auto;min-height:120px;margin-top:auto}.perch .gorow{margin-bottom:auto}.shelf{padding:18px 34px 60px 10px}.bar{padding-left:26px}}
 @media(orientation:landscape) and (max-height:560px){.go,.again,.got{min-height:46px;padding:0 22px}}
 
+/* a thrown card flies off the edge without making the page scroll sideways */
+html{overflow-x:hidden}#screen{overflow-x:clip}
+
 /* ---------- studying ---------- */
 .sit{height:calc(100svh - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;max-width:760px;margin:auto}
 .where{flex:1;text-align:center}.where b{font:700 17px/1.2 var(--serif)}.study .text{min-width:52px;justify-content:center}.study .round{margin-right:8px}
@@ -111,7 +114,7 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke
 @media(max-width:380px){.acts{gap:7px;padding-inline:12px}.acts .again,.acts .got{font-size:17px;padding:0 4px}.acts .got{flex:1.6}.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.tile{padding:7px 7px 9px}.tile b{font-size:16px}.hung{width:60px;height:60px}.tile:has(.hung)>b,.tile:has(.hung)>span:not(.idx){padding-right:48px}.bar{gap:7px;padding-inline:14px}.bar h1{font-size:25px}}
 
 /* ---------- after a sitting ---------- */
-.big{font-size:clamp(32px,7vw,44px)}.lead{font-size:20px;margin-top:6px}.done .shelf{align-self:center;padding-bottom:40px}.done .gorow{margin-top:28px}
+.big{font-size:clamp(32px,7vw,44px)}.lead{font-size:20px;margin-top:6px}.done .shelf{align-self:center;padding-bottom:40px}.done .gorow{margin-top:28px}@media(max-width:859px){.done:has(.won) .shelf>.big{font-size:26px;margin-top:18px}.done:has(.won) .shelf>:is(.big,.lead){text-align:center}.done:has(.won) .gorow{justify-content:center}}
 
 /* ---------- a cat comes out of its box ---------- */
 .won{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 20px 0;margin:auto 0}.pop{position:relative;width:min(100%,310px);margin:0 auto 30px;padding:10px;background:var(--stock);border-radius:20px;box-shadow:0 1px 0 #1b133833,0 10px 22px -8px #1b133866}.pop canvas{display:block}.wonCat,.hero{width:100%;height:auto;aspect-ratio:27/25;background:var(--card);border:2px solid #1b1338;border-radius:12px}
