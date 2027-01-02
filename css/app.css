@@ -139,3 +139,41 @@ form label{display:block;margin-top:14px;font-size:15px;font-weight:700}form inp
 @media(orientation:landscape) and (max-height:560px){.picks{grid-area:2/1/4/3;grid-template-columns:1fr 1fr;margin:0;overflow-y:auto;padding-bottom:10px}.picks button{min-height:70px}.ob h1:not(:has(+.stage)){grid-area:1/1/2/3;font-size:26px;pointer-events:none;align-self:center}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
 @media(max-height:700px){.opts:not(.two){grid-template-columns:1fr 1fr}.opts button{min-height:46px;font-size:18px}}
+
+
+/* ---------- the first deal ----------
+   Three cards arrive as a deck; the top one turns to the app's own Merci cat.
+   Uses the same colours, stock, corners and canvas drawing as the real cards. */
+#atout-boot{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:var(--field);color:var(--on);isolation:isolate;-webkit-tap-highlight-color:transparent}
+.boot-deck{position:relative;width:min(79vw,410px,66svh);height:min(73vw,352px,58svh);perspective:1000px;isolation:isolate}
+.boot-card{position:absolute;width:56%;aspect-ratio:3/4.2;left:22%;top:50%;transform:translateY(-50%);transform-origin:50% 82%;border-radius:clamp(12px,3.3vw,23px);box-shadow:0 2px 0 #1b133830,0 18px 32px -14px #1b13387a;will-change:transform;--back:#755fb5}
+.boot-left{--back:#e88b5e;transform:translate(-7%, -48%) rotate(-6deg);z-index:1}
+.boot-right{--back:#9dbf62;transform:translate(7%, -48%) rotate(6deg);z-index:2}
+.boot-top{z-index:3;--back:#8c76c9}
+.boot-turn{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.boot-back,.boot-front{position:absolute;inset:0;border:7px solid var(--stock);border-radius:inherit;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden}
+.boot-turn{border-radius:inherit}
+.boot-back{display:grid;place-items:center;background:var(--back);box-shadow:inset 0 0 0 2px var(--print);color:var(--print)}
+.boot-back::before{content:"";position:absolute;inset:7px;border:1px solid #1b13387c;border-radius:11px;background:repeating-linear-gradient(45deg,transparent 0 9px,#1b133819 9px 10px,transparent 10px 19px),repeating-linear-gradient(-45deg,transparent 0 9px,#ffffff32 9px 10px,transparent 10px 19px)}
+.boot-back i{position:absolute;left:11px;top:11px;width:20px;height:20px;background:currentColor;mask:var(--cat) center/contain no-repeat;-webkit-mask:var(--cat) center/contain no-repeat}
+.boot-back i:last-child{left:auto;top:auto;right:11px;bottom:11px;transform:rotate(180deg)}
+.boot-back b{z-index:1;display:grid;place-items:center;width:49%;aspect-ratio:1;border:2px solid var(--print);border-radius:50%;background:var(--stock);font:700 clamp(24px,6vw,42px)/1 var(--serif)}
+.boot-back .boot-cat-pip::before{content:"";width:48%;aspect-ratio:9/8;background:var(--print);mask:var(--cat) center/contain no-repeat;-webkit-mask:var(--cat) center/contain no-repeat}
+.boot-front{background:#f7d9a0;transform:rotateY(180deg);color:var(--print);box-shadow:inset 0 0 0 2px var(--print)}
+.boot-panel{position:absolute;inset:2px;display:grid;grid-template-rows:1fr auto 1fr;overflow:hidden;border-radius:9px}
+.boot-panel canvas{min-height:0;height:100%;width:100%}
+.boot-panel canvas:last-child{transform:rotate(180deg)}
+.boot-name{font:700 clamp(20px,6vw,39px)/1 var(--serif);text-align:center;display:grid;place-items:center;padding:9px 0;background:#fff9ec;border-block:2px solid var(--print)}
+.boot-rank{position:absolute;top:0;left:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 5px 6px 6px;background:var(--stock);border:2px solid var(--print);border-width:0 2px 2px 0;border-radius:0 0 10px 0;color:#c4223b;font:700 clamp(15px,4vw,21px)/1 var(--serif)}
+.boot-rank small{font-size:.8em;line-height:1}.boot-end{top:auto;left:auto;bottom:0;right:0;transform:rotate(180deg)}
+#atout-boot.deal .boot-left{animation:boot-left 1.16s cubic-bezier(.2,.75,.25,1) both}
+#atout-boot.deal .boot-right{animation:boot-right 1.16s cubic-bezier(.2,.75,.25,1) both}
+#atout-boot.deal .boot-top{animation:boot-top 1.16s cubic-bezier(.2,.75,.25,1) both}
+#atout-boot.deal .boot-turn{animation:boot-flip 1.16s cubic-bezier(.34,.04,.28,1) both}
+@keyframes boot-left{0%{transform:translate(-7%,-48%) rotate(-6deg)}22%,100%{transform:translate(-34%,-50%) rotate(-15deg)}}
+@keyframes boot-right{0%{transform:translate(7%,-48%) rotate(6deg)}25%,100%{transform:translate(34%,-50%) rotate(15deg)}}
+@keyframes boot-top{0%{transform:translateY(-50%)}25%{transform:translateY(-60%) rotate(-3deg)}48%{transform:translateY(-64%) rotate(2deg)}75%,100%{transform:translateY(-56%) rotate(0deg)}}
+@keyframes boot-flip{0%,27%{transform:rotateY(0deg)}65%,100%{transform:rotateY(180deg)}}
+#atout-boot.open{opacity:0;pointer-events:none;transition:opacity .28s ease}
+#atout-boot.open .boot-deck{transform:translateY(-16px) scale(1.045);transition:transform .28s ease-out}
+@media(prefers-reduced-motion:reduce){#atout-boot{display:none!important}}

@@ -453,7 +453,32 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if
 /* ---------- start ---------- */
 function start() {
   applyLook(); if ("speechSynthesis" in window) speechSynthesis.getVoices();
-  const ready = document.fonts && document.fonts.load ? Promise.all(["700 20px 'Averia Serif Libre'", "400 20px 'Averia Serif Libre'", "700 20px 'Albert Sans'", "700 20px 'Cat Mono'"].map(f => document.fonts.load(f))) : Promise.resolve();
-  Promise.race([ready, new Promise(r => setTimeout(r, 1500))]).then(() => go(S.prefs ? "home" : "onboard"));
+  const boot = $("#atout-boot"), screen = $("#screen");
+  const skipBoot = STILL || !boot || document.hidden;
+  const finishBoot = () => { boot?.remove(); screen.removeAttribute("inert"); clearTimeout(window.atoutBootGuard); };
+  if (skipBoot) finishBoot();
+  else {
+    // Keep this first surface stable if onboarding switches the field colour.
+    boot.style.background = getComputedStyle(document.documentElement).getPropertyValue("--field").trim();
+    screen.setAttribute("inert", "");
+  }
+  const ready = document.fonts && document.fonts.load ? Promise.all(["700 20px 'Averia Serif Libre'", "400 20px 'Averia Serif Libre'", "700 20px 'Albert Sans'", "700 20px 'Cat Mono'"].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve();
+  Promise.race([ready, new Promise(r => setTimeout(r, 1500))]).then(() => {
+    go(S.prefs ? "home" : "onboard");
+    if (skipBoot || !boot.isConnected || document.hidden) { finishBoot(); return; }
+    try {
+      const cat = CATS.mdj, art = buildCat(cat, { word: "merci" });
+      // Same pink Chouchou from the Atout icon, mirrored like a court card.
+      boot.querySelectorAll("canvas").forEach(c => draw(c, (g, w, h) => {
+        g.save(); g.translate(6, 0); fitCat(g, art, w - 12, h - 5, { mood: "happy", floor: .94 }); g.restore();
+      }));
+      boot.classList.add("deal");
+      setTimeout(() => {
+        boot.classList.add("open");
+        screen.removeAttribute("inert");
+        setTimeout(finishBoot, 300);
+      }, 1160);
+    } catch (_) { finishBoot(); }
+  });
 }
 start();

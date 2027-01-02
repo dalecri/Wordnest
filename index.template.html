@@ -9,13 +9,41 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Wordnest">
 <!--ICONS-->
+<script>
+// Match the saved look on the very first paint, before the deck is dealt.
+try {
+  const p = JSON.parse(localStorage.getItem("wordnest.prefs.v1"));
+  if (p && p.done) {
+    if (["violet", "clay", "fern"].includes(p.hue)) document.documentElement.dataset.hue = p.hue;
+    if (["light", "dark"].includes(p.look)) document.documentElement.dataset.look = p.look;
+  }
+} catch (_) {}
+</script>
 <style>
 /*FONTS*/
 /*CSS*/
 </style>
 </head>
 <body>
+<div id="atout-boot" role="status">
+  <span class="sr">Opening Atout</span>
+  <div class="boot-deck" aria-hidden="true">
+    <div class="boot-card boot-left"><div class="boot-back"><i></i><b>♥</b><i></i></div></div>
+    <div class="boot-card boot-right"><div class="boot-back"><i></i><b>♣</b><i></i></div></div>
+    <div class="boot-card boot-top"><div class="boot-turn">
+      <div class="boot-back"><i></i><b class="boot-cat-pip"></b><i></i></div>
+      <div class="boot-front"><div class="boot-panel"><canvas></canvas><div class="boot-name">Atout</div><canvas></canvas></div><span class="boot-rank">A<small>♥</small></span><span class="boot-rank boot-end">A<small>♥</small></span></div>
+    </div></div>
+  </div>
+</div>
 <main id="screen"></main>
+<script>
+// Safety valve: a slow font or failed animation can never leave the app covered.
+window.atoutBootGuard = setTimeout(() => {
+  document.getElementById("atout-boot")?.remove();
+  document.getElementById("screen")?.removeAttribute("inert");
+}, 3600);
+</script>
 <div id="sheet" hidden></div>
 <div id="toast" role="status"></div>
 <!--CAPACITOR-->
